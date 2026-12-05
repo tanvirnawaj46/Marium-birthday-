@@ -94,6 +94,23 @@ window.CONFIG = {
   // bowAssist: true = "love guides the arrow": boro heart-er khub kachhe jaoa tir-ta ektu (max 7 degree) ghure heart-e lage (miss korle ar-o beshi help).
   // false = ekdom nijer aim, kono help nai
   bowAssist: true,
+  // bowTitle: p1-er upore likha (cursive title). bowHint: niche chhoto glass chip, prothom touch-e miliye jay
+  bowTitle: "a little something, for you",
+  bowHint: "pull back · aim · let go",
+  // bowNotes: chhoto (decoy) gem heart-e tir lagle ekta kore love note ashe (ghure ghure, 1 ta 1 ta kore). Nijer kotha likhte paro, joto khushi (choto rakho)
+  bowNotes: [
+    "you make ordinary days feel special",
+    "thank you for being you",
+    "I'm so lucky it's you",
+    "you deserve every good thing",
+    "my favourite person, always"
+  ],
+  // bowPerfect: tir thik majhkhane (bullseye) lagle ei lekha ashe. Onno jaygay lagle "right in the heart ✨"
+  bowPerfect: "bullseye 💘",
+  // bowHelp: 5 bar miss korle niche ei button ashe; tap korle bow nijei tir-ta thik boro heart-e lagay (keu atkay thakbe na)
+  bowHelp: "let love aim it ♡",
+  // haptics: true = tir tanle/chharle/laglle phone halka vibrate kore (Android-e thik; iPhone-e iOS 18+ Safari-te chesta kore, na hole kichu hoy na). false = bondho
+  haptics: true,
 
   // ---- LETTER ----
   letter: "I keep thinking about how lucky I got with you. You have seen me at my worst and stayed anyway, and I do not say thank you nearly enough for that. This year, I hope life is gentle with you, that your days are full of laughter, and that you always know how loved you are.",

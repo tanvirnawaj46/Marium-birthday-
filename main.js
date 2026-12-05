@@ -77,6 +77,8 @@ const SFX={
  stretch(p){tone(150+p*2.2,.09,'sawtooth',.03,0,0,0);noise(.1,.1,{bp:650+p*7,q:2.2,a:.01})},
  bwTick(i=0){const f=[392,466,523,587,698,880][Math.max(0,Math.min(5,i|0))];tone(f,.16,'triangle',.12,0,0,.15);noise(.025,.14,{bp:3200,q:1.2,a:.001});if(i>=4){tone(f*2,.55,'sine',.07,0,.03,.5);tone(f*3,.4,'sine',.03,0,.06,.5)}}, // power heart lights up (pentatonic ladder, the last one shimmers)
  thunk(){tone(160,.24,'sine',.5,55,0,0);noise(.07,.3,{bp:1100,q:.9,a:.002});tone(2093,.5,'sine',.07,0,.03,.5)}, // arrow sticks into the target
+ glint(k=0){const f=PENT[[3,5,6,8,10][((k|0)%5+5)%5]];tone(f,1,'sine',.12,0,0,.55);tone(f*2.01,.6,'sine',.05,0,.02,.5);tone(f*3,.35,'sine',.025,0,.04,.4);noise(.02,.08,{bp:6500,q:2,a:.001})},   // love-note bell (gem heart hit)
+ perfect(){[1046,1318,1568,2093,2637].forEach((f,i)=>{tone(f,.9,'sine',.1,0,i*.09,.5);tone(f*2,.4,'triangle',.025,0,i*.09,.3)})},   // arpeggio after the arrow lands in the big heart
  scrF(sp,pr){const c=2800+pr*3200+Math.random()*600;noise(.17,.2+.22*sp,{bp:c,q:1.1,a:.03,hp:1400});noise(.15,.16+.16*sp,{bp:1100+Math.random()*500,q:.8,a:.03});if(Math.random()<.4)tone(3200+Math.random()*2800,.09,'sine',.05,0,0,.3)},
  scrM(sp){ // watery: soft liquid swish over wet glass + bubbly water droplets + faint glass squeak
   noise(.26,.14+.2*sp,{bp:1500+Math.random()*700,bp2:900+Math.random()*500,q:.5,lp:4200,hp:350,a:.09});
@@ -108,8 +110,8 @@ const SFX={
  frostDone(){noise(.55,.2,{bp:2600,bp2:900,q:.4,hp:600,a:.12,rv:.3});noise(.4,.1,{hp:6000,a:.1,dl:.05});[1318,1976,2637,3322].forEach((f,i)=>tone(f,1.4,'sine',.07/(1+i*.3),0,.12+i*.09,.7));[0,.17,.31].forEach(d=>noise(.012,.18,{bp:5200,q:2,a:.001,dl:.25+d}))}
 };
 // priority: scratch (loudest effect) > typing > arrow/heart > ui clicks ; each effect also dips the music briefly so it always cuts through
-const CAT={star:1.3,puff:1.2,mb:1.2,meter:1.2,plant:1.2,meteor:1.2,ret:1.1,scrF:6.5,scrM:6.5,foilDone:.9,frostDone:.9,key:1.5,keyS:1.4,enter:1.4,back:1.3,scribble:1.6,sign:1,shoot:1.1,stretch:9,bwTick:1.2,thunk:1.2,pop:1.1,pop2:1.1,good:1.05,burst:.8,btn:.95,seal:.9,photo:1.4,chime:1.2,open:1.4,whoosh:1.4,paper:1.3,sign:1.4,flap:1.5,slide:1.5,unfold:1.5};
-const DIP={star:[.6,400],puff:[.6,600],mb:[.55,700],meter:[.6,1700],plant:[.6,350],meteor:[.55,1000],ret:[.55,500],scrF:[.5,380],scrM:[.5,380],foilDone:[.45,1400],frostDone:[.5,1200],key:[.55,420],keyS:[.55,420],enter:[.55,500],back:[.6,300],scribble:[.6,900],sign:[.55,800],shoot:[.5,600],stretch:[.6,300],bwTick:[.7,220],thunk:[.5,600],pop:[.5,600],pop2:[.55,500],good:[.5,900],burst:[.45,1200],tap:[.6,450],btn:[.55,550],photo:[.6,500],cake:[.7,300],open:[.55,900],chime:[.6,700],seal:[.5,600],whoosh:[.55,800],paper:[.6,500],flap:[.6,700],slide:[.6,1100],unfold:[.6,900]};
+const CAT={star:1.3,puff:1.2,mb:1.2,meter:1.2,plant:1.2,meteor:1.2,ret:1.1,scrF:6.5,scrM:6.5,foilDone:.9,frostDone:.9,key:1.5,keyS:1.4,enter:1.4,back:1.3,scribble:1.6,sign:1,shoot:1.1,stretch:9,bwTick:1.2,thunk:1.2,glint:1.3,perfect:1.1,pop:1.1,pop2:1.1,good:1.05,burst:.8,btn:.95,seal:.9,photo:1.4,chime:1.2,open:1.4,whoosh:1.4,paper:1.3,sign:1.4,flap:1.5,slide:1.5,unfold:1.5};
+const DIP={star:[.6,400],puff:[.6,600],mb:[.55,700],meter:[.6,1700],plant:[.6,350],meteor:[.55,1000],ret:[.55,500],scrF:[.5,380],scrM:[.5,380],foilDone:[.45,1400],frostDone:[.5,1200],key:[.55,420],keyS:[.55,420],enter:[.55,500],back:[.6,300],scribble:[.6,900],sign:[.55,800],shoot:[.5,600],stretch:[.6,300],bwTick:[.7,220],thunk:[.5,600],glint:[.6,500],perfect:[.45,1400],pop:[.5,600],pop2:[.55,500],good:[.5,900],burst:[.45,1200],tap:[.6,450],btn:[.55,550],photo:[.6,500],cake:[.7,300],open:[.55,900],chime:[.6,700],seal:[.5,600],whoosh:[.55,800],paper:[.6,500],flap:[.6,700],slide:[.6,1100],unfold:[.6,900]};
 Object.keys(SFX).forEach(k=>{const f=SFX[k],g=CAT[k]||1,d=DIP[k];SFX[k]=(...a)=>{const o=LVL;LVL=g;try{if(d)dip(d[0],d[1]);return f(...a)}finally{LVL=o}}});
 const bgm=new Audio(C.music);bgm.loop=true;bgm.preload='auto';let musOn=true,started=false,bgmOk=true,hold=0;
 bgm.onerror=()=>bgmOk=false;
@@ -263,8 +265,17 @@ const TGTSVG=()=>`<svg viewBox="-6 -6 112 100"><defs><radialGradient id="tg0" cx
 // decoys = glossy gem hearts (each one hides a love note)
 const GEMSVG=(i,c)=>`<svg viewBox="-4 -4 108 98"><defs><radialGradient id="hg${i}" cx="34%" cy="24%" r="85%"><stop offset="0" stop-color="${c[0]}"/><stop offset=".55" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></radialGradient></defs><path d="${HRT}" fill="url(#hg${i})" stroke="${c[2]}" stroke-opacity=".4" stroke-width="1.6" stroke-linejoin="round"/><path d="${HRT}" ${hsc(.66)} fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.5" stroke-linejoin="round"/>${GLOSS}</svg>`;
 let T1=0; // run token of the bow page: a re-opened page kills the old rAF loop
-init[1]=()=>{const A=$('#arena'),p1=$('#p1'),svg=$('#aim'),tt=$('#toast'),pm=$('#pm'),pmh=[...pm.children],hint=$('#bhint');
- ['#bsc','#bsig','#btg','#brib'].forEach(q=>{$(q).innerHTML=''});svg.innerHTML='';pm.className='';hint.classList.remove('off');pmh.forEach(e=>e.className='');A.style.cssText='';p1.classList.remove('slow');
+// haptics (config haptics:false = off). Android: navigator.vibrate. iPhone (iOS 18 Safari): click on a hidden <input type=checkbox switch> label inside a touch handler. Silent no-op anywhere else.
+let hapL=null;
+function hap(k){if(C.haptics===false)return;try{
+ if(navigator.vibrate){navigator.vibrate(k===3?[16,40,26]:k===2?14:9);return}
+ if(!hapL){hapL=document.createElement('label');hapL.setAttribute('aria-hidden','true');hapL.style.cssText='position:fixed;left:-9px;top:0;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none';const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');hapL.appendChild(i);document.body.appendChild(hapL)}
+ hapL.click();if(k===3)setTimeout(()=>{try{hapL.click()}catch(_){}},70)}catch(_){}}
+init[1]=()=>{const A=$('#arena'),p1=$('#p1'),svg=$('#aim'),tt=$('#toast'),pm=$('#pm'),pmh=[...pm.children],hint=$('#bhint'),bh=$('#bhelp');
+ ['#bsc','#bsig','#btg','#brib'].forEach(q=>{$(q).innerHTML=''});svg.innerHTML='';pm.className='';hint.classList.remove('off');pmh.forEach(e=>e.className='');A.style.cssText='';p1.classList.remove('slow','hs');
+ A.querySelectorAll('.bgh,.bnote').forEach(e=>e.remove());tt.classList.remove('show');bh.classList.remove('vis');
+ $('#bt').textContent=C.bowTitle||'a little something, for you';hint.textContent=C.bowHint||'pull back · aim · let go';bh.textContent=C.bowHelp||'let love aim it ♡';
+ const notes=Array.isArray(C.bowNotes)&&C.bowNotes.length?C.bowNotes:['you make ordinary days feel special','thank you for being you',"I'm so lucky it's you",'you deserve every good thing','my favourite person, always'];
  const w=A.clientWidth,h=A.clientHeight,bx=w/2,by=h*.74,HW=Math.min(100,w*.245),gy=by-50,rest=[bx,by+18],L=104,MAXP=150,MINP=52,K=[bx-31,gy+1];
  const f1=v=>v.toFixed(1),pf=p=>f1(p[0])+' '+f1(p[1]);
  // ---- scene: soft clouds, bokeh, mist, the magic circle under the bow, ribbon tails
@@ -303,7 +314,7 @@ init[1]=()=>{const A=$('#arena'),p1=$('#p1'),svg=$('#aim'),tt=$('#toast'),pm=$('
  // ---- physics: launch speed grows with the pull, gravity bends the flight. The path is an exact parabola of time, so the aim preview,
  //      the (invisible) aim assist and the real flight always agree. Arena coordinates in px, t in seconds.
  const V0=720,V1=900,GR=900,TMAX=1.1,EMB=0,rad=Math.PI/180;
- let P=rest.slice(),u=[0,-1],state=0,sx=0,sy=0,lit=0,miss=0,asc=1,raf=0,last=0,fl=null,vib=null,np=null,stk=null,dirty=0,pvOn=0,T=[];   // state: 0 idle, 1 drawing, 2 string springs back (no shot), 3 arrow flying, 4 arrow stuck
+ let P=rest.slice(),u=[0,-1],state=0,sx=0,sy=0,lit=0,miss=0,asc=1,raf=0,last=0,fl=null,vib=null,np=null,stk=null,dirty=0,pvOn=0,T=[],au=null,co=null,coN=0,touched=0,nk=0,noteEl=null;   // state: 0 idle, 1 drawing, 2 string springs back (no shot), 3 arrow flying, 4 arrow stuck (finale), 5 auto-shot (help button), 6 coach ghost
  const tok=++T1;
  const toast=t=>{tt.textContent=t;tt.classList.remove('show');void tt.offsetWidth;tt.classList.add('show')};
  const angOf=v=>Math.atan2(v[1],v[0])/rad;
@@ -350,11 +361,56 @@ init[1]=()=>{const A=$('#arena'),p1=$('#p1'),svg=$('#aim'),tt=$('#toast'),pm=$('
   if(first===1){asc=1;aw.style.opacity=1;draw(P,-90,0);return}
   asc=.6;aw.style.opacity=0;np={t0:performance.now()};draw(P,-90,0);
   if(!RM){const ab=A.getBoundingClientRect();burst(ab.left+rest[0],ab.top+rest[1]-L/2,6)}kickLoop()};
- const onHit=(hit,a)=>{const q=hit.q.h,r=q.el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height*.45;
-  if(q.m){stick(q,hit.pt,a);aw.style.display='none';state=4;SFX.thunk();later(()=>SFX.burst(),120);squash(q.el);burst(x,y,130,true);later(()=>{tapPt=[x,y,performance.now()];go(3)},1700);return}
-  q.dead=true;q.el.classList.add('gone');aw.style.display='none';miss++;burst(x,y,45,true);SFX.pop2();toast(['oops, not this one 💕','the big one! 💘','aim higher ✨'][Math.random()*3|0]);later(nock,600);
+ // ---- love note (gem heart hit): a cream paper note rises from the gem; one at a time, never lower than the big heart's bottom edge
+ const note=(x,y)=>{if(noteEl)noteEl.remove();const e=document.createElement('div'),ab=A.getBoundingClientRect(),mb=hearts[0].el.getBoundingClientRect().bottom-ab.top;
+  e.className='bnote';e.textContent=notes[nk++%notes.length];A.appendChild(e);const nw=e.offsetWidth;
+  e.style.left=Math.max(16+nw/2,Math.min(w-16-nw/2,x-ab.left)).toFixed(0)+'px';e.style.top=Math.max(y-ab.top-22,mb+14).toFixed(0)+'px';noteEl=e;later(()=>{if(noteEl===e){e.remove();noteEl=null}},3500)};
+ // ---- streak help: 3 misses = the big heart pulses + a hint, 5 misses = the "let love aim it" button (tap = the bow draws itself and lands in the big heart)
+ const pulse=()=>{const m=hearts[0].el;m.querySelectorAll('.bpr').forEach(e=>e.remove());const e=document.createElement('i');e.className='bpr';m.appendChild(e);later(()=>e.remove(),3600)};
+ const streak=()=>{if(miss===3)pulse();if(miss>=5&&state!==5)bh.classList.add('vis')};
+ const solve=()=>{readT();const M=T.find(q=>q.h.m);if(!M)return null;let best=null;   // launch angle (deg from straight up) at 90% pull that passes closest to the big heart's centre
+  for(let a=-35;a<=35;a+=.25){const uu=[Math.sin(a*rad),-Math.cos(a*rad)],Pn=[rest[0]-uu[0]*MAXP*.9,rest[1]-uu[1]*MAXP*.9],d=near(lau(Pn,uu),M.c);if(!best||d<best.d)best={d,uu,Pn,a}}
+  return best};
+ const autoShot=()=>{if(state===2){vib=null;P=rest.slice();state=0}if(state)return;const s=solve();if(!s)return;bh.classList.remove('vis');hint.classList.add('off');state=5;au={t0:performance.now(),Pn:s.Pn,uu:s.uu};kickLoop()};
+ const auStep=now=>{const k=(now-au.t0)/1000;
+  if(k<.7){const e=k<.5?1-Math.pow(1-k/.5,3):1;P=[rest[0]+(au.Pn[0]-rest[0])*e,rest[1]+(au.Pn[1]-rest[1])*e];u=au.uu;draw(P,angOf(u));preview();   // 0-.5s the string draws back, .5-.7s she holds, then it lets go
+   const p=pull()/MAXP,n=p<.2?0:p<.4?1:p<.6?2:p<.8?3:p<.98?4:5;if(n!==lit){if(n>lit){SFX.bwTick(n-1);hap(n===5?2:1)}setLit(n)}return}
+  const Pn=P.slice(),uu=u.slice();au=null;pv.style.display='none';pvOn=0;setLit(0);fire(Pn,uu)};
+ // ---- coach: a ghost finger draws the bow once (silent, only before her first touch, at most twice)
+ const gh=document.createElement('div');gh.className='bgh';gh.innerHTML='<i></i>';A.appendChild(gh);
+ const ez=x=>1-Math.pow(1-x,3),gP=y=>{gh.style.transform=`translate(${f1(rest[0])}px,${f1(y)}px)`};
+ const coachGo=()=>{if(tok!==T1||cur!==1||touched||state||coN>=2)return;coN++;state=6;co={t0:performance.now()};gP(rest[1]+10);gh.classList.remove('rp');void gh.offsetWidth;gh.classList.add('on','rp');readT();kickLoop()};
+ const coStep=now=>{const k=(now-co.t0)/1000;
+  if(k<.55)return;   // the ghost fades in, then it pulls the string straight down (the big heart is straight above the bow)
+  if(k<2.2){const e=ez(Math.min(1,(k-.55)/.95));P=[rest[0],rest[1]+92*e];aim();gP(rest[1]+10+92*e);draw(P,angOf(u));preview();const p=pull()/MAXP;setLit(p<.2?0:p<.4?1:p<.6?2:3);return}
+  co=null;gh.classList.remove('on','rp');pv.style.display='none';pvOn=0;setLit(0);state=2;   // lets go: the string springs back, no shot
+  vib={t0:now,p0:P.slice(),f0:pull()/MAXP,a0:angOf(u),arrow:1,after:()=>{P=rest.slice();u=[0,-1];state=0;draw(P,-90,0);if(coN<2&&!touched)later(coachGo,9000)}}};
+ const stopCoach=()=>{if(!co)return;co=null;gh.classList.remove('on','rp');pv.style.display='none';pvOn=0;setLit(0);P=rest.slice();u=[0,-1];state=0;draw(P,-90,0)};
+ // ---- the finale: hit-stop, white flash, light rays, shock rings, the target splits in two and leaves a glowing orb, the iris wipe grows from the heart
+ const split=(el,fx)=>{const sv=el.querySelector('svg:not(.stk)'),st=el.querySelector('.stk');el.classList.add('sp');fx.querySelector('.borb').classList.add('on');
+  if(st){st.style.transition='opacity .3s';st.style.opacity=0}
+  if(!sv)return;
+  if(RM){sv.style.transition='opacity .6s';sv.style.opacity=0;return}
+  const sc=getComputedStyle(sv).scale;
+  [['polygon(0 0,53% 0,47% 16%,55% 33%,45% 50%,54% 67%,46% 84%,52% 100%,0 100%)',-1],['polygon(53% 0,100% 0,100% 100%,52% 100%,46% 84%,54% 67%,45% 50%,55% 33%,47% 16%)',1]].forEach(([c,s])=>{
+   const hd=document.createElement('div'),cl=sv.cloneNode(true);hd.className='hf';hd.style.clipPath=hd.style.webkitClipPath=c;cl.style.scale=sc;hd.appendChild(cl);el.insertBefore(hd,fx);
+   try{hd.animate([{transform:'translate(0,0) rotate(0deg)',opacity:1},{transform:`translate(${s*36}px,12px) rotate(${s*20}deg)`,opacity:0}],{duration:700,easing:'cubic-bezier(.25,.7,.3,1)',fill:'forwards'})}catch(_){hd.style.opacity=0}});
+  sv.style.opacity=0};
+ const finale=(hit,a)=>{const q=hit.q.h,el=q.el,r=el.getBoundingClientRect(),X=r.left+r.width/2,Y=r.top+r.height*.46,bull=Math.hypot(hit.pt[0]-hit.q.c[0],hit.pt[1]-hit.q.c[1])<.35*hit.q.R,fx=document.createElement('div');
+  stick(q,hit.pt,a);aw.style.display='none';state=4;SFX.thunk();hap(3);
+  fx.className='bfx';fx.innerHTML=RM?'<i class="borb"></i>':'<i class="bfl"></i><div class="brays">'+Array.from({length:14},(_,i)=>`<b style="rotate:${(i*360/14).toFixed(1)}deg;--l:${i%2?84:112}px;animation-delay:${(i%3)*.03}s"></b>`).join('')+'</div><i class="brg"></i><i class="brg b2"></i><i class="borb"></i>';
+  el.appendChild(fx);
+  if(!RM){p1.classList.add('hs');if(stk)stk.t0+=70}   // 70ms hit-stop: everything freezes for a beat
+  later(()=>{p1.classList.remove('hs');fx.classList.add('go');if(!RM)squash(el);burst(X,Y,130,true);burst(X,Y,50);rain(30,true)},RM?0:70);
+  later(()=>SFX.burst(),120);later(()=>SFX.perfect(),330);later(()=>toast(bull?(C.bowPerfect||'bullseye 💘'):'right in the heart ✨'),330);
+  later(()=>split(el,fx),650);
+  later(()=>{tapPt=[X,Y,performance.now()];go(3)},RM?1300:1500)};
+ const onHit=(hit,a)=>{const q=hit.q.h;
+  if(q.m){finale(hit,a);return}
+  const r=q.el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height*.45,k=nk;
+  q.dead=true;q.el.classList.add('gone');aw.style.display='none';miss++;burst(x,y,45,true);SFX.pop2();later(()=>SFX.glint(k),90);hap(2);note(x,y);streak();later(nock,600);
   later(()=>{q.el.classList.remove('gone');q.el.classList.add('spawn');q.dead=false},3000)};
- const onMiss=()=>{aw.style.display='none';miss++;toast(['so close 💫','try again ✨','almost! 💕'][Math.random()*3|0]);later(nock,450)};
+ const onMiss=()=>{aw.style.display='none';miss++;toast(miss===3?'aim for the big golden heart 💘':['so close 💫','try again ✨','almost! 💕'][Math.random()*3|0]);streak();later(nock,450)};
  // ---- own rAF loop: runs ONLY while drawing / flying / settling, dies with the page
  const kickLoop=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}};
  const vibStep=now=>{const k=Math.max(0,(now-vib.t0)/1000);
@@ -381,21 +437,24 @@ init[1]=()=>{const A=$('#arena'),p1=$('#p1'),svg=$('#aim'),tt=$('#toast'),pm=$('
   if(np){busy=1;npStep(now)}
   if(fl&&stepFlight(dt))busy=1;
   if(stk){busy=1;stkStep(now)}
+  if(co){busy=1;coStep(now)}
+  if(au){busy=1;auStep(now)}
   if(busy)raf=requestAnimationFrame(frame)};
  const fire=(Pn,uu)=>{readT();const as=assist(Pn,uu),hit=scan(as.l),M=T.find(q=>q.h.m),ab=A.getBoundingClientRect();
   state=3;fl={l:as.l,t:0,ts:1,tsT:1,hit,M,slow:!!(hit&&hit.q.h.m)&&!RM,ang:Math.atan2(uu[1],uu[0]),ox:ab.left,oy:ab.top,sA:1};
-  vib={t0:performance.now(),p0:Pn,f0:as.l.p};SFX.shoot(as.l.p);kickLoop()};
+  vib={t0:performance.now(),p0:Pn,f0:as.l.p};SFX.shoot(as.l.p);hap(2);kickLoop()};
  const release=cancel=>{if(state!==1)return;const pw=pull();pv.style.display='none';pvOn=0;setLit(0);
   if(pw<6){state=0;draw(rest,-90,0);return}
   if(cancel||pw<MINP){state=2;vib={t0:performance.now(),p0:P.slice(),f0:pw/MAXP,a0:angOf(u),arrow:1,after:()=>{P=rest.slice();u=[0,-1];state=0;draw(P,-90,0)}};kickLoop();return}
   fire(P.slice(),u.slice())};
- nock(1);later(()=>toast('hit the big golden heart 💘'),900);
- A.onpointerdown=e=>{if(state===2){vib=null;P=rest.slice();state=0}if(state)return;startMusic();readT();state=1;sx=e.clientX;sy=e.clientY;hint.classList.add('off');try{A.setPointerCapture(e.pointerId)}catch(_){}kickLoop()};
+ nock(1);later(()=>toast('hit the big golden heart 💘'),900);later(coachGo,1100);
+ bh.onclick=autoShot;
+ A.onpointerdown=e=>{touched=1;if(co)stopCoach();if(state===2){vib=null;P=rest.slice();state=0}if(state)return;startMusic();readT();state=1;sx=e.clientX;sy=e.clientY;hint.classList.add('off');try{A.setPointerCapture(e.pointerId)}catch(_){}kickLoop()};
  A.onpointermove=e=>{if(state!==1)return;let dx=e.clientX-sx,dy=Math.max(0,e.clientY-sy),m=Math.hypot(dx,dy);if(m>MAXP){dx*=MAXP/m;dy*=MAXP/m}P=[rest[0]+dx,rest[1]+dy];aim();dirty=1;
-  const p=pull()/MAXP,n=p<.2?0:p<.4?1:p<.6?2:p<.8?3:p<.98?4:5;if(n!==lit){if(n>lit)SFX.bwTick(n-1);setLit(n)}};
+  const p=pull()/MAXP,n=p<.2?0:p<.4?1:p<.6?2:p<.8?3:p<.98?4:5;if(n!==lit){if(n>lit){SFX.bwTick(n-1);hap(n===5?2:1)}setLit(n)}};
  A.onpointerup=()=>release(0);A.onpointercancel=()=>release(1);
  // test hook (only with ?dbg in the address): what would a drag of (dx,dy) do?
- if(/[?&]dbg\b/.test(location.search))window.__bow={rest,w,h,MAXP,MINP,L,state:()=>state,miss:()=>miss,setMiss:n=>{miss=n},
+ if(/[?&]dbg\b/.test(location.search))window.__bow={rest,w,h,MAXP,MINP,L,state:()=>state,miss:()=>miss,setMiss:n=>{miss=n},co:()=>co?1:0,coN:()=>coN,au:()=>au?1:0,notes,solve:()=>{const s=solve();return s&&{d:s.d,a:s.a}},
   plan:(dx,dy)=>{dy=Math.max(0,dy);const m=Math.hypot(dx,dy),k=m>MAXP?MAXP/m:1,Pn=[rest[0]+dx*k,rest[1]+dy*k],vx=rest[0]-Pn[0],vy=rest[1]-Pn[1],vm=Math.hypot(vx,vy),uu=vm>4?[vx/vm,vy/vm]:[0,-1];readT();
    const nm=x=>x?(x.q.h.m?'main':'decoy'):'miss',raw=scan(lau(Pn,uu)),as=assist(Pn,uu),hit=scan(as.l);return{p:Math.hypot(Pn[0]-rest[0],Pn[1]-rest[1])/MAXP,raw:nm(raw),hit:nm(hit),as:as.as,t:hit&&hit.t}}};};
 // ---------- 2: HB ----------
