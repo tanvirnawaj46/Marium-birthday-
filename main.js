@@ -151,7 +151,7 @@ function fireworks(){const i=setInterval(()=>{if(!rainOn&&cur!==12&&cur!==5)retu
 // ---------- floating dreamy layer (per page) ----------
 const FLT={
  0:{e:['🦋','🎀','⭐','🫧','🌸','💗','✨'],m:['bob'],o:['#ff9ec9','#b9a3ff','#9fd2ff']},
- 1:{e:['💗','🫧','✨','🦋','💕'],m:['rise'],o:['#ffb3d1','#cfe3ff','#e3d1ff']},
+ 1:{e:['💗','🫧','✨','🦋','💕'],m:['rise'],n:6,o:['#ffb3d1','#cfe3ff','#e3d1ff']},   // p1 has its own rich scene: fewer floaters
  2:{e:['🫧','✨','💖','🌟','🎀'],m:['rise','bob'],o:['#ffb8dc','#c4b5fd','#ff9ed1']},
  3:{e:['🌸','🦋','🌷','🍃','✨','💮'],m:['fall','bob'],o:['#ffd9a8','#ffb8d9','#fff0b8']},
  4:{e:['✨','💫','⭐','🫧','💗'],m:['rise','bob'],o:['#ff7ab8','#ffa05a','#a78bfa']},
@@ -266,7 +266,7 @@ const TGTSVG=()=>`<svg viewBox="-6 -6 112 100"><defs><radialGradient id="tg0" cx
 const GEMSVG=(i,c)=>`<svg viewBox="-4 -4 108 98"><defs><radialGradient id="hg${i}" cx="34%" cy="24%" r="85%"><stop offset="0" stop-color="${c[0]}"/><stop offset=".55" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></radialGradient></defs><path d="${HRT}" fill="url(#hg${i})" stroke="${c[2]}" stroke-opacity=".4" stroke-width="1.6" stroke-linejoin="round"/><path d="${HRT}" ${hsc(.66)} fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.5" stroke-linejoin="round"/>${GLOSS}</svg>`;
 let T1=0; // run token of the bow page: a re-opened page kills the old rAF loop
 // haptics (config haptics:false = off). Android: navigator.vibrate. iPhone (iOS 18 Safari): click on a hidden <input type=checkbox switch> label inside a touch handler. Silent no-op anywhere else.
-let hapL=null;
+let hapL=null,rz1=null;   // rz1 = the resize guard of the bow page
 function hap(k){if(C.haptics===false)return;try{
  if(navigator.vibrate){navigator.vibrate(k===3?[16,40,26]:k===2?14:9);return}
  if(!hapL){hapL=document.createElement('label');hapL.setAttribute('aria-hidden','true');hapL.style.cssText='position:fixed;left:-9px;top:0;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none';const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');hapL.appendChild(i);document.body.appendChild(hapL)}
@@ -449,6 +449,9 @@ init[1]=()=>{const A=$('#arena'),p1=$('#p1'),svg=$('#aim'),tt=$('#toast'),pm=$('
   fire(P.slice(),u.slice())};
  nock(1);later(()=>toast('hit the big golden heart 💘'),900);later(coachGo,1100);
  bh.onclick=autoShot;
+ // resize guard: a real size change (rotation, Safari toolbar after a replay) re-lays the scene out as soon as the bow is idle
+ if(rz1)removeEventListener('resize',rz1);let rzp=0;
+ rz1=()=>{if(rzp)return;rzp=1;later(()=>{rzp=0;if(tok!==T1||cur!==1)return;if(state){rz1();return}if(Math.abs(A.clientWidth-w)>24||Math.abs(A.clientHeight-h)>24)init[1]()},300)};addEventListener('resize',rz1);
  A.onpointerdown=e=>{touched=1;if(co)stopCoach();if(state===2){vib=null;P=rest.slice();state=0}if(state)return;startMusic();readT();state=1;sx=e.clientX;sy=e.clientY;hint.classList.add('off');try{A.setPointerCapture(e.pointerId)}catch(_){}kickLoop()};
  A.onpointermove=e=>{if(state!==1)return;let dx=e.clientX-sx,dy=Math.max(0,e.clientY-sy),m=Math.hypot(dx,dy);if(m>MAXP){dx*=MAXP/m;dy*=MAXP/m}P=[rest[0]+dx,rest[1]+dy];aim();dirty=1;
   const p=pull()/MAXP,n=p<.2?0:p<.4?1:p<.6?2:p<.8?3:p<.98?4:5;if(n!==lit){if(n>lit){SFX.bwTick(n-1);hap(n===5?2:1)}setLit(n)}};

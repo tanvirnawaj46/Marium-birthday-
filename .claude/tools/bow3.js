@@ -3,7 +3,7 @@
 // Covers: finale (hit-stop class, flash/rays/rings/orb, 2 halves, toast copy, sound order, iris starts from the heart, p3), decoy love note (text from bowNotes,
 // glint, one at a time, inside the viewport, never over the big heart, removed after ~3.5s), streak help (3 misses = pulse ring + hint, 5 = #bhelp, auto-shot lands in
 // the big heart and goes to p3), coach ghost (silent, draws once, cancelled by the first touch, 2nd play after ~9s, never after a touch), haptics stub (vibrate calls, off with
-// haptics:false), reduced motion (no halves / rays), no console errors.
+// haptics:false), reduced motion (no halves / rays), resize guard (scene rebuilt after a real viewport change, only while the bow is idle), no console errors.
 const {chromium}=require('playwright');
 const W=+process.argv[2]||393,H=+process.argv[3]||852,OUT=process.argv[4]||'/tmp/shots';
 let bad=0;const ck=(ok,msg,x='')=>{console.log((ok?'OK   ':'FAIL ')+msg+(x?'  '+x:''));if(!ok)bad++};
@@ -163,6 +163,22 @@ await waitState(p,4,4000);await sleep(900);
 const rm=await p.evaluate(()=>({rays:document.querySelectorAll('.bfx .brays b').length,hf:document.querySelectorAll('.hf').length,orb:!!document.querySelector('.bfx .borb.on'),hs:document.querySelector('#p1').classList.contains('hs')}));
 ck(rm.rays===0&&rm.hf===0&&rm.orb&&!rm.hs,'reduced motion: no rays / halves / hit-stop, just the orb',JSON.stringify(rm));
 await p.waitForFunction(()=>cur===3,null,{timeout:4000}).then(()=>ck(true,'reduced motion: still goes to p3'),()=>ck(false,'reduced motion: still goes to p3'));
+await c.close();
+
+// ================= 7. resize robustness: a real size change re-lays the scene out once the bow is idle =================
+({c,p}=await fresh({},3300));
+await p.mouse.move(sx,sy);await p.mouse.down();await p.mouse.up();await sleep(500);   // a touch: the coach ghost is out of the way (it would delay the rebuild)
+const geo=()=>p.evaluate(()=>{const R=e=>{const b=e.getBoundingClientRect();return[b.left,b.top,b.right,b.bottom]},b=window.__bow,pl=b.plan(0,120);return{w:b.w,h:b.h,bow:R(document.querySelector('#bwL')),hearts:[...document.querySelectorAll('.hrt')].map(e=>R(e)),iw:innerWidth,ih:innerHeight,raw:pl.raw}});
+await p.setViewportSize({width:W,height:H-70});await sleep(900);
+let g=await geo();
+ck(g.h===H-70&&g.w===W,'resize: scene rebuilt for the new viewport height',`arena ${g.w}x${g.h} (viewport ${g.iw}x${g.ih})`);
+ck(g.bow[3]<=g.ih-26&&g.hearts.every(r=>r[3]<=g.ih-30&&r[1]>=30&&r[0]>=0&&r[2]<=g.iw),'resize: bow + hearts inside the smaller viewport',JSON.stringify({bow:g.bow.map(Math.round),hearts:g.hearts.map(r=>r.map(Math.round))}));
+ck(g.raw==='main','resize: straight shot still hits the big heart');
+// busy bow: the resize waits until she lets go
+await p.setViewportSize({width:W,height:H});await sleep(100);
+await p.mouse.move(sx,sy);await p.mouse.down();await p.mouse.move(sx,sy+30);await sleep(700);
+ck((await geo()).h===H-70,'resize: not rebuilt while the string is drawn');
+await p.mouse.up();await p.waitForFunction(h=>window.__bow&&window.__bow.h===h,H,{timeout:5000}).then(()=>ck(true,'resize: rebuilt once the string springs back'),()=>ck(false,'resize: rebuilt once the string springs back'));
 await c.close();
 
 ck(er.length===0,'no console / page errors',JSON.stringify(er));
