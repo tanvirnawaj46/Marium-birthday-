@@ -23,25 +23,39 @@ window.CONFIG = {
     "Being with you feels like home"             // balloon 3 -> REASON NO.3
   ],
 
-  // ---- GALLERY 1 (polaroid swipe page) ----
-  photos: [   // jotogulo khushi
-    {src:"assets/Where it all started.jpeg", caption:"Where it all started"},
-    {src:"assets/Our favourite day.jpeg", caption:"Our favourite day"},
-    {src:"assets/Still smiling.jpeg", caption:"Still smiling"},
-    {src:"assets/Never forget this one.jpeg", caption:"Never forget this one"},
-    {src:"assets/photo5.jpg", caption:"More to come"}
+  // ---- LOVE ALBUM (p7 hardcover album + p14 heart wall + full-screen viewer) : SHOB picture ekhane ----
+  // album = picture-er list. Protita line = ekta picture: {src, cap, when, pos}
+  //   src  = picture-er path. SOHOJ UPAY: assets/album/ folder-e nijer picture 01.jpg, 02.jpg ... SHOMAN NAAME boshiye dao (dummy-r upor) -> code-e kichu chhuite hobe na.
+  //          Naam alada hole ekhane notun path lekho. jpg/jpeg/png/webp (boro-chhoto letter-o) - site nijei khuje nibe. (assets/album/HOW-TO.txt dekho)
+  //   cap  = picture-r niche handwriting-e likha (choto rakho, 1 line)
+  //   when = chhoto tarikh/jayga line, example "Dec 2024". Khali "" = kichu dekhabe na
+  //   pos  = picture-r kon ongsho frame-e dekhabe. "50% 50%" = majhkhane. Mukh kete gele "50% 20%" (upor-er dik) ba "50% 80%" (niche-r dik) dao
+  // Picture kom/beshi dile cholbe: album-e jotogulo dibe totogulo page, heart wall-e prothom 11 ta (kom hole baki tile gulo sundor glass heart hoye thakbe).
+  // Ekhon ei 11 ta DUMMY (nokol) picture - sheshe tomar picture diye bodle felo.
+  album: [
+    {src:"assets/album/01.jpg", cap:"Every sunset is better with you", when:"", pos:"50% 50%"},
+    {src:"assets/album/02.jpg", cap:"Rainy days, warm hearts",         when:"", pos:"50% 50%"},
+    {src:"assets/album/03.jpg", cap:"You lift me higher",              when:"", pos:"50% 50%"},
+    {src:"assets/album/04.jpg", cap:"Written in the stars",            when:"", pos:"50% 50%"},
+    {src:"assets/album/05.jpg", cap:"Just for you",                    when:"", pos:"50% 50%"},
+    {src:"assets/album/06.jpg", cap:"Wishes we make together",         when:"", pos:"50% 50%"},
+    {src:"assets/album/07.jpg", cap:"Coffee tastes sweeter with you",  when:"", pos:"50% 50%"},
+    {src:"assets/album/08.jpg", cap:"Sailing through life with you",   when:"", pos:"50% 50%"},
+    {src:"assets/album/09.jpg", cap:"Words I never say enough",        when:"", pos:"50% 50%"},
+    {src:"assets/album/10.jpg", cap:"Two hearts, one path",            when:"", pos:"50% 50%"},
+    {src:"assets/album/11.jpg", cap:"Forever starts here",             when:"", pos:"50% 50%"}
   ],
-
-  // ---- GALLERY 2 (notun page: 5 ta picture, protita alada animation) ----
-  gallery2Title: "Our little moments",
-  gallery2Sub: "tap any photo to see it big",
-  photos2: [  // max 5 ta
-    {src:"assets/Just us.jpeg", caption:"Just us"},
-    {src:"assets/That laugh.jpeg", caption:"That laugh"},
-    {src:"assets/My favourite person.jpeg", caption:"My favourite person"},
-    {src:"assets/Golden hour.jpeg", caption:"Golden hour"},
-    {src:"assets/Forever.jpeg", caption:"Forever"}
-  ],
+  // p7 album-er cover + shesh page
+  albumTitle: "Our little love album",   // p7-er upore likha
+  albumCover: "Our Story",               // cover-e sona-r lekha (boro)
+  albumCoverSub: "a little book of us",  // cover-e tar niche chhoto lekha
+  albumOpen: "Open ✦",                   // cover khulte button
+  albumEnd: "to be continued…",          // shesh page
+  albumEndSub: "so many more pages to fill with you ♡",
+  // p14 heart wall
+  wallTitle: "All of us, together",
+  wallSub: "tap any piece of our heart",
+  wallFoot: "every little piece is a memory ♡",
 
   // ---- STARS (p18 "Connect our stars") : heart complete hole name-er niche ei line ashbe ----
   starLine: "my favourite constellation",

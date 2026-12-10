@@ -9,7 +9,7 @@
 <title>A little something, for you</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Caveat:wght@500;700&family=Archivo+Black&family=Hind+Siliguri:wght@400;500;600&family=Galada&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261205b"></head><body>
+<link rel="stylesheet" href="style.css?v=20261211a"></head><body>
 <canvas id="fx"></canvas><div id="stars"></div><div id="dgbg" aria-hidden="true"></div>
 <button id="mus" aria-label="Music">♪ On</button>
 
@@ -49,7 +49,17 @@
 <!-- 7: gallery -->
 <section class="pg pst dark" id="p7"><h2 class="top">A walk down memory lane</h2><p class="cap">swipe through 📸</p>
 <div class="lights" id="lights"></div><div id="car"></div><div id="dots"></div><button class="btn" id="g7">Keep going ✨</button></section>
-<div id="lb"><img alt=""><p></p></div>
+<!-- Job 13: shared picture viewer (opened by LB.open in main.js) -->
+<div id="lb" role="dialog" aria-modal="true" aria-label="Picture viewer" aria-hidden="true" data-ns>
+ <i id="lbsa"></i><div id="lbb"></div><div id="lbs"></div>
+ <div id="lbui">
+  <span id="lbn" class="lgl">1 / 1</span>
+  <button id="lbx" class="lgl" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  <button id="lbp" class="lgl lnv" type="button" aria-label="Previous picture">‹</button>
+  <button id="lbq" class="lgl lnv" type="button" aria-label="Next picture">›</button>
+  <button id="lbh" class="lgl" type="button" aria-label="Love this picture" aria-pressed="false"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><defs><linearGradient id="lbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9fc2"/><stop offset="1" stop-color="#ff2d75"/></linearGradient></defs><path class="hf" fill="url(#lbg)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/><path class="ho" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round" d="M12 20.1l-.95-.87C6.6 15.2 4 12.8 4 9.2 4 6.9 5.8 5 8.1 5c1.5 0 2.9.8 3.9 2.1C13 5.8 14.4 5 15.9 5 18.2 5 20 6.9 20 9.2c0 3.6-2.6 6-7.05 10.03L12 20.1z"/></svg></button>
+ </div>
+</div>
 
 <section class="pg pst blue" id="p8"><h2 class="top" id="h8"></h2><p class="cap" id="s8"></p><div class="sglow"></div>
 <div class="ev" id="env1">
@@ -149,5 +159,5 @@
 <div id="hnd">👆</div>
 <div id="chd"><i></i><i></i></div>
 <div id="mark" aria-hidden="true"><i></i><i></i></div>
-<script src="config.js?v=20261205b"></script><script src="main.js?v=20261205b"></script><i id="iris"></i>
+<script src="config.js?v=20261211a"></script><script src="main.js?v=20261211a"></script><i id="iris"></i>
 </body></html>

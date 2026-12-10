@@ -1,0 +1,55 @@
+=====================================================
+  ALBUM-ER PICTURE KIBHABE BODLABE   (Banglish guide)
+=====================================================
+
+Ei folder-e (assets/album/) ekhon 11 ta DUMMY (nokol, aka chhobi) picture ache:
+01.jpg, 02.jpg ... 11.jpg. Eigulo shudhu design dekhar jonno - tumi nijer picture
+dile ei dummy gulo muche felbe.
+
+
+SOBCHEYE SOHOJ UPAY (code-e kichu chhuite hobe na)
+--------------------------------------------------
+1) Nijer picture gulo-r naam dao:  01.jpg, 02.jpg, 03.jpg ... (dummy-r SHOMAN naam).
+2) GitHub-e jao: Marium-birthday- repo -> assets -> album folder.
+   "Add file" -> "Upload files" -> picture gulo drag koro -> "Commit changes".
+   Same naam-er file dile dummy-r jaygay tomar picture boshe jabe.
+3) 1-2 minute pore site refresh koro (Safari-te tab bondho kore abar kholo).
+
+- Format jekono hote pare: .jpg  .jpeg  .png  .webp  (boro hater JPG / JPEG-o cholbe,
+  site nijei sothik extension khuje nibe).
+- Picture-er shape jekono: lomba (portrait), chaura (landscape), choturbhuj - site frame-ta
+  picture-r aakar-moto nijei kore nibe. Kete jawa jachhe mone hole config.js-e pos bodlao (niche dekho).
+
+
+KOTOGULO PICTURE DIBE?
+----------------------
+- Album page (p7): jotogulo picture, totogulo page. 3 ta thakle 3 ta page, 30 ta thakle 30 ta.
+- Heart wall (p14): prothom 11 ta picture ashe. Kom hole baki tile gulo sundor glass heart hoye thakbe.
+- Dummy picture gulo thakbe na chaile: file muche dao AR config.js theke oi line-ta-o muche dao
+  (na dile oi page-e khali slot dekhabe).
+
+
+PICTURE-ER SIZE (phone-e fast khulbe)
+-------------------------------------
+- Lomba side 1600 pixel-er moddhe, 400 KB-r niche rakho. Phone-er camera-r original (4000 pixel+)
+  boro/bhari - agey phone-er "Resize" / Preview / WhatsApp-e pathiye (compress hoye jay) tarpor upload koro.
+
+
+CAPTION / TARIKH BODLANO  (config.js)
+-------------------------------------
+config.js khulo -> `album: [ ... ]`. Protita line ekta picture:
+
+   {src:"assets/album/01.jpg", cap:"Every sunset is better with you", when:"", pos:"50% 50%"},
+
+   src  = file-er path (jodi naam alada dao, ekhane likho)
+   cap  = picture-r niche handwriting-e likha lekha (choto, 1 line)
+   when = chhoto tarikh ba jayga, example  when:"Dec 2024"   (khali "" = kichu dekhabe na)
+   pos  = picture-r kon ongsho frame-e dekhabe:
+          "50% 50%" majhkhane,  "50% 20%" upor-er dik,  "50% 80%" niche-r dik.
+          Mukh kete gele eta bodlao.
+
+Notun picture jog korte: ekta line copy kore src/cap bodlao (shesh line chhara baki line-er
+sheshe comma (,) thakbe).
+
+Album-er cover/lekha (config.js): albumTitle, albumCover, albumCoverSub, albumOpen, albumEnd,
+albumEndSub, wallTitle, wallSub, wallFoot.
