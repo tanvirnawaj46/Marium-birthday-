@@ -30,19 +30,20 @@ window.CONFIG = {
   //   cap  = picture-r niche handwriting-e likha (choto rakho, 1 line)
   //   when = chhoto tarikh/jayga line, example "Dec 2024". Khali "" = kichu dekhabe na
   //   pos  = picture-r kon ongsho frame-e dekhabe. "50% 50%" = majhkhane. Mukh kete gele "50% 20%" (upor-er dik) ba "50% 80%" (niche-r dik) dao
+  //   frame = (OPTIONAL) frame-er dhoron zor kore bolte: "tall" | "port" | "sq" | "land" | "wide". Na dile site picture-r aakar dekhe nijei thik kore (selfie, mirror selfie, chaura, panorama - sob cholbe)
   // Picture kom/beshi dile cholbe: album-e jotogulo dibe totogulo page, heart wall-e prothom 11 ta (kom hole baki tile gulo sundor glass heart hoye thakbe).
   // Ekhon ei 11 ta DUMMY (nokol) picture - sheshe tomar picture diye bodle felo.
   album: [
     {src:"assets/album/01.jpg", cap:"Every sunset is better with you", when:"", pos:"50% 50%"},
     {src:"assets/album/02.jpg", cap:"Rainy days, warm hearts",         when:"", pos:"50% 50%"},
-    {src:"assets/album/03.jpg", cap:"You lift me higher",              when:"", pos:"50% 50%"},
-    {src:"assets/album/04.jpg", cap:"Written in the stars",            when:"", pos:"50% 50%"},
-    {src:"assets/album/05.jpg", cap:"Just for you",                    when:"", pos:"50% 50%"},
-    {src:"assets/album/06.jpg", cap:"Wishes we make together",         when:"", pos:"50% 50%"},
-    {src:"assets/album/07.jpg", cap:"Coffee tastes sweeter with you",  when:"", pos:"50% 50%"},
-    {src:"assets/album/08.jpg", cap:"Sailing through life with you",   when:"", pos:"50% 50%"},
-    {src:"assets/album/09.jpg", cap:"Words I never say enough",        when:"", pos:"50% 50%"},
-    {src:"assets/album/10.jpg", cap:"Two hearts, one path",            when:"", pos:"50% 50%"},
+    {src:"assets/album/03.jpg", cap:"Coffee tastes sweeter with you",  when:"", pos:"50% 50%"},
+    {src:"assets/album/04.jpg", cap:"Just for you",                    when:"", pos:"50% 50%"},
+    {src:"assets/album/05.jpg", cap:"Wishes we make together",         when:"", pos:"50% 50%"},
+    {src:"assets/album/06.jpg", cap:"You lift me higher",              when:"", pos:"50% 50%"},
+    {src:"assets/album/07.jpg", cap:"Written in the stars",            when:"", pos:"50% 50%"},
+    {src:"assets/album/08.jpg", cap:"Words I never say enough",        when:"", pos:"50% 50%"},
+    {src:"assets/album/09.jpg", cap:"Two hearts, one path",            when:"", pos:"50% 50%"},
+    {src:"assets/album/10.jpg", cap:"Sailing through life with you",   when:"", pos:"50% 50%"},
     {src:"assets/album/11.jpg", cap:"Forever starts here",             when:"", pos:"50% 50%"}
   ],
   // p7 album-er cover + shesh page
@@ -52,6 +53,9 @@ window.CONFIG = {
   albumOpen: "Open ✦",                   // cover khulte button
   albumEnd: "to be continued…",          // shesh page
   albumEndSub: "so many more pages to fill with you ♡",
+  albumPlay: "Play story",               // niche-r pill button (auto page ulte dey)
+  albumPause: "Pause",                   // choltey thakle button-e ei lekha dekhay
+  albumAgain: "read it again",           // shesh page-er button (abar prothom theke)
   // p14 heart wall
   wallTitle: "All of us, together",
   wallSub: "tap any piece of our heart",

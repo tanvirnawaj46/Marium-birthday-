@@ -90,7 +90,7 @@ let bad=0;const ok=(name,cond,extra='')=>{if(!cond)bad++;console.log(cond?'ok  '
  // 11c html.dtw: idle off -> on right after a tap -> off again; the scroller pages are touch-action:none only while it is on
  await p.evaluate(()=>{go(7)});await sleep(2600);
  await p.evaluate(()=>{const g=document.querySelector('#g7');g.classList.remove('hid');g.classList.add('show')});await sleep(1600);
- const ta=()=>p.evaluate(()=>({dtw:document.documentElement.classList.contains('dtw'),sc:document.querySelector('#p7').classList.contains('sc'),page:getComputedStyle(document.querySelector('#p7')).touchAction,kid:getComputedStyle(document.querySelector('#p7 .upc,#p7 .pol')||document.querySelector('#p7')).touchAction,car:getComputedStyle(document.querySelector('#car')).touchAction}));
+ const ta=()=>p.evaluate(()=>({dtw:document.documentElement.classList.contains('dtw'),sc:document.querySelector('#p7').classList.contains('sc'),page:getComputedStyle(document.querySelector('#p7')).touchAction,kid:getComputedStyle(document.querySelector('#p7 .upc,#p7 .ap')||document.querySelector('#p7')).touchAction,car:getComputedStyle(document.querySelector('#car')).touchAction}));
  await sleep(600);const d0=await ta();await tap(Math.round(W/2),Math.round(H*.2));await sleep(120);const d1=await ta();await sleep(800);const d2=await ta();
  ok('p7 is a scroller now (.sc)',d0.sc,JSON.stringify(d0));
  ok('html.dtw: off -> on -> off, page pan-x pan-y -> none -> pan-x pan-y',!d0.dtw&&d1.dtw&&!d2.dtw&&d0.page==='pan-x pan-y'&&d1.page==='none'&&d2.page==='pan-x pan-y',JSON.stringify([d0.page,d1.page,d2.page]));
@@ -107,7 +107,7 @@ let bad=0;const ok=(name,cond,extra='')=>{if(!cond)bad++;console.log(cond?'ok  '
  const audit=await p.evaluate(()=>{const out=[];const ta=e=>getComputedStyle(e).touchAction;
   for(const pg of document.querySelectorAll('.pg')){const kids=[pg,...pg.querySelectorAll('.btn,button,.top,svg,canvas,img,p,div')].slice(0,60);out.push([pg.id,pg.classList.contains('sc'),[...new Set(kids.map(ta))].join('|')])}
   const g=s=>{const e=document.querySelector(s);return e?ta(e):'-'};
-  return {pages:out,car:g('#car'),pol:g('#car .pol'),letter:g('#letter'),ltxt:g('#ltxt'),mus:g('#mus'),lb:g('#lb'),p2:g('#p2'),s2:g('#s2')}});
+  return {pages:out,car:g('#car'),pol:g('#car .ap'),letter:g('#letter'),ltxt:g('#ltxt'),mus:g('#mus'),lb:g('#lb'),p2:g('#p2'),s2:g('#s2')}});
  for(const [id,sc,v] of audit.pages){const good=id==='p2'?v.includes('pan-x pan-y'):sc?v.includes('pan-x pan-y'):(id==='p7'||id==='p10'||id==='p6'||id==='p16'||id==='p17'||id==='p18')?(v==='none'||v.includes('pan-x pan-y')):v==='none';ok(`touch-action ${id}${sc?' (.sc)':''}`,good,v)}
  console.log('car/pol/letter/ltxt/mus/lb/p2/s2 =',audit.car,'/',audit.pol,'/',audit.letter,'/',audit.ltxt,'/',audit.mus,'/',audit.lb,'/',audit.p2,'/',audit.s2);
  ok('#car keeps panning',audit.car==='pan-x pan-y'&&audit.pol==='pan-x pan-y');ok('#letter keeps panning',audit.letter==='pan-x pan-y'&&audit.ltxt==='pan-x pan-y');

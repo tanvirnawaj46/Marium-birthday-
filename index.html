@@ -9,7 +9,7 @@
 <title>A little something, for you</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Caveat:wght@500;700&family=Archivo+Black&family=Hind+Siliguri:wght@400;500;600&family=Galada&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261211a"></head><body>
+<link rel="stylesheet" href="style.css?v=20261213a"></head><body>
 <canvas id="fx"></canvas><div id="stars"></div><div id="dgbg" aria-hidden="true"></div>
 <button id="mus" aria-label="Music">♪ On</button>
 
@@ -47,8 +47,34 @@
 <section class="pg pst dark" id="p6"><h2 class="top">Pop the balloons 🎈</h2><p class="cap" id="bsub"></p><p class="cap bcnt" id="bcnt"></p><div id="bfield"></div><div id="cards"></div><button class="btn go hid" id="g6">Keep going ✨</button></section>
 
 <!-- 7: gallery -->
-<section class="pg pst dark" id="p7"><h2 class="top">A walk down memory lane</h2><p class="cap">swipe through 📸</p>
-<div class="lights" id="lights"></div><div id="car"></div><div id="dots"></div><button class="btn" id="g7">Keep going ✨</button></section>
+<section class="pg pst" id="p7">
+<h2 class="top" id="t7"></h2>
+<!-- Job 13 step 2: love album. #car = native scroll-snap track of album pages (built by init[7]); #cvw = the hardcover that opens on top of the first page -->
+<div id="alb" class="cl">
+ <div id="car" role="list" aria-label="Photo album"></div>
+ <div id="cvw"><div class="cv" id="cv" role="button" tabindex="0" aria-label="Open the album">
+  <div class="cf">
+   <i class="csp"><b></b><b></b></i><i class="cst"></i>
+   <svg class="cem" viewBox="-8 -8 116 104" aria-hidden="true"><defs><linearGradient id="cgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff7cc"/><stop offset=".38" stop-color="#f7cf6a"/><stop offset=".72" stop-color="#d9972f"/><stop offset="1" stop-color="#ffe9a3"/></linearGradient></defs>
+    <path d="M50 88C10 55 0 35 0 22 0 9 10 0 24 0c11 0 21 6 26 15C55 6 65 0 76 0c14 0 24 9 24 22 0 13-10 33-50 66z" fill="none" stroke="url(#cgd)" stroke-width="5.5" stroke-linejoin="round"/>
+    <path d="M50 88C10 55 0 35 0 22 0 9 10 0 24 0c11 0 21 6 26 15C55 6 65 0 76 0c14 0 24 9 24 22 0 13-10 33-50 66z" transform="translate(50 42) scale(.56) translate(-50 -42)" fill="url(#cgd)"/></svg>
+   <i class="csk k1"></i><i class="csk k2"></i><i class="csk k3"></i>
+   <h3 class="ctt" id="alct"></h3><p class="cts" id="alcs"></p><p class="cfr" id="alcf"></p>
+   <span class="crb"><svg viewBox="0 0 16 42" aria-hidden="true"><defs><linearGradient id="crg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffeab0"/><stop offset=".5" stop-color="#f7cf6a"/><stop offset="1" stop-color="#dba233"/></linearGradient></defs><path d="M0 0H16V42L8 34L0 42Z" fill="url(#crg)"/><path d="M4.2 0V36" stroke="#fff7d6" stroke-opacity=".7" stroke-width="1.2"/><path d="M0 0H16V4H0z" fill="#b97a1c" opacity=".35"/></svg></span>
+  </div>
+  <div class="cb"><p id="alcl"></p></div>
+ </div></div>
+</div>
+<button class="btn" id="aop" type="button" data-ns></button>
+<div id="actl" class="off" aria-hidden="true">
+ <div id="arow">
+  <button id="apv" type="button" data-ns aria-label="Previous page"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button id="apl" type="button"><svg class="ip" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7.5 5.2v13.6L19 12z" fill="currentColor"/></svg><svg class="ii" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/></svg><span class="pt"></span><i class="pbar"></i></button>
+  <button id="anx" type="button" data-ns aria-label="Next page"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+ </div>
+ <div id="adots" aria-hidden="true"></div>
+</div>
+<button class="btn hid" id="g7" type="button">Keep going ✨</button></section>
 <!-- Job 13: shared picture viewer (opened by LB.open in main.js) -->
 <div id="lb" role="dialog" aria-modal="true" aria-label="Picture viewer" aria-hidden="true" data-ns>
  <i id="lbsa"></i><div id="lbb"></div><div id="lbs"></div>
@@ -159,5 +185,5 @@
 <div id="hnd">👆</div>
 <div id="chd"><i></i><i></i></div>
 <div id="mark" aria-hidden="true"><i></i><i></i></div>
-<script src="config.js?v=20261211a"></script><script src="main.js?v=20261211a"></script><i id="iris"></i>
+<script src="config.js?v=20261213a"></script><script src="main.js?v=20261213a"></script><i id="iris"></i>
 </body></html>

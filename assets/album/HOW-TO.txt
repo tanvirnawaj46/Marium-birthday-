@@ -17,8 +17,9 @@ SOBCHEYE SOHOJ UPAY (code-e kichu chhuite hobe na)
 
 - Format jekono hote pare: .jpg  .jpeg  .png  .webp  (boro hater JPG / JPEG-o cholbe,
   site nijei sothik extension khuje nibe).
-- Picture-er shape jekono: lomba (portrait), chaura (landscape), choturbhuj - site frame-ta
-  picture-r aakar-moto nijei kore nibe. Kete jawa jachhe mone hole config.js-e pos bodlao (niche dekho).
+- Picture-er shape JEKONO: casual chaura chhobi, normal selfie, MIRROR SELFIE (onek lomba, 9:16), choturbhuj, panorama -
+  kono kete (crop) ashbe na. Site picture-r aakar dekhe nijei sothik frame (mirror-frame / print / polaroid / taped print / cinema print)
+  banay. Heart wall-e (p14) tile-er shape-er sathe sobcheye mil-oala picture boshe. Mukh kete jawa jachhe mone hole config.js-e pos bodlao (niche dekho).
 
 
 KOTOGULO PICTURE DIBE?

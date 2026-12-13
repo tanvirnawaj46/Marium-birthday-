@@ -21,16 +21,17 @@ let bad=0;const ok=(n,c,x='')=>{if(!c)bad++;console.log(c?'ok  ':'BAD ',n,x)};
 
  // p7: carousel horizontal swipe BEFORE the page is a scroller (page itself is touch-action:none)
  await p.evaluate(()=>{go(7)});await sleep(2600);
- const pre=await p.evaluate(()=>({sc:document.querySelector('#p7').classList.contains('sc'),car:getComputedStyle(document.querySelector('#car')).touchAction,pol:getComputedStyle(document.querySelector('#car .pol')).touchAction,pg:getComputedStyle(document.querySelector('#p7')).touchAction}));
- console.log('info  p7 pre-ready',JSON.stringify(pre));
+ await p.evaluate(()=>document.querySelector('#aop').click());await sleep(2200); // the album starts closed (cover): open it so the pages can be swiped
+ const pre=await p.evaluate(()=>({sc:document.querySelector('#p7').classList.contains('sc'),car:getComputedStyle(document.querySelector('#car')).touchAction,pol:getComputedStyle(document.querySelector('#car .ap')).touchAction,pg:getComputedStyle(document.querySelector('#p7')).touchAction}));
+ console.log('info  p7 opened album',JSON.stringify(pre));
  const carY=await p.evaluate(()=>{const r=document.querySelector('#car').getBoundingClientRect();return Math.round(r.top+r.height/2)});
  await p.evaluate(()=>{const c=document.querySelector('#car');c.style.scrollBehavior='auto';c.scrollLeft=0});await sleep(500);
  await drag(Math.round(W*.8),carY,Math.round(W*.2),carY);await sleep(900);
- const sl=await p.evaluate(()=>Math.round(document.querySelector('#car').scrollLeft));ok('p7 carousel scrolls sideways with a finger (page not .sc yet)',sl>60,'scrollLeft='+sl);
+ const sl=await p.evaluate(()=>Math.round(document.querySelector('#car').scrollLeft));ok('p7 album pages swipe sideways with a finger (page is already the document scroller)',sl>60,'scrollLeft='+sl);
 
  // same carousel with the page forced back to NON-scroller state (page = touch-action:none, #car keeps pan-x pan-y)
  await p.evaluate(()=>{document.querySelector('#p7').classList.remove('sc');const c=document.querySelector('#car');c.scrollLeft=0});await sleep(400);
- const pre2=await p.evaluate(()=>({sc:document.querySelector('#p7').classList.contains('sc'),pg:getComputedStyle(document.querySelector('#p7')).touchAction,car:getComputedStyle(document.querySelector('#car')).touchAction,pol:getComputedStyle(document.querySelector('#car .pol')).touchAction,dots:getComputedStyle(document.querySelector('#p7 .top')).touchAction}));
+ const pre2=await p.evaluate(()=>({sc:document.querySelector('#p7').classList.contains('sc'),pg:getComputedStyle(document.querySelector('#p7')).touchAction,car:getComputedStyle(document.querySelector('#car')).touchAction,pol:getComputedStyle(document.querySelector('#car .ap')).touchAction,dots:getComputedStyle(document.querySelector('#p7 .top')).touchAction}));
  console.log('info  p7 forced non-scroller',JSON.stringify(pre2));
  ok('non-scroller p7: page none, carousel pan-x pan-y',pre2.pg==='none'&&pre2.car==='pan-x pan-y'&&pre2.pol==='pan-x pan-y'&&pre2.dots==='none');
  await drag(Math.round(W*.8),carY,Math.round(W*.2),carY);await sleep(900);

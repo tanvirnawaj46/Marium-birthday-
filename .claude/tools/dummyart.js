@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Dummy "love" pictures for the album (generated locally, no network, no real photos).
-//   NODE_PATH=$(npm root -g) node .claude/tools/dummyart.js [outdir] [only e.g. 1,4,7]
+//   NODE_PATH=$(npm root -g) node .claude/tools/dummyart.js [outdir] [only: output numbers e.g. 1,4,7]
 // Renders hand-made SVG scenes with Playwright/Chromium -> assets/album/NN.jpg (seeded, so the output is reproducible).
 const {chromium}=require('playwright');
 const fs=require('fs'),path=require('path');
@@ -248,7 +248,11 @@ SCENES.push(()=>{const w=900,h=1200,R=rng(11);let s=`<defs><linearGradient id="b
  return {w,h,svg:wrap(w,h,s,.5)}});
 
 // ---------- render ----------
+// FINAL pictures = [scene number, crop [x,y,w,h] or null] -> 01.jpg ... NN.jpg. On purpose a MIX of every phone-photo shape so the album/wall designs can be judged:
+//   land 4:3 (01,07) | tall 9:16 like a mirror selfie / story (02,06) | square (03,09) | portrait 3:4 like a selfie (04,08,11) | wide 16:9 (05,10)
+const FINAL=[[1,null],[2,[112,0,675,1200]],[7,null],[5,null],[6,[0,112,1200,675]],[3,[112,0,675,1200]],[4,null],[9,null],[10,[150,0,900,900]],[8,[0,150,1200,675]],[11,null]];
 (async()=>{fs.mkdirSync(OUT,{recursive:true});const br=await chromium.launch();const pg=await br.newPage({deviceScaleFactor:1});
- for(let i=0;i<SCENES.length;i++){if(ONLY.length&&!ONLY.includes(i+1))continue;const {w,h,svg}=SCENES[i]();await pg.setViewportSize({width:w,height:h});await pg.setContent(`<!doctype html><html><body style="margin:0;background:#000">${svg}</body></html>`);await pg.waitForTimeout(150);
-  const file=path.join(OUT,String(i+1).padStart(2,'0')+'.jpg');await pg.screenshot({path:file,type:'jpeg',quality:80});console.log(file,w+'x'+h,Math.round(fs.statSync(file).size/1024)+'KB')}
+ for(let i=0;i<FINAL.length;i++){if(ONLY.length&&!ONLY.includes(i+1))continue;const [sn,crop]=FINAL[i],{w,h,svg}=SCENES[sn-1]();await pg.setViewportSize({width:w,height:h});await pg.setContent(`<!doctype html><html><body style="margin:0;background:#000">${svg}</body></html>`);await pg.waitForTimeout(150);
+  const file=path.join(OUT,String(i+1).padStart(2,'0')+'.jpg'),cw=crop?crop[2]:w,ch=crop?crop[3]:h;
+  await pg.screenshot({path:file,type:'jpeg',quality:80,...(crop?{clip:{x:crop[0],y:crop[1],width:crop[2],height:crop[3]}}:{})});console.log(file,cw+'x'+ch,'('+(cw/ch).toFixed(2)+')',Math.round(fs.statSync(file).size/1024)+'KB')}
  await br.close()})();

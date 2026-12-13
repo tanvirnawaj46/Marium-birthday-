@@ -24,6 +24,6 @@ if(want(19))await step('p19',async()=>{await go(19,2500);const r=await rect('#mb
 if(want(20))await step('p20',async()=>{await go(20,2500);const hs=await p.evaluate(()=>[...document.querySelectorAll('#rjh .rh, .rh')].slice(0,3).map(e=>{const r=e.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]}));console.log('hearts',hs.length);
  await p.touchscreen.tap(hs[0][0],hs[0][1]);await p.waitForTimeout(1800);await shot('20a_card')});
 if(want(12))await step('p12',async()=>{await go(12,6500);const r=await rect('.f-head');for(let i=0;i<3;i++){await p.touchscreen.tap(r.x+r.w/2,r.y+r.h/2);await p.waitForTimeout(150)}await p.waitForTimeout(1500);await shot('12a_secret')});
-if(want(7))await step('p7',async()=>{await go(7,3500);const r=await rect('#car .pol');await p.touchscreen.tap(r.x+r.w/2,r.y+r.h/2);await p.waitForTimeout(1200);await shot('7a_lightbox')});
+if(want(7))await step('p7',async()=>{await go(7,3500);await shot('7a_cover');const o=await rect('#aop');await p.touchscreen.tap(o.x+o.w/2,o.y+o.h/2);await p.waitForTimeout(2600);await shot('7b_page');const r=await rect('#car .ap.act .aph');await p.touchscreen.tap(r.x+r.w/2,r.y+r.h/2);await p.waitForTimeout(1200);await shot('7c_viewer')});
 if(want(6))await step('p6',async()=>{await go(6,3000);await shot('6a')});
 console.log('errors',er);await b.close()})();
