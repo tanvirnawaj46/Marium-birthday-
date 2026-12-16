@@ -1,26 +1,28 @@
 // ===== EDIT EVERYTHING HERE =====
+// ===== TEMPLATE =====
+// Ei website ekta TEMPLATE. Jekhane "Add ..." lekha ache (Add name, Add your letter, Add your message ...) shekhane nijer kotha boshao.
 // Bangla ba English, jeta khushi lekho. Bangla likhle font/size/color auto set hoye jabe.
 window.CONFIG = {
 
   // ---- NAME / AGE / SENDER ----
-  name: "Marium",   // page 1 (Surprise for), HB page, cake, letter "Dear ...", final page
-  age: 19,          // tree page: "you're turning 19"
-  from: "Akib",     // "Akib made this", envelope "Akib wrote you a letter", voice page
+  name: "Add name",   // <-- JAR BIRTHDAY tar NAAM ekhane likho. Page 1, HB page, cake, letter "Dear ...", final page-e dekhabe
+  age: 20,          // <-- tar boyosh (shudhu NUMBER). Tree page "you're turning ..", garden-e koyta phul lagano jabe
+  from: "Add your name",     // <-- TOMAR (je pathachho) NAAM. "... made this", envelope "... wrote you a letter", voice page, letter-er shesh
 
   // ---- FILES (assets folder) ----
   music: "assets/music.mp3",
   video: "assets/birthday.mp4",
-  videoTitle: "a little wish for you 💌",   // video-r upore ekta choto lekha (kichukkhon pore mile jay)
+  videoTitle: "Add video title",   // <-- video-r upore ekta choto lekha (kichukkhon pore mile jay). Nijer video: assets/birthday.mp4 bodle dao
   voice: ["assets/voice.mp3","assets/voice.m4a","assets/voice.webm","assets/voice.ogg"],
   videoPoster: "assets/poster.jpg",
 
   // ---- BALLOON PAGE (3 ta balloon, 3 ta reason) ----
-  balloonTitle: "Only 3 balloons hold a reason you're loved. Find and pop them all",
+  balloonTitle: "Only 3 balloons hold a reason you're loved. Find and pop them all",   // (chaile bodlao)
   decoyBalloons: 5,   // koyta khali (decoy) balloon thakbe. Beshi dile aro confusing
   balloons: [
-    "You believed in me when I didn't",          // balloon 1 -> REASON NO.1
-    "My worst days get shorter when you call",   // balloon 2 -> REASON NO.2
-    "Being with you feels like home"             // balloon 3 -> REASON NO.3
+    "Add reason 1 here",   // balloon 1 -> REASON NO.1  <-- tomar kotha
+    "Add reason 2 here",   // balloon 2 -> REASON NO.2
+    "Add reason 3 here"    // balloon 3 -> REASON NO.3
   ],
 
   // ---- LOVE ALBUM (p7 hardcover album + p14 heart wall + full-screen viewer) : SHOB picture ekhane ----
@@ -32,19 +34,19 @@ window.CONFIG = {
   //   pos  = picture-r kon ongsho frame-e dekhabe. "50% 50%" = majhkhane. Mukh kete gele "50% 20%" (upor-er dik) ba "50% 80%" (niche-r dik) dao
   //   frame = (OPTIONAL) frame-er dhoron zor kore bolte: "tall" | "port" | "sq" | "land" | "wide". Na dile site picture-r aakar dekhe nijei thik kore (selfie, mirror selfie, chaura, panorama - sob cholbe)
   // Picture kom/beshi dile cholbe: album-e jotogulo dibe totogulo page, heart wall-e prothom 11 ta (kom hole baki tile gulo sundor glass heart hoye thakbe).
-  // Ekhon ei 11 ta DUMMY (nokol) picture - sheshe tomar picture diye bodle felo.
+  // Ekhon ei 11 ta DUMMY (nokol) picture - tomar picture diye bodle felo, cap-e "Add caption" er jaygay tomar kotha likho.
   album: [
-    {src:"assets/album/01.jpg", cap:"Every sunset is better with you", when:"", pos:"50% 50%"},
-    {src:"assets/album/02.jpg", cap:"Rainy days, warm hearts",         when:"", pos:"50% 50%"},
-    {src:"assets/album/03.jpg", cap:"Coffee tastes sweeter with you",  when:"", pos:"50% 50%"},
-    {src:"assets/album/04.jpg", cap:"Just for you",                    when:"", pos:"50% 50%"},
-    {src:"assets/album/05.jpg", cap:"Wishes we make together",         when:"", pos:"50% 50%"},
-    {src:"assets/album/06.jpg", cap:"You lift me higher",              when:"", pos:"50% 50%"},
-    {src:"assets/album/07.jpg", cap:"Written in the stars",            when:"", pos:"50% 50%"},
-    {src:"assets/album/08.jpg", cap:"Words I never say enough",        when:"", pos:"50% 50%"},
-    {src:"assets/album/09.jpg", cap:"Two hearts, one path",            when:"", pos:"50% 50%"},
-    {src:"assets/album/10.jpg", cap:"Sailing through life with you",   when:"", pos:"50% 50%"},
-    {src:"assets/album/11.jpg", cap:"Forever starts here",             when:"", pos:"50% 50%"}
+    {src:"assets/album/01.jpg", cap:"Add caption 1", when:""},
+    {src:"assets/album/02.jpg", cap:"Add caption 2",         when:""},
+    {src:"assets/album/03.jpg", cap:"Add caption 3",  when:""},
+    {src:"assets/album/04.jpg", cap:"Add caption 4",                    when:""},
+    {src:"assets/album/05.jpg", cap:"Add caption 5",         when:""},
+    {src:"assets/album/06.jpg", cap:"Add caption 6",              when:""},
+    {src:"assets/album/07.jpg", cap:"Add caption 7",            when:""},
+    {src:"assets/album/08.jpg", cap:"Add caption 8",        when:""},
+    {src:"assets/album/09.jpg", cap:"Add caption 9",            when:""},
+    {src:"assets/album/10.jpg", cap:"Add caption 10",   when:""},
+    {src:"assets/album/11.jpg", cap:"Add caption 11",             when:""}
   ],
   // p7 album-er cover + shesh page
   albumTitle: "Our little love album",   // p7-er upore likha
@@ -60,6 +62,7 @@ window.CONFIG = {
   wallTitle: "All of us, together",
   wallSub: "tap any piece of our heart",
   wallFoot: "every little piece is a memory ♡",
+  wallLoved: "♡ {n} / {m} loved",   // heart-e tap korle ei counter barbe. {n}={loved koyta}, {m}={mot picture}
 
   // ---- STARS (p18 "Connect our stars") : heart complete hole name-er niche ei line ashbe ----
   starLine: "my favourite constellation",
@@ -70,20 +73,20 @@ window.CONFIG = {
   // ---- REASONS JAR (p20 "A jar full of reasons") : jar-e protita heart-e ekta karon. 12 ta rakho (4..16 chalbe). Choto, sweet, tomar nijer kotha-o likhte paro ----
   reasonsTitle: "A jar full of reasons 💌",
   reasons: [
-    "your laugh",
-    "the way you care about everyone",
-    "your kindness, even when nobody notices",
-    "how safe home feels with you",
-    "your smile on an ordinary day",
-    "the way you make small things special",
-    "your quiet strength",
-    "how you really listen",
-    "your sleepy morning face",
-    "the way you believe in me",
-    "you, exactly as you are",
-    "every tomorrow with you"
+    "Add reason 1",
+    "Add reason 2",
+    "Add reason 3",
+    "Add reason 4",
+    "Add reason 5",
+    "Add reason 6",
+    "Add reason 7",
+    "Add reason 8",
+    "Add reason 9",
+    "Add reason 10",
+    "Add reason 11",
+    "Add reason 12"
   ],
-  reasonsEnd: "…and a thousand more I haven't said yet ♡",
+  reasonsEnd: "Add your closing line",
 
   // ---- LOVE METER (p16 "A very serious question") ----
   loveQ1: "How much do you love me?",
@@ -102,7 +105,7 @@ window.CONFIG = {
 
   // ---- FINAL PAGE extras (p12) ----
   // secret: orb-er (naam-er golpar) upor 1.2 second-er moddhe 3 bar tap korle ei chhoto note ashe; note-e tap korle ba abar 3 bar tap korle lukiye jay
-  secret: "P.S. You are my favourite thing, always. ♡",
+  secret: "Add your secret note",   // <-- tomar gopon chhoto note
   // since: "YYYY-MM-DD" dile final page-e live "together for 2 years 3 months 14 days" ashbe (prottek second-e update). Khali "" = kichu dekhabe na
   since: "",
   // dob: "YYYY-MM-DD" (jonmodin) dile "19 years = 6,939 days" ashbe. Khali "" = kichu dekhabe na
@@ -116,12 +119,12 @@ window.CONFIG = {
   bowTitle: "a little something, for you",
   bowHint: "pull back · aim · let go",
   // bowNotes: chhoto (decoy) gem heart-e tir lagle ekta kore love note ashe (ghure ghure, 1 ta 1 ta kore). Nijer kotha likhte paro, joto khushi (choto rakho)
-  bowNotes: [
-    "you make ordinary days feel special",
-    "thank you for being you",
-    "I'm so lucky it's you",
-    "you deserve every good thing",
-    "my favourite person, always"
+  bowNotes: [   // <-- tomar 5 ta chhoto message
+    "Add your message 1",
+    "Add your message 2",
+    "Add your message 3",
+    "Add your message 4",
+    "Add your message 5"
   ],
   // bowPerfect: tir thik majhkhane (bullseye) lagle ei lekha ashe. Onno jaygay lagle "right in the heart ✨"
   bowPerfect: "bullseye 💘",
@@ -131,7 +134,7 @@ window.CONFIG = {
   haptics: true,
 
   // ---- LETTER ----
-  letter: "I keep thinking about how lucky I got with you. You have seen me at my worst and stayed anyway, and I do not say thank you nearly enough for that. This year, I hope life is gentle with you, that your days are full of laughter, and that you always know how loved you are.",
+  letter: "Add your letter here. Write everything you feel, in your own words. This is the letter that gets typed out on the envelope page.",   // <-- TOMAR CHITHI ekhane (joto boro khushi)
   // scrollNext: true = prottek page-e (jekhane "Keep going" ache) page-er kaj shesh hole niche ekta chhoto chevron mark ashbe; upore scroll korle
   // "UP NEXT" glass card (porer page-er naam + progress ring + button) uthe ashbe. false = ager moto shorashori Keep going button
   scrollNext: true,
@@ -140,6 +143,6 @@ window.CONFIG = {
   noPull: true,
   // nextTitles: card-e porer page-er naam. Key = ekhon je page-e acho, value = je lekha dekhabe. Khali {} = default naam. Example: {6:"Balloons are done 🎈", 12:"Watch it all again"}
   nextTitles: {},
-  finalLine: "Another year of you, my favourite part of every single day.",   // last page, name er niche
-  signoff: "With all my love,"   // letter-er sheshe, tarpor "from" name ashe (last page-er handwriting line-eo ei signoff + from)
+  finalLine: "Add your final message here",   // <-- last page-er message, name er niche
+  signoff: "Add sign-off,"   // letter-er sheshe, tarpor "from" name ashe (last page-er handwriting line-eo ei signoff + from)
 };

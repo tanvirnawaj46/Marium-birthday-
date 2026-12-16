@@ -10,7 +10,7 @@ dile ei dummy gulo muche felbe.
 SOBCHEYE SOHOJ UPAY (code-e kichu chhuite hobe na)
 --------------------------------------------------
 1) Nijer picture gulo-r naam dao:  01.jpg, 02.jpg, 03.jpg ... (dummy-r SHOMAN naam).
-2) GitHub-e jao: Marium-birthday- repo -> assets -> album folder.
+2) GitHub-e jao: tomar website-er repo -> assets -> album folder.
    "Add file" -> "Upload files" -> picture gulo drag koro -> "Commit changes".
    Same naam-er file dile dummy-r jaygay tomar picture boshe jabe.
 3) 1-2 minute pore site refresh koro (Safari-te tab bondho kore abar kholo).

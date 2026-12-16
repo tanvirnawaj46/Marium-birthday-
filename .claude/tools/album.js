@@ -240,4 +240,68 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
    ok(f.p95<100,'perf: p95 frame time under 100ms at 4x CPU throttle + software canvas ('+f.p95.toFixed(1)+', identical runs vary 50..83)');
    await t.cdp.send('Emulation.setCPUThrottlingRate',{rate:1});await t.c.close()}
  }
+ if(SEC.includes('wall')){
+  console.log('--- WALL');
+  const go14=async t=>{await t.p.evaluate(()=>{started=true;go(14)});await t.p.waitForTimeout(900)};
+  // ---- 1. layout + aspect assignment + assembly + gating
+  {const t=await mk();await go14(t);
+   await t.p.evaluate(()=>{window.__c={};['star','chime','glint','burst'].forEach(k=>{const f=SFX[k];__c[k]=0;SFX[k]=(...a)=>{__c[k]++;return f(...a)}})});
+   await t.p.waitForTimeout(600);
+   const mid=await t.p.evaluate(()=>({g14:document.querySelector('#g14').className,beat:document.querySelector('#wl').className}));
+   ok(!mid.g14.includes('show')&&!mid.beat.includes('beat'),'wall: gate button + beat wait for the assembly ('+mid.g14+' | '+mid.beat+')');
+   await t.p.waitForTimeout(5200);
+   const L=await t.p.evaluate(()=>{const R=e=>{const r=e.getBoundingClientRect();return{x:r.x,y:r.y,w:r.width,h:r.height}};
+    const tl=[...document.querySelectorAll('#wall .wt')].map(e=>({id:e.dataset.s||'',r:R(e),ph:!e.classList.contains('wd'),pos:(e.querySelector('img')||{style:{}}).style.objectPosition}));
+    return{tl,g14:document.querySelector('#g14').className,wl:document.querySelector('#wl').className,chip:document.querySelector('#wchip').textContent,vw:innerWidth,vh:innerHeight,c:__c,
+     chipR:R(document.querySelector('#wchip')),foot:R(document.querySelector('#wfoot'))}});
+   ok(L.tl.length===11,'wall: 11 tiles ('+L.tl.length+')');
+   ok(L.tl.every(o=>o.r.x>=0&&o.r.x+o.r.w<=L.vw&&o.r.y>=26&&o.r.y+o.r.h<=L.vh-26),'wall: every tile inside the viewport, top/bottom 26px clear');
+   let ov=0;for(let i=0;i<L.tl.length;i++)for(let j=i+1;j<L.tl.length;j++){const a=L.tl[i].r,b=L.tl[j].r;if(a.x<b.x+b.w-1&&b.x<a.x+a.w-1&&a.y<b.y+b.h-1&&b.y<a.y+a.h-1)ov++}
+   ok(ov===0,'wall: no tiles overlap ('+ov+')');
+   ok(L.wl.includes('beat'),'wall: heart beats after assembly');ok(L.g14.includes('show'),'wall: Keep going shown after assembly ('+L.g14+')');
+   ok(/0 \/ 11/.test(L.chip),'wall: loved chip "'+L.chip+'"');ok(L.c.star>=8,'wall: rising star notes while tiles land ('+L.c.star+')');ok(L.c.chime>=1,'wall: chime at the end');
+   ok(L.chipR.y+L.chipR.h<L.foot.y+2&&L.foot.y+L.foot.h<L.vh-26,'wall: chip + foot line stacked and clear of the bottom strip');
+   // tall photos sit in the 1x2 slots: the 4 narrowest tiles must have the 4 narrowest photo aspects
+   const as=await t.p.evaluate(()=>[...document.querySelectorAll('#wall .wt:not(.wd)')].map(e=>{const i=e.querySelector('img'),r=e.getBoundingClientRect();return{ta:r.width/r.height,pa:i.naturalWidth/i.naturalHeight}}));
+   const narrow=as.filter(o=>o.ta<.75).sort((a,b)=>a.pa-b.pa),rest=as.filter(o=>o.ta>=.75);
+   ok(narrow.length>=3&&narrow.every(o=>o.pa<=Math.min(...rest.map(r=>r.pa))+.35),'wall: narrow tiles hold the tallest photos');
+   await shot(t.p,'wall_done');ok(t.er.length===0,'wall: no errors '+JSON.stringify(t.er));await t.c.close()}
+  // ---- 2. tap a tile -> viewer on the right picture, love -> badge + chip, close -> back
+  {const t=await mk();await go14(t);await t.p.waitForTimeout(5800);
+   const pick=await t.p.evaluate(()=>{const e=[...document.querySelectorAll('#wall .wt:not(.wd)')][3];const r=e.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2,lab:e.getAttribute('aria-label')}});
+   await t.p.touchscreen.tap(pick.x,pick.y);await t.p.waitForTimeout(900);
+   const v=await S(t.p);ok(v.on,'wall: tapping a tile opens the viewer ('+v.n+')');
+   await t.p.tap('#lbh');await t.p.waitForTimeout(500);
+   await t.p.tap('#lbx');await t.p.waitForTimeout(1000);
+   const a=await t.p.evaluate(()=>({on:LB.isOn(),chip:document.querySelector('#wchip').textContent,lv:document.querySelectorAll('#wall .lv').length}));
+   ok(!a.on,'wall: viewer closes');ok(/1 \/ 11/.test(a.chip)&&a.lv===1,'wall: loved -> badge + chip ('+a.chip+', '+a.lv+')');
+   await t.p.reload();await t.p.waitForTimeout(700);await go14(t);await t.p.waitForTimeout(800);
+   ok(await t.p.evaluate(()=>/1 \/ 11/.test(document.querySelector('#wchip').textContent)),'wall: loved state survives a reload');
+   ok(t.er.length===0,'wall: no errors '+JSON.stringify(t.er));await t.c.close()}
+  // ---- 3. tap during the assembly = skip to the finished heart; decorative tile = no viewer
+  {const t=await mk();await go14(t);await t.p.waitForTimeout(900);
+   const pt=await t.p.evaluate(()=>{const e=document.querySelector('#wall .wt');const r=e.getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2]});
+   await t.p.touchscreen.tap(pt[0],pt[1]);await t.p.waitForTimeout(1800);
+   const s2=await t.p.evaluate(()=>({on:LB.isOn(),wl:document.querySelector('#wl').className}));
+   ok(!s2.on,'wall: tap while assembling does not open the viewer');ok(s2.wl.includes('beat'),'wall: tap while assembling skips to the finished heart ('+s2.wl+')');
+   await t.c.close()}
+  // ---- 4. fewer photos than tiles -> decorative glass tiles, no viewer
+  {const t=await mk();await t.p.evaluate(()=>{ALB.length=6});await go14(t);await t.p.waitForTimeout(5500);
+   const d=await t.p.evaluate(()=>({n:document.querySelectorAll('#wall .wt').length,dec:document.querySelectorAll('#wall .wt.wd').length,chip:document.querySelector('#wchip').textContent}));
+   ok(d.n===11&&d.dec===5,'wall: 6 photos -> 6 photo tiles + 5 decorative ('+d.dec+' decorative)');ok(/\/ 6/.test(d.chip),'wall: chip counts photos only ('+d.chip+')');
+   const dp=await t.p.evaluate(()=>{const e=document.querySelector('#wall .wt.wd');const r=e.getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2]});
+   await t.p.touchscreen.tap(dp[0],dp[1]);await t.p.waitForTimeout(500);ok(!(await t.p.evaluate(()=>LB.isOn())),'wall: decorative tile never opens the viewer');
+   ok(t.er.length===0,'wall: no errors '+JSON.stringify(t.er));await t.c.close()}
+  // ---- 5. reduced motion: no flight animation, still finishes
+  {const t=await mk({reducedMotion:'reduce'});await go14(t);await t.p.waitForTimeout(3500);
+   const r=await t.p.evaluate(()=>({g14:document.querySelector('#g14').className,wl:document.querySelector('#wl').className}));
+   ok(r.g14.includes('show')&&r.wl.includes('on'),'wall: reduced motion finishes quickly ('+r.g14+' | '+r.wl+')');await t.c.close()}
+  // ---- 6. 4x CPU frame times during the assembly + beat
+  {const t=await mk();await t.p.waitForTimeout(100);await t.cdp.send('Emulation.setCPUThrottlingRate',{rate:4});await go14(t);
+   await t.p.evaluate(()=>{window.__f=[];let l=performance.now();const f=n=>{__f.push(n-l);l=n;requestAnimationFrame(f)};requestAnimationFrame(f)});
+   await t.p.waitForTimeout(7000);
+   const f=await t.p.evaluate(()=>{const a=__f.slice(5).sort((x,y)=>x-y);return{n:a.length,avg:a.reduce((s,v)=>s+v,0)/a.length,p95:a[Math.floor(a.length*.95)],max:a[a.length-1]}});
+   console.log('INFO 4x throttle wall frames',JSON.stringify({n:f.n,avg:+f.avg.toFixed(1),p95:+f.p95.toFixed(1),max:+f.max.toFixed(1)}));
+   ok(f.p95<100,'wall perf: p95 under 100ms at 4x CPU ('+f.p95.toFixed(1)+')');await t.cdp.send('Emulation.setCPUThrottlingRate',{rate:1});await t.c.close()}
+ }
  await b.close();console.log(bad?'FAILED '+bad:'ALL OK');process.exit(bad?1:0)})();

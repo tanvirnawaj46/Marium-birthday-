@@ -164,7 +164,7 @@ const FLT={
  11:{e:['🎉','✨','🎈','⭐','🫧'],m:['rise'],o:['#f472b6','#818cf8','#fbbf24']},
  12:{e:['🎈','🌷','🌸','🦋','✨','💖','🎀','⭐','🫧'],m:['rise','bob'],n:10,o:['#6366f1','#ec4899','#22d3ee']},
  13:{e:['🎵','🎶','💗','✨','🫧','🎀'],m:['rise'],o:['#ff9ed1','#a78bfa','#7dd3fc']},
- 14:{e:['🦋','🌸','💗','✨','🎀','🌷'],m:['bob','fall'],o:['#ffb4a8','#f9a8d4','#c4b5fd']}
+ 14:{e:['🦋','🌸','💗','✨','🎀','🌷'],m:['bob','fall'],n:6,o:['#ffb4a8','#f9a8d4','#c4b5fd']}
 };FLT[5]=FLT[4];FLT[9]=FLT[8];
 (function(){const R=(a,b)=>a+Math.random()*(b-a);
  $$('.pg').forEach(pg=>{const t=FLT[+pg.id.slice(1)];if(!t)return;const L=document.createElement('div');L.className='fl';
@@ -636,7 +636,7 @@ init[6]=()=>{cancelAnimationFrame(balRAF);const f=$('#bfield'),cd=$('#cards'),R=
 const PIC_EXT=['jpg','jpeg','png','webp','JPG','JPEG','PNG','WEBP'];
 function picList(src){src=String(src||'');const m=/^(.*?)(?:\.([A-Za-z0-9]{2,5}))?$/.exec(src),b=m[1],e=m[2],L=[src];PIC_EXT.forEach(x=>{if(x!==e){const u=b+'.'+x;if(!L.includes(u))L.push(u)}});return L}
 const ALB=(()=>{const raw=Array.isArray(C.album)&&C.album.length?C.album:[].concat(C.photos||[],C.photos2||[]);
- return raw.map(p=>typeof p==='string'?{src:p}:p).filter(p=>p&&p.src).map((p,i)=>({i,src:String(p.src),cap:String(p.cap!=null?p.cap:p.caption!=null?p.caption:''),when:p.when?String(p.when):'',pos:String(p.pos||'50% 50%'),frame:/^(tall|port|sq|land|wide)$/.test(p.frame)?p.frame:''}))})();
+ return raw.map(p=>typeof p==='string'?{src:p}:p).filter(p=>p&&p.src).map((p,i)=>({i,src:String(p.src),cap:String(p.cap!=null?p.cap:p.caption!=null?p.caption:''),when:p.when?String(p.when):'',pos:String(p.pos||'50% 50%'),pos0:p.pos?String(p.pos):'',frame:/^(tall|port|sq|land|wide)$/.test(p.frame)?p.frame:''}))})();
 // <img> for one picture (cover-cropped through object-position); walks the extension list on error; p.url / p.w / p.h are filled in when it loads
 function picImg(p,cls){const im=new Image(),L=picList(p.url||p.src);let k=0;im.decoding='async';im.draggable=false;if(cls)im.className=cls;im.alt=p.cap||'';im.style.objectPosition=p.pos||'50% 50%';
  im.onload=()=>{p.url=p.url||im.currentSrc||im.src;p.w=im.naturalWidth||p.w;p.h=im.naturalHeight||p.h;im.classList.add('ld')};
@@ -675,7 +675,7 @@ const LB=(()=>{
  // shared-element start state: where the thumbnail's crop sits, expressed as transform + clip-path of the (final-size) frame
  function flipFrom(box,p,f){if(!box||!box.isConnected)return null;const r=box.getBoundingClientRect();if(r.width<10||r.height<10)return null;
   const ix=Math.max(0,Math.min(r.right,VW)-Math.max(r.left,0)),iy=Math.max(0,Math.min(r.bottom,VH)-Math.max(r.top,0));if(ix*iy<r.width*r.height*.35)return null;
-  const iw=p.w||4,ih=p.h||5,im=box.tagName==='IMG'?null:box.querySelector('img'),k=im&&parseFloat(getComputedStyle(im).scale)||1,c0=Math.max(r.width/iw,r.height/ih),c=c0*k,s=c*iw/f.w,[px,py]=ppos(p.pos),cx0=r.left+r.width/2,cy0=r.top+r.height/2,
+  const iw=p.w||4,ih=p.h||5,im=box.tagName==='IMG'?null:box.querySelector('img'),ie=box.tagName==='IMG'?box:im,k=im&&parseFloat(getComputedStyle(im).scale)||1,c0=Math.max(r.width/iw,r.height/ih),c=c0*k,s=c*iw/f.w,[px,py]=ppos(ie?getComputedStyle(ie).objectPosition:p.pos),cx0=r.left+r.width/2,cy0=r.top+r.height/2,
    X0=cx0+(r.left+(r.width-iw*c0)*px-cx0)*k,Y0=cy0+(r.top+(r.height-ih*c0)*py-cy0)*k,rad=parseFloat(getComputedStyle(box).borderTopLeftRadius)||0; // k = current zoom of the picture inside its frame (Ken Burns), about the frame centre
   return{tf:`translate(${n2(X0-f.x)}px,${n2(Y0-f.y)}px) scale(${s.toFixed(5)})`,clip:`inset(${n2((r.top-Y0)/s)}px ${n2(f.w-(r.right-X0)/s)}px ${n2(f.h-(r.bottom-Y0)/s)}px ${n2((r.left-X0)/s)}px round ${n2(rad/s)}px)`}}
  const END_CLIP='inset(0px 0px 0px 0px round 18px)',hideBox=b=>{if(bxh&&bxh!==b)showBox();bxh=b;b.style.visibility='hidden'},showBox=()=>{if(bxh){bxh.style.visibility='';bxh=null}};
@@ -735,14 +735,6 @@ const LB=(()=>{
  addEventListener('resize',()=>{if(!isOn)return;clearTimeout(rzt);rzt=setTimeout(()=>{if(!isOn||busy||closing||g)return;measure();slides.forEach(place);tx=-cur*VW;st.style.transform=`translate3d(${tx}px,0,0)`},120)});
  return{open,close:()=>close(),kill,isOn:()=>isOn,cur:()=>cur}
 })();
-// ---------- 7: gallery ----------
-// ---- N8a: photos "develop" like instant film (cream overlay fades out; tap = instant reveal) ----
-function develop(d,im,delay){const o=document.createElement('i');o.className='dev';d.append(o);d.classList.add('dvl');
- const fit=()=>{if(!im.offsetWidth)return;o.style.cssText=`left:${im.offsetLeft-4}px;top:${im.offsetTop-4}px;width:${im.offsetWidth+8}px;height:${im.offsetHeight+8}px;right:auto;bottom:auto;aspect-ratio:auto`};later(fit,80);later(fit,700);
- let a=null,ia=null;const end=()=>{o.remove();d.classList.remove('dvl')};
- const start=()=>{if(a||!o.isConnected)return;a=o.animate([{opacity:1},{opacity:1,offset:.12},{opacity:0}],{duration:2400,delay,easing:'ease-in-out',fill:'both'});a.onfinish=end;ia=im.animate([{scale:1.02},{scale:1}],{duration:2800,delay,easing:'ease-out',fill:'both'})};
- const reveal=()=>{if(!o.isConnected)return;if(a)a.cancel();if(ia)ia.cancel();fit();o.animate([{opacity:.9},{opacity:0}],{duration:260,fill:'forwards'}).onfinish=end;SFX.photo()};
- d._dev={start,reveal};return d._dev}
 // ---------- 7: LOVE ALBUM (Job 13, step 2) ----------
 // A hardcover album: the cover opens in 3D (one-shot WAAPI), then the pages live in a NATIVE horizontal scroll-snap track (#car: finger-following, momentum and snapping for free).
 // Every page gets the frame style that fits the picture's REAL shape (picClass): tall = rose-gold mirror bezel, port = classic print + gold corners, sq = polaroid, land = taped print,
@@ -870,12 +862,74 @@ init[7]=()=>{
 const BN=/[\u0980-\u09FF]/;
 function wrapEmoji(r){(r||document).querySelectorAll('.top').forEach(e=>{if(e.children.length||e.dataset.em)return;e.dataset.em=1;e.innerHTML=e.textContent.replace(/(\p{Extended_Pictographic}\uFE0F?)/gu,'<span class="em">$1</span>')})}
 function tagBn(r){(r||document).querySelectorAll('h1,h2,h3,p,small,div,span,button').forEach(e=>{if(!e.parentElement.closest('.bn')&&[...e.childNodes].some(n=>n.nodeType==3&&BN.test(n.textContent)))e.classList.add('bn')})}
-// ---------- 14: gallery 2 ----------
 $('#g7').onclick=()=>go(nextOf(7));$('#g14').onclick=()=>go(nextOf(14));
-init[14]=()=>{$('#t14').textContent=C.wallTitle||'';$('#s14').textContent=C.wallSub||'';const g=$('#g2'),b=$('#g14'),WS=ALB.slice(-5);g.innerHTML='';b.classList.remove('show');
- WS.forEach((p,i)=>{const d=document.createElement('div');d.className='fr f'+(i+1);const im=picImg(p);d.append(im);const sp=document.createElement('span');sp.textContent=p.cap||'';d.append(sp);
-  d.onclick=()=>{if(d.classList.contains('dvl')){d._dev.reveal();return}if(im.classList.contains('bad'))return;LB.open(ALB,p.i,im,j=>{const q=g.children[j-WS[0].i];return q&&q.querySelector('img')})};g.append(d);develop(d,im,[1100,2000,2900,3600,4400][i]).start()});
- later(()=>burst(W/2,H*.4,60,true),900);[1.3,2.2,3.1,3.8,4.6].forEach((t,i)=>later(()=>{const f=$('#g2 .f'+(i+1));if(!f)return;const r=f.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,16,true);SFX.cake()},t*1000));later(()=>b.classList.add('show'),5000);startRain(true,700)};
+// ---------- 14: HEART WALL (Job 13, step 3) ----------
+// 11 rounded photo tiles on a 7x6 pixel-heart grid (tiles A..K below). Pictures are matched to tile SHAPES by their real aspect: the narrowest ones go to the tall 1x2 tiles, the ones closest
+// to square to the big 2x2 tiles, the rest to the small ones. Fewer pictures than tiles = the others become decorative glass tiles. The tiles fly in from seeded random spots and lock
+// with a bounce (one-shot WAAPI, rising star notes), then the whole heart beats softly (ONE wrapper, scale only) over a pink glow; a light sweep crosses the tiles now and then (JS-timed one-shot
+// WAAPI, never infinite). Tap a tile = the shared viewer (tap while it assembles = skip), loved pictures get a small heart badge + the counter chip. Timers go through wlater (cleared on skip / page change).
+const WSL=[{k:'A',c:1,r:0,w:2,h:2},{k:'B',c:4,r:0,w:2,h:2},{k:'C',c:0,r:1,w:1,h:2},{k:'E',c:3,r:1,w:1,h:2},{k:'D',c:6,r:1,w:1,h:2},{k:'F',c:1,r:2,w:2,h:2},{k:'G',c:4,r:2,w:2,h:2},{k:'H',c:3,r:3,w:1,h:2},{k:'I',c:2,r:4,w:1,h:1},{k:'J',c:4,r:4,w:1,h:1},{k:'K',c:3,r:5,w:1,h:1}];
+const WFILL='ABFGEHCDIJK'; // tiles that become photos first when there are fewer than 11 pictures (symmetric pairs, the tip last)
+const WSTAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+SPK(12,12,11)+'"/></svg>';
+let wlSync=null,wlRz=0,wlTok=0;addEventListener('albloved',()=>wlSync&&wlSync());
+addEventListener('resize',()=>{if(cur!==14)return;clearTimeout(wlRz);wlRz=setTimeout(()=>{if(cur===14&&wlSync)wlSync(1)},160)});
+init[14]=()=>{
+ const pg=$('#p14'),wl=$('#wl'),wall=$('#wall'),chip=$('#wchip'),foot=$('#wfoot'),btn=$('#g14'),T=++wlTok,wt=[];
+ const wlater=(f,ms)=>{const t=setTimeout(f,ms);timers.push(t);wt.push(t);return t};
+ $('#t14').textContent=C.wallTitle||'';wrapEmoji(pg);$('#s14').textContent=C.wallSub||'';foot.textContent=C.wallFoot||'';
+ wall.innerHTML='';wl.className='';chip.className='';chip.textContent='';foot.className='';btn.classList.remove('show');wlSync=null;
+ wl.querySelectorAll('.wsp').forEach(e=>e.remove());
+ [[-3,6,0],[103,12,.9],[-1,92,1.7],[101,88,.4]].forEach(([x,y,d],i)=>{const e=document.createElement('span');e.className='wsp';e.style.cssText=`left:${x}%;top:${y}%;--d:${d}s;--z:${i%2?1:.8}`;e.innerHTML=WSTAR;wl.append(e)});
+ // the pictures: dimensions first (cached from the album, so this is instant), a failed file is skipped
+ Promise.race([Promise.all(ALB.slice(0,14).map(picInfo)),new Promise(r=>setTimeout(r,1500))]).then(()=>{if(T===wlTok&&cur===14)build()});
+ function build(){
+  const photos=ALB.slice(0,14).filter(p=>!p.bad).slice(0,11),n=photos.length,chosen=WFILL.slice(0,n),asp=p=>p.w&&p.h?p.w/p.h:.75,byI=(a,b)=>a.i-b.i;
+  // ---- match pictures to tile shapes ----
+  const tallS=['C','E','H','D'].filter(k=>chosen.includes(k)),bigS=['A','B','F','G'].filter(k=>chosen.includes(k)),smS=['I','J','K'].filter(k=>chosen.includes(k));
+  const byA=[...photos].sort((a,b)=>asp(a)-asp(b)||a.i-b.i),tg=byA.slice(0,tallS.length).sort(byI),rest=byA.slice(tallS.length).sort((a,b)=>Math.abs(Math.log(asp(a)))-Math.abs(Math.log(asp(b)))||a.i-b.i);
+  const bg=rest.slice(0,bigS.length).sort(byI),sm=rest.slice(bigS.length).sort(byI),asg={};
+  tallS.forEach((k,j)=>asg[k]=tg[j]);bigS.forEach((k,j)=>asg[k]=bg[j]);smS.forEach((k,j)=>asg[k]=sm[j]);
+  const WP=[...photos].sort(byI),tiles=[];let dk=0;
+  WSL.forEach(s=>{const el=document.createElement('div'),p=asg[s.k],t={s,p,el};el.className='wt'+(p?'':' wd');el.dataset.k=s.k;
+   if(p){el.setAttribute('role','button');el.tabIndex=0;el.setAttribute('aria-label',`${p.cap||'Photo'} (${WP.indexOf(p)+1} / ${WP.length})`);el.append(t.im=picImg(p));
+    el.insertAdjacentHTML('beforeend','<i class="wg"></i><b class="wlv">'+HB+'</b>');t.g=el.querySelector('.wg');
+    el.onclick=()=>{if(!done){skip();return}LB.open(WP,WP.indexOf(p),el,j=>{const q=tiles.find(x=>x.p===WP[j]);return q&&q.el})};
+    el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.onclick()}}}
+   else{el.setAttribute('aria-hidden','true');el.insertAdjacentHTML('beforeend',(dk++%2?WSTAR:HB)+'<i class="wg"></i>');t.g=el.querySelector('.wg');
+    el.onclick=()=>{if(!done){skip();return}const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,9,true);SFX.star((dk+tiles.indexOf(t))%12)}}
+   tiles.push(t);wall.append(el)});
+  // ---- geometry: cell size from the free width / height, tiles placed in px ----
+  const G=5;let cell=0;
+  function geo(){const aw=Math.min(pg.clientWidth-28,470),ah=Math.max(220,pg.clientHeight-372);cell=Math.max(30,Math.floor(Math.min((aw-6*G)/7,(ah-5*G)/6)));
+   wall.style.width=wl.style.width=7*cell+6*G+'px';wall.style.height=wl.style.height=6*cell+5*G+'px';wall.style.setProperty('--wr',Math.round(cell*.24)+'px');
+   tiles.forEach(t=>{const S=t.el.style,s=t.s;S.left=s.c*(cell+G)+'px';S.top=s.r*(cell+G)+'px';S.width=s.w*cell+(s.w-1)*G+'px';S.height=s.h*cell+(s.h-1)*G+'px';
+    if(t.im){const ta=(s.w*cell+(s.w-1)*G)/(s.h*cell+(s.h-1)*G),a=asp(t.p);t.im.style.objectPosition=t.p.pos0||(a<ta?'50% 30%':'50% 50%')}   // crop cuts the height = faces sit in the upper third; cuts the width = centred
+    else t.el.style.setProperty('--ic',Math.round(Math.min(s.w*cell,s.h*cell)*.42)+'px')})}
+  geo();
+  // ---- loved hearts: badge on the tile + counter chip ----
+  let lastN=-1;
+  function loved(pop){const k=WP.filter(p=>LOVED.has(p.src)).length;tiles.forEach(t=>t.p&&t.el.classList.toggle('lv',LOVED.has(t.p.src)));
+   if(!WP.length){chip.style.display='none';return}chip.textContent=(C.wallLoved||'♡ {n} / {m} loved').replace('{n}',k).replace('{m}',WP.length);
+   if(pop&&k>lastN&&lastN>=0&&!RM)chip.animate([{transform:'scale(1)'},{transform:'scale(1.14)',offset:.4},{transform:'scale(1)'}],{duration:380,easing:'ease-out'});lastN=k}
+  loved();wlSync=full=>{if(full){geo();return}loved(1)};
+  // ---- the assembly: bottom -> top, rising star notes ----
+  let done=0;const ord=[...tiles].sort((a,b)=>(b.s.r+b.s.h/2)-(a.s.r+a.s.h/2)||a.s.c-b.s.c);let sd=1408;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+  const STEP=RM?60:120,DUR=RM?320:820,T0=RM?100:420;
+  wl.classList.add('on');
+  ord.forEach((t,j)=>{const a=rnd()*6.283,d=150+rnd()*150,dx=Math.cos(a)*d,dy=Math.sin(a)*d*.8,rot=(rnd()<.5?-1:1)*(14+rnd()*20),dl=T0+j*STEP;
+   t.an=t.el.animate(RM?[{opacity:0},{opacity:1}]:[{transform:`translate(${dx.toFixed(0)}px,${dy.toFixed(0)}px) rotate(${rot.toFixed(0)}deg) scale(.55)`,opacity:0},{opacity:1,offset:.22},{transform:'translate(0px,0px) rotate(0deg) scale(1)',opacity:1}],
+    {duration:DUR,delay:dl,easing:RM?'ease-out':'cubic-bezier(.3,1.3,.5,1)',fill:'backwards'});
+   wlater(()=>{if(done)return;SFX.star(j);const r=t.el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,6)},dl+DUR*.74)});
+  const end=T0+(ord.length-1)*STEP+DUR;
+  function finish(quiet){if(done)return;done=1;wl.classList.add('beat');chip.classList.add('in');foot.classList.add('in');
+   const r=wall.getBoundingClientRect();if(!quiet){SFX.chime();burst(r.left+r.width/2,r.top+r.height*.42,34,true)}
+   wlater(()=>btn.classList.add('show'),quiet?200:900);if(!RM)wlater(loop,quiet?900:1700)}
+  function skip(){if(done)return;wt.forEach(clearTimeout);wt.length=0;tiles.forEach(t=>{if(t.an)try{t.an.finish()}catch(e){}});finish(1)}
+  wlater(finish,end+80);
+  // ---- light sweep across the tiles (one-shot WAAPI, diagonal order) ----
+  function sweep(){if(RM||cur!==14||LB.isOn())return;tiles.forEach(t=>{const d=(t.s.c+t.s.w/2+t.s.r+t.s.h/2)*85;t.g.animate([{transform:'translateX(-125%)'},{transform:'translateX(125%)'}],{duration:760,delay:d,easing:'ease-in-out'})})}
+  function loop(){if(cur!==14)return;sweep();wlater(loop,7000)}
+ }};
 // ---------- 8/9: envelope ----------
 init[8]=()=>{$('#h8').textContent=`One last thing, ${C.name}...`;$('#s8').textContent=`${C.from} wrote you a letter.`;
  $$('#seal b').forEach(b=>b.textContent=C.name[0].toUpperCase());$('#mto').textContent=`For ${C.name} ♥`;
