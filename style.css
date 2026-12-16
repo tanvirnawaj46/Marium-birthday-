@@ -434,9 +434,9 @@ img{-webkit-user-drag:none;-webkit-touch-callout:none}
 /* typing: ink-in letters, glowing pen caret, drifting dust */
 #ltxt{min-height:2px}
 #ltxt .w{white-space:nowrap}
-#ltxt .c{display:inline-block;transform-origin:50% 85%;animation:inkin .4s cubic-bezier(.2,.9,.3,1) both,inkdry 1.6s ease-out both}
-@keyframes inkin{from{opacity:0;transform:translateY(7px) scale(.55) rotate(-5deg);filter:blur(2.5px)}55%{opacity:1}to{opacity:1;transform:none;filter:blur(0)}}
-@keyframes inkdry{from{color:#1e0f07;text-shadow:0 0 8px #ffc566aa}to{color:#5a4030;text-shadow:0 0 0 #0000}}
+#ltxt .c{display:inline-block;transform-origin:50% 85%;animation:inkin .36s cubic-bezier(.2,.9,.3,1) backwards,inkdry .9s ease-out backwards}
+@keyframes inkin{from{opacity:0;transform:translateY(7px) scale(.55) rotate(-5deg)}55%{opacity:1}to{opacity:1;transform:none}}
+@keyframes inkdry{from{color:#1e0f07}to{color:#5a4030}}
 #ltxt .cr{display:inline-block;width:2.5px;height:1.15em;margin-left:2px;vertical-align:text-bottom;border-radius:2px;background:linear-gradient(#e6a84e,#8a5a2b);box-shadow:0 0 10px #ffb84d,0 0 2px #fff8;animation:none}
 #ltxt .cr.idle{animation:crblink .8s ease-in-out infinite}
 @keyframes crblink{50%{opacity:.12}}
@@ -925,6 +925,7 @@ body:has(#p11.on) #mus{-webkit-backdrop-filter:none;backdrop-filter:none}
 #tree svg{filter:none}
 #tree .br{transform-box:view-box;transform-origin:var(--ox) var(--oy);scale:.02;opacity:0;animation:brgrow var(--bl,.9s) cubic-bezier(.3,.7,.3,1) var(--bd) forwards}
 @keyframes brgrow{to{scale:1;opacity:1}}
+#tree.grown .br{animation:none;scale:1;opacity:1}   /* growth finished: drop the ~140 finished SVG animations (each one still cost style work every frame) */
 #tree .cl{transform-box:fill-box;transform-origin:center;scale:0;opacity:0;animation:sakura-pop .85s cubic-bezier(.2,1.4,.4,1) var(--bd) forwards}
 #tree .sw{transform-box:view-box;transform-origin:var(--ox) var(--oy);animation:swayk 7s ease-in-out var(--sd,0s) infinite alternate}
 @keyframes swayk{from{rotate:-.7deg}to{rotate:.8deg}}

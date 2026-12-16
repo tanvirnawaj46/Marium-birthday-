@@ -545,7 +545,7 @@ function treeBuild(n){
   };
   return{html,paint};
 }
-init[3]=()=>{const p3=$('#p3');p3.classList.remove('in');void p3.offsetWidth;p3.classList.add('in');$('#g3').onclick=()=>go(2);{const T=treeBuild(RM?110:210),tr=$('#tree');tr.innerHTML=T.html;T.paint(tr)}$('#t3n').innerHTML=`Happy<br>Birthday, ${C.name}`;$('#t3a').textContent=`and just like that, you're turning ${C.age} ✨`;startRain(true,300);later(SFX.chime,1200)};
+init[3]=()=>{const p3=$('#p3');p3.classList.remove('in');void p3.offsetWidth;p3.classList.add('in');$('#g3').onclick=()=>go(2);{const T=treeBuild(RM?110:210),tr=$('#tree');tr.classList.remove('grown');tr.innerHTML=T.html;T.paint(tr);let mx=0;tr.querySelectorAll('.br').forEach(e=>{mx=Math.max(mx,parseFloat(e.style.getPropertyValue('--bd'))+parseFloat(e.style.getPropertyValue('--bl')||.9))});later(()=>tr.classList.add('grown'),(mx+.4)*1000)}$('#t3n').innerHTML=`Happy<br>Birthday, ${C.name}`;$('#t3a').textContent=`and just like that, you're turning ${C.age} ✨`;startRain(true,300);later(SFX.chime,1200)};
 // ---------- cake ----------
 const dripsRow=(y,xs,hs,d)=>xs.map((x,i)=>`<rect class="dr" style="animation-delay:${d+i*.12}s" x="${x}" y="${y}" width="9" height="${hs[i]}" rx="4.5" fill="#fff"/>`).join('');
 const cakeSVG=(c)=>`<svg class="cake${c?' static':''}" viewBox="0 0 260 210"><defs>
