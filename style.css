@@ -674,6 +674,8 @@ html.dtw.sxr :is(#bfield,#cst,#gst,#lmw){touch-action:none!important}
 #p12 .f-keep{margin-top:.3rem;padding:.85rem 1.25rem;border:1px solid #9b2f7840;border-radius:99px;background:#ffffff44;font:600 .74rem Fredoka;letter-spacing:.13em}
 #p12.run .f-keep{animation:fadekeep 1.2s ease 7.4s forwards}
 @keyframes fadekeep{to{opacity:.82}}
+#p12 a.f-pink{display:inline-block;text-decoration:none;margin-top:.7rem;color:#8f2a74;background:linear-gradient(150deg,#ffffffb0,#ffffff55);border-color:#ffffff99}
+#p12 a.f-pink[hidden]{display:none}
 #wp{position:fixed;inset:0;z-index:95;display:none;align-items:center;justify-content:center;background:rgba(251,224,241,.95);opacity:0}
 #wp.on{display:flex;animation:fadein .3s ease forwards}
 .wpc{display:flex;flex-direction:column;align-items:center;gap:.8rem;max-width:90vw}

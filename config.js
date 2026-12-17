@@ -144,5 +144,27 @@ window.CONFIG = {
   // nextTitles: card-e porer page-er naam. Key = ekhon je page-e acho, value = je lekha dekhabe. Khali {} = default naam. Example: {6:"Balloons are done 🎈", 12:"Watch it all again"}
   nextTitles: {},
   finalLine: "Add your final message here",   // <-- last page-er message, name er niche
-  signoff: "Add sign-off,"   // letter-er sheshe, tarpor "from" name ashe (last page-er handwriting line-eo ei signoff + from)
+  signoff: "Add sign-off,",   // letter-er sheshe, tarpor "from" name ashe (last page-er handwriting line-eo ei signoff + from),
+
+  // ======================= PINK ÉLÉGANCE (memories.html) =======================
+  // Final page-e ekta "open our memory book" link ashe -> memories.html (luxury pink scroll website: 7 section, lightbox, music).
+  // pink.enabled: false = link ta lukano thake. pink.linkText = link-er lekha.
+  // pink.music: "assets/music.mp3" (default) = ei website-er gaan, shudhu button tap korle baje (autoplay nei). "" = music button thakbe na. Nijer gaan dite file-er path likho.
+  // pink.photos: 15 ta picture, ORDER ei: [0]=hero boro picture, [1-4]=Little moments, [5-7]=Out there together, [8-9]=Good food, [10-14]=Frames to remember (polaroid).
+  //   Shohoj upay: assets/pink/ folder-e 01.webp ... 15.webp NAAME nijer picture rakho (jpg/png dileo cholbe, file-er naam same rakho: 01.jpg). Kono code lagbe na. Je kono shape-er photo cholbe.
+  //   Ba nicher list-e src bodlao. alt = screen-reader-er jonno chhoto bornona, pos = kon ongsho majhkhane thakbe (face upore hole "50% 25%").
+  pink:{
+    enabled: true,
+    linkText: "✦ open our memory book",
+    music: "assets/music.mp3",
+    photos: [
+      {src:"assets/pink/01.webp", alt:"A personal photograph", pos:"50% 30%"},
+      {src:"assets/pink/02.webp", alt:"A personal photograph"}, {src:"assets/pink/03.webp", alt:"A personal photograph"},
+      {src:"assets/pink/04.webp", alt:"A personal photograph"}, {src:"assets/pink/05.webp", alt:"A personal photograph"},
+      {src:"assets/pink/06.webp", alt:"A personal photograph"}, {src:"assets/pink/07.webp", alt:"A personal photograph"}, {src:"assets/pink/08.webp", alt:"A personal photograph"},
+      {src:"assets/pink/09.webp", alt:"A personal photograph"}, {src:"assets/pink/10.webp", alt:"A personal photograph"},
+      {src:"assets/pink/11.webp", alt:"A personal photograph"}, {src:"assets/pink/12.webp", alt:"A personal photograph"}, {src:"assets/pink/13.webp", alt:"A personal photograph"},
+      {src:"assets/pink/14.webp", alt:"A personal photograph"}, {src:"assets/pink/15.webp", alt:"A personal photograph"}
+    ]
+  },
 };

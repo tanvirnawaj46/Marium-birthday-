@@ -1245,6 +1245,7 @@ async function makeWall(){
  return new Promise((res,rej)=>cv.toBlob(b=>{cv.width=cv.height=0;b?res(b):rej(new Error('blob'))},'image/png'))}
 function wallShow(f){let o=$('#wp');if(!o){o=document.createElement('div');o.id='wp';o.innerHTML='<button id="wpx" type="button" aria-label="close">✕</button><div class="wpc"><img id="wpi" alt="wallpaper"><p>press &amp; hold the picture, then <b>Save to Photos</b></p><a id="wpd">⬇ download</a></div>';document.body.appendChild(o);$('#wpx').onclick=()=>o.classList.remove('on')}
  const u=URL.createObjectURL(f);$('#wpi').src=u;const a=$('#wpd');a.href=u;a.download=f.name;o.classList.add('on')}
+function pinkInit(){const a=$('#pinkgo');if(!a)return;const P=C.pink||{};if(P.enabled===false){a.hidden=true;return}a.hidden=false;if(P.linkText)a.textContent=P.linkText}
 function wallInit(){const keep=$('#keep'),T0='✦ keep this as a wallpaper';keep.textContent=T0;keep.classList.remove('busy');
  if(C.wallpaper===false){keep.style.display='none';return}keep.style.display='';
  const prep=()=>wallP||(wallP=makeWall().then(b=>{wallF=new File([b],`happy-birthday-${(C.name||'').replace(/[^\w-]+/g,'')||'you'}.png`,{type:'image/png'});return wallF}).catch(e=>{wallP=null;throw e}));
@@ -1302,7 +1303,7 @@ init[12]=()=>{const p=$('#p12'),head=$('#p12 .f-head');p.classList.remove('run')
   for(let i=0;i<16;i++){const e=document.createElement('i');if(i%4===3){e.className='h';e.textContent='♥'}else if(i%4===1)e.className='c';
    e.style.cssText=`--x:${(3+i*6+rn()*4).toFixed(1)}%;--s:${(9+rn()*8).toFixed(1)}px;--c:${cols[i%cols.length]};--d:${(10+rn()*8).toFixed(1)}s;--dl:${(2.5+rn()*9).toFixed(1)}s;--sw:${((rn()-.5)*90).toFixed(0)}px`;pet.appendChild(e)}
   later(()=>{if(cur!==12)return;const r=nm.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,46,true)},2200)}
- $('#replay').onclick=()=>{bgm.currentTime=0;go(1)};wallInit();p12Extras();p12Para()};
+ $('#replay').onclick=()=>{bgm.currentTime=0;go(1)};wallInit();pinkInit();p12Extras();p12Para()};
 // ---------- p12: gentle parallax (iPhone: motion sensor after the first tap; elsewhere: finger / mouse move) ----------
 const PARA={tx:0,ty:0,x:0,y:0,raf:0,gyro:0,asked:0,l:0,bx:null,by:null};
 function p12Para(){

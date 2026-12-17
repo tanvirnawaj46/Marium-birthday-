@@ -15,6 +15,8 @@ for(const n of pages){
  await p.evaluate(()=>{window.__sfx={};window.__lt=0});
  // taps on a grid; skip the top-right music chip and the bottom 70px (dock) so we only hit "empty" screen
  const pts=[];for(const fy of [.12,.22,.32,.42,.52,.62,.72])for(const fx of [.15,.38,.62,.85])pts.push([Math.round(W*fx),Math.round(H*fy)]);
+ // real links (p12 memory-book link) are clickable controls, not 'empty' screen: skip them
+ const okp=await p.evaluate(pts=>pts.map(([x,y])=>{const e=document.elementFromPoint(x,y);return !(e&&e.closest('a[href]'))}),pts);for(let i=pts.length-1;i>=0;i--)if(!okp[i])pts.splice(i,1);
  const t0=Date.now();let moved=[];
  for(const [x,y] of pts){await p.touchscreen.tap(x,y);await p.waitForTimeout(70);const cc=await p.evaluate(()=>cur);if(cc!==pre.cur){moved.push([x,y,cc]);break}}
  await p.waitForTimeout(500);
