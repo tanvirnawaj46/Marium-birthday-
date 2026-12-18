@@ -153,6 +153,8 @@ window.CONFIG = {
   // pink.photos: 15 ta picture, ORDER ei: [0]=hero boro picture, [1-4]=Little moments, [5-7]=Out there together, [8-9]=Good food, [10-14]=Frames to remember (polaroid).
   //   Shohoj upay: assets/pink/ folder-e 01.webp ... 15.webp NAAME nijer picture rakho (jpg/png dileo cholbe, file-er naam same rakho: 01.jpg). Kono code lagbe na. Je kono shape-er photo cholbe.
   //   Ba nicher list-e src bodlao. alt = screen-reader-er jonno chhoto bornona, pos = kon ongsho majhkhane thakbe (face upore hole "50% 25%").
+  //   AUTO: frame ta nijei photo-r asol shape (lomba/chaowra/selfie/square) nei, kichu kete jabe na. Chaile kono photo-e fit:"cover" likhle oi jaygar designed shape-ei thakbe (kete boshbe, pos diye mukh thik koro).
+  //   Boro (4-5 MB) photo hole phone slow hote pare: 1600px lomba pashe + 400KB-1MB-te chhoto kore dao (squoosh.app / phone-er resize).
   // pink.inFlow: true = p18 (stars) "Keep going" tarpor SORASORI memory book-e jay, sheshe "One more surprise" chaple final birthday card-e fire ashe. false = shudhu final page-er link-e thake.
   // pink.nextTitle = p18-er niche "Up next" card-er lekha, pink.continueText = memory book-er sheshe button-er lekha, pink.backText = fire asha screen-er chhoto lekha, pink.backBtn = oi screen-er button.
   pink:{

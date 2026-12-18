@@ -26,3 +26,7 @@ Output noise from the proxy ("agent-proxy"/fonts) can be ignored: pipe through `
 - `pinkart.py`  regenerates the 15 neutral placeholder pictures `assets/pink/01..15.webp` (numpy + PIL). Only needed if the placeholders are edited; the owner replaces them with his own files (same names, any shape) or edits `pink.photos` in config.js.
 - monkey.js now skips real links (`a[href]`, the p12 memory-book link) when picking 'empty screen' taps.
 - `pinkflow.js`  (Job 15) p18 -> memory book -> 'One more surprise' -> welcome-back screen -> p12 (393 + 428, expects errors []). `scrollnext.js` now opens `index.html?noflow` (p18 would otherwise navigate away to memories.html).
+
+## Added 2026-12-19 (Job 16: picture tab polish)
+- `photofix.py OUTDIR SET`  realistic TEST photos (gradient + horizon + face circle in the upper third + magenta border + diagonals + printed size so any crop is visible). SET = `land` 1600x1200 | `port` 1200x1600 | `selfie` 900x1600 | `mixed`. Writes OUTDIR/album/01..11.jpg + OUTDIR/pink/01..15.webp.
+- `photoaudit.js SET [W H]`  copies the repo to /tmp/aud/site_SET, overlays the test photos, serves it on :8767 and prints memory-book frame sizes vs photo sizes (`[idx, photo, frame, frame ar]`), then shots of memories.html (full page), album p7 pages, wall p14 and the viewer in /tmp/aud/shots/SET_W_*.png (READ them). Expect `errors []` and frame ar ~ photo ar x1.06 (clamped .56..1.9).
