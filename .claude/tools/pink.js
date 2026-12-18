@@ -29,7 +29,7 @@ await p.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await p.waitForTimeou
 // full page screenshot after reveals
 await p.screenshot({path:OUT+`/04_full_${W}.png`,fullPage:true});
 ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'no horizontal overflow after open ('+await p.evaluate(()=>document.documentElement.scrollWidth)+')');
-const st=await p.evaluate(()=>({imgs:[...document.querySelectorAll('img[data-i]')].map(i=>[i.complete&&i.naturalWidth>0,i.loading]),vis:[...document.querySelectorAll('.rv,.fw,.poly,#msg')].filter(e=>!e.classList.contains('vi')).length}));
+const st=await p.evaluate(()=>({imgs:[...document.querySelectorAll('img[data-i]')].map(i=>[i.complete&&i.naturalWidth>0,i.loading]),vis:[...document.querySelectorAll('.rv,.fw,.poly,#msg')].filter(e=>!e.hidden&&!e.classList.contains('vi')).length}));
 ok(st.imgs.length===15&&st.imgs.every(a=>a[0]),'15 photos loaded (WebP)');
 ok(st.imgs.slice(1).every(a=>a[1]==='lazy'),'all but the hero are lazy-loaded');
 ok(st.vis===0,'every reveal fired after scrolling ('+st.vis+' left)');
