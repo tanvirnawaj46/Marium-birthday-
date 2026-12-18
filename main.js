@@ -204,9 +204,13 @@ $$('.go').forEach(b=>{const id=+b.closest('.pg').id.slice(1);b.addEventListener(
 // job is done, so Safari can collapse its bar everywhere. Ready (job done) only adds html.sxr + the Up-next card + the chevron. p0/p1 = intro, p2/p13 = chapter (html.ds) stay as they are.
 const UDP=[3,4,5,19,6,16,7,14,17,20,8,10,11,18,12];
 const ROOT=document.documentElement,DGB=$('#dgbg');
+// ---- Job 15: memory book (memories.html) is part of the flow: p18 -> memories.html?flow=1 -> 'One more surprise' -> index.html?back=12 (welcome-back screen) -> p12 final card ----
+const PK=C.pink||{},PKF=PK.enabled!==false&&PK.inFlow!==false&&!/[?&]noflow\b/.test(location.search); // ?noflow = test/preview switch: p18 goes straight to the final card
+function pinkFlow(){if(!PKF)return false;try{SFX.chime()}catch(e){}document.body.style.transition='opacity .45s';document.body.style.opacity=0;setTimeout(()=>{location.href='memories.html?flow=1'},480);return true}
+addEventListener('pageshow',e=>{if(e.persisted){document.body.style.transition='none';document.body.style.opacity=''}});
 const NXB={3:'#g3',6:'#p6 .go',7:'#g7',10:'#p10 .go',11:'#g11',14:'#g14',16:'#g16',17:'#g17',18:'#g18',19:'#g19',20:'#g20',12:'#replay'};
 // title shown on the card = the page that comes NEXT (key = page you are on). Override in config.js: nextTitles:{3:"..."}
-const NXT={3:'A little wish ✨',19:'Pop the balloons 🎈',6:'A very serious question 🧐',16:'Our love album 💞',7:'All of us, together 💗',14:'Planted just for you 🌷',17:'A jar full of reasons 💌',20:'A letter, just for you 💌',10:'A wish in motion 🎬',11:'Connect our stars ✨',18:'Happy Birthday, '+(C.name||'you')+' 🎂'};
+const NXT={3:'A little wish ✨',19:'Pop the balloons 🎈',6:'A very serious question 🧐',16:'Our love album 💞',7:'All of us, together 💗',14:'Planted just for you 🌷',17:'A jar full of reasons 💌',20:'A letter, just for you 💌',10:'A wish in motion 🎬',11:'Connect our stars ✨',18:PKF?(PK.nextTitle||'Our memory book 📖'):'Happy Birthday, '+(C.name||'you')+' 🎂'};
 const SX={n:-1,b:null,pg:null,card:null,u:null,ring:null,mk:null,mo:null,rdy:0,raf:0,live:0,full:0,mkOn:0,t1:0,t2:0,force:0,D:0,ud:0,hold:0,ft:0};
 const RING=125.66; // circumference of the r=20 progress ring
 // document-scroll mode on/off. dgOn copies the page's background onto the fixed layer #dgbg BEFORE the page loses it (.pg.sc{background:none}); a page without its own
@@ -1197,7 +1201,7 @@ init[18]=()=>{const st=$('#cst'),cv=$('#cvc'),cf=$('#cvf'),ring=$('#cring'),hand
  st.onpointermove=e=>{if(!down||done)return;const[x,y]=pos(e);test(lx,ly,x,y);lx=fx=x;ly=fy=y;draw()};
  st.onpointerup=st.onpointercancel=()=>{down=false;if(!done){draw();arm()}};
  hint.textContent='touch the glowing star, then drag to the next ✦';placeRing();arm();later(showBtn,45000);
- g.onclick=()=>go(nextOf(18))};
+ g.onclick=()=>{if(!pinkFlow())go(nextOf(18))}};
 // ---------- keepsake wallpaper (p12): draws a 1179x2556 lock-screen picture ----------
 let wallF=null,wallP=null;
 async function makeWall(){
@@ -1372,7 +1376,9 @@ function recorderInit(){const b=$('#recbtn'),pl=$('#recplay'),dl=$('#recdl'),not
   mr.ondataavailable=e=>e.data.size&&ch.push(e.data);
   mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());hold=0;const type=mr.mimeType||'audio/webm',ext=/mp4/.test(type)?'m4a':/ogg/.test(type)?'ogg':'webm',url=URL.createObjectURL(new Blob(ch,{type}));pl.src=url;pl.classList.remove('hid');dl.href=url;dl.download='voice.'+ext;dl.classList.remove('hid');dl.textContent='⬇ Save voice.'+ext;note.textContent=`Save kore "voice.${ext}" file ta assets folder-e rakho. Tarpor birthday site normal link-e kholo.`;b.textContent='● Record again'};
   mr.start();b.textContent='■ Stop recording'}}
-go(REC?13:0);
+function welcomeBack(){const rg=$('#rg');if(!rg){go(0);return}$('#rgt').textContent=PK.backText||'welcome back ♡';const b=$('#rgb');b.textContent=PK.backBtn||'Open your birthday card ✨';rg.hidden=false;
+ b.onclick=()=>{b.onclick=null;startMusic();try{SFX.chime()}catch(e){}const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,60);tapPt=[r.left+r.width/2,r.top+r.height/2,performance.now()];rg.classList.add('bye');setTimeout(()=>{rg.hidden=true},520);go(12)}}
+if(/[?&]back=12/.test(location.search)&&!REC)welcomeBack();else go(REC?13:0);
 
 
 // ---------- one continuous scroll page: wish -> tree -> voice ----------

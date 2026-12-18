@@ -1239,3 +1239,12 @@ html.lbo #wl.beat #wall,html.lbo #wl.beat #wglow,html.lbo #wl.beat .wsp{animatio
 #wchip{font:600 .95rem/1 Fredoka,'Hind Siliguri',sans-serif;letter-spacing:.02em;padding:.5rem 1rem;border-radius:99px;background:var(--lg-clear);border:1px solid #ffffff8c;box-shadow:var(--lg-rim),var(--lg-drop);font-variant-numeric:tabular-nums}
 #wfoot{font:600 1.45rem/1.2 Caveat,'Hind Siliguri',cursive;max-width:88vw;text-wrap:balance}
 @media (prefers-reduced-motion:reduce){#wl.beat #wall,#wl.beat #wglow,#wl.beat .wsp{animation:none}}
+
+/* Job 15: 'welcome back' screen after the memory book (same pastel gradient as every page = bars match) */
+#rg{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:linear-gradient(180deg,#fbe0f1 0%,#f9cfe8 30%,#ecd0f4 68%,#f2dff3 100%);color:#9b2f78;text-align:center;opacity:1;transition:opacity .5s ease}
+#rg[hidden]{display:none}
+#rg.bye{opacity:0;pointer-events:none}
+#rg .rgc{display:flex;flex-direction:column;align-items:center;gap:1.6rem;padding:0 8vw}
+#rg h2{margin:0;padding:.05em .3em .12em;font:italic 600 clamp(2.2rem,10vw,3.4rem)/1.1 "Cormorant Garamond",Georgia,serif;background:linear-gradient(90deg,#b0286e,#ec5aa0 50%,#8a4fd1);-webkit-background-clip:text;background-clip:text;color:transparent;animation:rgin .9s cubic-bezier(.2,.8,.2,1) both}
+#rg .btn{color:#fff;animation:rgin .9s cubic-bezier(.2,.8,.2,1) .25s both}
+@keyframes rgin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}

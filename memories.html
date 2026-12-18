@@ -185,6 +185,9 @@ h2 em{font-style:italic;font-weight:500}
 .js .msg.vi p{clip-path:inset(-10% 0 -10% 0);opacity:1;transform:none}
 .close{margin-top:clamp(2.6rem,9vw,4rem);font:500 .72rem var(--sans);letter-spacing:.36em;text-transform:uppercase;color:var(--rose);line-height:2}
 .close .heart{display:block;margin-top:.5rem;font-size:1.2rem;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:0}
+.cont{display:block;width:max-content;max-width:100%;margin:2.4rem auto 0;padding:1rem 2rem;border-radius:99px;font:500 .74rem var(--sans);letter-spacing:.26em;text-transform:uppercase;text-decoration:none;color:#fff;background:linear-gradient(135deg,#c98591,#b76e79 45%,#8c2f4b);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 26px rgba(140,47,75,.28);transition:transform .3s}
+.cont:active{transform:scale(.97)}
+.cont+.again{margin-top:1.6rem}
 .again{display:inline-block;margin-top:2.2rem;font:500 .64rem var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--mute);text-decoration:none;border-bottom:1px solid rgba(183,110,121,.4);padding-bottom:.3rem;transition:color .3s,border-color .3s}
 @media(hover:hover){.again:hover{color:var(--rose);border-color:var(--rose)}}
 .petal{position:absolute;pointer-events:none;color:var(--rg2);will-change:transform,opacity;opacity:0}
@@ -323,6 +326,7 @@ h2 em{font-style:italic;font-weight:500}
       <p style="--d:1s">Wishing you all the happiness in the world. ♡</p>
     </div>
     <p class="close rv" style="--d:.3s">Made with love,<br>just for you.<span class="heart" aria-hidden="true">♡</span></p>
+    <a class="cont rv" id="cont" href="index.html?back=12" style="--d:.4s" hidden>One more surprise ›</a>
     <a class="again rv" href="index.html" style="--d:.45s">↺ Back to the beginning</a>
   </div>
 </section>
@@ -339,13 +343,15 @@ h2 em{font-style:italic;font-weight:500}
   <p class="ui" id="lbc" aria-live="polite"></p>
 </div>
 
-<script src="config.js?v=20261217a"></script>
+<script src="config.js?v=20261218a"></script>
 <script>
 (()=>{
 'use strict';
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root=document.documentElement,$=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const CFG=(window.CONFIG&&window.CONFIG.pink)||{};
+/* opened from the gift flow (index.html -> ?flow=1): show a 'continue' button that returns to the final birthday card */
+if(/[?&]flow=1/.test(location.search)){const c=$('#cont');if(c){c.hidden=false;if(CFG.continueText)c.textContent=CFG.continueText}}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
 /* ---------- photos: config overrides (src / alt / pos) + extension fallback ---------- */
