@@ -132,6 +132,8 @@ window.CONFIG = {
   bowHelp: "let love aim it ♡",
   // haptics: true = tir tanle/chharle/laglle phone halka vibrate kore (Android-e thik; iPhone-e iOS 18+ Safari-te chesta kore, na hole kichu hoy na). false = bondho
   haptics: true,
+  // gift3d: true = intro page-e 3D gift (ghurano jay, tap korle dhakna othe). false = shadharon chhobi (shob phone-e shohoj). Dhimi/purano phone-e ta nijei chhobi hoye jay
+  gift3d: true,
 
   // ---- LETTER ----
   letter: "Add your letter here. Write everything you feel, in your own words. This is the letter that gets typed out on the envelope page.",   // <-- TOMAR CHITHI ekhane (joto boro khushi)

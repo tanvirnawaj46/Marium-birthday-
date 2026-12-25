@@ -1248,3 +1248,23 @@ html.lbo #wl.beat #wall,html.lbo #wl.beat #wglow,html.lbo #wl.beat .wsp{animatio
 #rg h2{margin:0;padding:.05em .3em .12em;font:italic 600 clamp(2.2rem,10vw,3.4rem)/1.1 "Cormorant Garamond",Georgia,serif;background:linear-gradient(90deg,#b0286e,#ec5aa0 50%,#8a4fd1);-webkit-background-clip:text;background-clip:text;color:transparent;animation:rgin .9s cubic-bezier(.2,.8,.2,1) both}
 #rg .btn{color:#fff;animation:rgin .9s cubic-bezier(.2,.8,.2,1) .25s both}
 @keyframes rgin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ===== Job 17 / S1: first screen waits for the real fonts (head script adds html.fgate, 1.2s cap) ===== */
+html.fgate #p0 .gcard,html.fgate #p0 .scr,html.fgate #p0 .cap{animation-play-state:paused}
+
+/* Job 17 / S1: p0 hero = a touchable 3D gift (gift3d.js); static SVG gift when WebGL is off */
+@keyframes in0{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+#p0 .gcard{animation:in0 .9s cubic-bezier(.2,.8,.2,1) both,gfloat 5s ease-in-out 1.2s infinite}
+#p0 .scr{animation:in0 .8s cubic-bezier(.2,.8,.2,1) .35s both}
+#p0 .cap{animation:in0 .8s cubic-bezier(.2,.8,.2,1) .6s both}
+html.fgate #p0 .gcard,html.fgate #p0 .scr,html.fgate #p0 .cap{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){#p0 .gcard,#p0 .scr,#p0 .cap{animation:none}}
+#p0 .gift{font-size:0;display:block;position:relative;width:min(56vw,208px);height:min(53vw,198px);margin:-.7rem auto -.3rem;animation:none;filter:none}
+#p0 .gift:before{content:"";position:absolute;left:50%;bottom:7%;width:64%;height:11%;transform:translateX(-50%);background:radial-gradient(ellipse at center,#c0286e30,#c0286e00 70%)}
+#p0 .gift #g3d,#p0 .gift .g2d{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent}
+#p0 .gift .g2d{display:none;cursor:default}
+#p0 .gift.nog3d #g3d{display:none}
+#p0 .gift.nog3d .g2d{display:block}
+#p0 .gcard:before{content:"";width:64px;height:41px;margin-left:-32px;top:-28px;border:0;border-radius:0;font-size:0;filter:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 46'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffa6c8'/%3E%3Cstop offset='1' stop-color='%23d6407f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M36 24C28 8 6 4 4 18c-1 12 18 14 32 6zM36 24C44 8 66 4 68 18c1 12-18 14-32 6z' fill='%23c0286e' opacity='.18' transform='translate(0 3)'/%3E%3Cpath d='M36 22C28 6 6 2 4 16c-1 12 18 14 32 6zM36 22C44 6 66 2 68 16c1 12-18 14-32 6z' fill='url(%23a)'/%3E%3Cpath d='M32 25L21 43l9-3 5-12zM40 25l11 18-9-3-5-12z' fill='%23d6407f'/%3E%3Crect x='30' y='14' width='12' height='14' rx='5' fill='%23c0286e'/%3E%3Cpath d='M12 14c3-4 8-5 12-3' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' opacity='.6'/%3E%3C/svg%3E") center/contain no-repeat}
+#p0 .gcard small{font:600 1.5rem/1 Caveat,cursive;letter-spacing:0;text-transform:none;color:#8a4f84;margin-top:.1rem}
+#p0 .cap.tiny{opacity:1;color:#7a2d63;font-size:.8rem}

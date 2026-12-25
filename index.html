@@ -1,6 +1,14 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#fbe0f2">
+<meta name="description" content="A little surprise, made with love. Best on your phone, with the sound on.">
+<link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml"><link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png"><link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="For you">
+<meta property="og:type" content="website"><meta property="og:title" content="A little something, for you"><meta property="og:description" content="A little surprise. Best on your phone, with the sound on."><meta name="twitter:card" content="summary">
+<script>/* fonts gate: the first screen waits (max 1.2s) for the real fonts so text never swaps mid-entrance; fail-safe = timer inside this script */
+(function(){var c=document.documentElement.classList,ok;c.add('fgate');window.__fonts=new Promise(function(r){ok=r});var done=function(){c.remove('fgate');ok()},t=setTimeout(done,1200);
+window.__fontsGo=function(){var f=document.fonts;if(!f||!f.load){clearTimeout(t);done();return}var fin=function(){clearTimeout(t);done()};Promise.all([f.load('600 16px Fredoka'),f.load('700 24px Caveat'),f.load('italic 600 20px "Cormorant Garamond"')]).then(fin,fin)}})()</script>
 <style>html,body{background:#fbe0f2 linear-gradient(#fbe0f2,#d9dfff)}</style>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -8,14 +16,17 @@
 <meta name="format-detection" content="telephone=no">
 <title>A little something, for you</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Caveat:wght@500;700&family=Archivo+Black&family=Hind+Siliguri:wght@400;500;600&family=Galada&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Caveat:wght@500;700&family=Archivo+Black&family=Hind+Siliguri:wght@400;500;600&family=Galada&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="style.css?v=20261219a"></head><body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Caveat:wght@500;700&family=Archivo+Black&family=Hind+Siliguri:wght@400;500;600&family=Galada&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" media="print" onload="this.media='all';setTimeout(window.__fontsGo,0)"><noscript><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Caveat:wght@500;700&family=Archivo+Black&family=Hind+Siliguri:wght@400;500;600&family=Galada&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="style.css?v=20261226a"></head><body>
 <canvas id="fx"></canvas><div id="stars"></div><div id="dgbg" aria-hidden="true"></div>
 <button id="mus" aria-label="Music">♪ On</button>
 
 <!-- 0: surprise intro -->
 <section class="pg dark" id="p0">
-<div class="gcard"><div class="gift">🎁</div><small>A SURPRISE FOR</small><h2 id="n0"></h2><p id="f0"></p></div>
+<div class="gcard"><div class="gift" role="img" aria-label="A gift box with a heart on top. Drag to turn it, tap to open the lid."><canvas id="g3d" width="400" height="380"></canvas>
+<svg class="g2d" viewBox="0 0 200 190" aria-hidden="true"><defs><linearGradient id="g2b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc3dc"/><stop offset=".5" stop-color="#f6a3c6"/><stop offset="1" stop-color="#d4659a"/></linearGradient><linearGradient id="g2l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd3e6"/><stop offset=".55" stop-color="#ff9fc6"/><stop offset="1" stop-color="#d9669f"/></linearGradient><linearGradient id="g2r" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff6d8"/><stop offset=".5" stop-color="#ffeab8"/><stop offset="1" stop-color="#e0b25c"/></linearGradient><radialGradient id="g2h" cx=".32" cy=".28" r=".85"><stop offset="0" stop-color="#ff9fbe"/><stop offset=".45" stop-color="#e2366f"/><stop offset="1" stop-color="#7a0f3e"/></radialGradient></defs>
+<rect x="36" y="108" width="128" height="68" rx="14" fill="url(#g2b)"/><rect x="88" y="108" width="24" height="68" fill="url(#g2r)"/><rect x="26" y="88" width="148" height="30" rx="12" fill="url(#g2l)"/><rect x="88" y="88" width="24" height="30" fill="url(#g2r)"/><rect x="34" y="92" width="132" height="5" rx="2.5" fill="#fff" opacity=".35"/>
+<path d="M100 92C70 72 66 46 82 38c10-4 16 2 18 9 2-7 8-13 18-9 16 8 12 34-18 54z" fill="url(#g2h)"/><path d="M78 50c1-7 7-10 12-8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/></svg></div><small>a little surprise for</small><h2 id="n0"></h2><p id="f0"></p></div>
 <div class="scr"><button class="btn" id="unwrap">Unwrap it ✨</button><canvas id="sc1"></canvas><span class="hand" id="hand1">👆</span></div>
 <p class="cap tiny">🔊 Sound on for the full magic</p></section>
 
@@ -189,5 +200,5 @@
 <div id="chd"><i></i><i></i></div>
 <div id="mark" aria-hidden="true"><i></i><i></i></div>
 <div id="rg" hidden><div class="rgc"><h2 id="rgt"></h2><button class="btn" id="rgb" type="button"></button></div></div>
-<script src="config.js?v=20261219a"></script><script src="main.js?v=20261219a"></script><i id="iris"></i>
+<script src="config.js?v=20261226a"></script><script src="gift3d.js?v=20261226a"></script><script src="main.js?v=20261226a"></script><i id="iris"></i>
 </body></html>
