@@ -1268,3 +1268,15 @@ html.fgate #p0 .gcard,html.fgate #p0 .scr,html.fgate #p0 .cap{animation-play-sta
 #p0 .gcard:before{content:"";width:64px;height:41px;margin-left:-32px;top:-28px;border:0;border-radius:0;font-size:0;filter:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 46'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffa6c8'/%3E%3Cstop offset='1' stop-color='%23d6407f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M36 24C28 8 6 4 4 18c-1 12 18 14 32 6zM36 24C44 8 66 4 68 18c1 12-18 14-32 6z' fill='%23c0286e' opacity='.18' transform='translate(0 3)'/%3E%3Cpath d='M36 22C28 6 6 2 4 16c-1 12 18 14 32 6zM36 22C44 6 66 2 68 16c1 12-18 14-32 6z' fill='url(%23a)'/%3E%3Cpath d='M32 25L21 43l9-3 5-12zM40 25l11 18-9-3-5-12z' fill='%23d6407f'/%3E%3Crect x='30' y='14' width='12' height='14' rx='5' fill='%23c0286e'/%3E%3Cpath d='M12 14c3-4 8-5 12-3' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' opacity='.6'/%3E%3C/svg%3E") center/contain no-repeat}
 #p0 .gcard small{font:600 1.5rem/1 Caveat,cursive;letter-spacing:0;text-transform:none;color:#8a4f84;margin-top:.1rem}
 #p0 .cap.tiny{opacity:1;color:#7a2d63;font-size:.8rem}
+
+/* Job 17 / S2: legibility + 44px tap targets (looks unchanged, only deeper ink / bigger hit areas) */
+.btn,.pst .btn{background:linear-gradient(150deg,#c42d6c 0%,#c8386a 55%,#cc4540 100%);border-color:#ffffff8c;text-shadow:0 1px 2px #6a0f3a55;min-height:44px}
+#s2 .big span{color:hsl(calc(322 + var(--i)*2.6) 72% 46%)}
+#p4 #bake,#p8 .cap{color:#5e1a4e;opacity:1}
+#p7 #alb .cts{font:italic 600 1.08rem/1.2 "Cormorant Garamond",Georgia,serif;letter-spacing:.02em;text-transform:none;color:#fff2f7;opacity:1}
+#p7 #alb .cb p{color:#7a2d63}
+#p14 #wchip{color:#7a1f5c}
+#p14 #wfoot{color:#701a56}
+body:has(#p11.on) #mus{color:#4a1250;background:#ffffffee}
+#p11 .skip{background:linear-gradient(150deg,#ffffff40,#ffffff14 50%,#ffffff26),#2a0f4a8c}
+#mus,#p11 .skip{min-height:44px;min-width:44px}

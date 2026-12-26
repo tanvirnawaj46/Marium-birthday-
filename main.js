@@ -1276,7 +1276,7 @@ function p12Extras(){
 init[12]=()=>{const p=$('#p12'),head=$('#p12 .f-head');p.classList.remove('run');void p.offsetWidth;p.classList.add('run');$('#sky').innerHTML='';
  const W=p.clientWidth,H=p.clientHeight;let sd=29;const rn=()=>(sd=sd*16807%2147483647)/2147483647;
  // ---- big name, letter by letter (colour glides pink -> violet) ----
- const nm=$('#n12'),name=Array.from(String(C.name||'')),ST=[[176,40,110],[236,90,160],[138,79,209]];nm.innerHTML='';nm.setAttribute('aria-label',name.join(''));
+ const nm=$('#n12'),name=Array.from(String(C.name||'')),ST=[[150,28,96],[184,34,116],[108,58,180]];nm.innerHTML='';nm.setAttribute('aria-label',name.join(''));
  nm.style.fontSize=Math.min(5.2,30/Math.max(name.length,4))+'rem';
  name.forEach((ch,i)=>{const s=document.createElement('span'),t=name.length>1?i/(name.length-1):0,k=t*2,j=Math.min(1,Math.floor(k)),f=k-j,a=ST[j],b=ST[j+1];
   s.textContent=ch===' '?' ':ch;s.style.color=`rgb(${a.map((v,m)=>Math.round(v+(b[m]-v)*f)).join(',')})`;s.style.setProperty('--ld',(1.15+i*.12).toFixed(2)+'s');nm.appendChild(s)});
