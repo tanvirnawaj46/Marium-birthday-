@@ -10,7 +10,7 @@ const cdp=await c.newCDPSession(p);let bad=0;
 const swipe=async(x,y0,y1,steps=14,dt=16)=>{await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y:y0}]});
  for(let i=1;i<=steps;i++){await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:y0+(y1-y0)*i/steps}]});await new Promise(r=>setTimeout(r,dt))}
  await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})};
-await p.goto('http://localhost:8766/index.html');await p.waitForTimeout(800);
+await p.goto('http://localhost:8766/index.html?noflow');await p.waitForTimeout(800);
 for(const n of pages){
  await p.evaluate(n=>{started=true;go(n)},n);await p.waitForTimeout(n===12?7500:2300);
  await p.evaluate(q=>{const g=document.querySelector(q);g.classList.remove('hid');g.classList.add('show')},Q[n]);await p.waitForTimeout(1300);

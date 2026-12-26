@@ -12,7 +12,7 @@ p.on('pageerror',e=>er.push(e.message));
 const swipe=async(x,y0,y1,steps=14,dt=16)=>{await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y:y0}]});
  for(let i=1;i<=steps;i++){await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:y0+(y1-y0)*i/steps}]});await new Promise(r=>setTimeout(r,dt))}
  await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})};
-await p.goto('http://localhost:8766/index.html');await p.waitForTimeout(800);
+await p.goto('http://localhost:8766/index.html?noflow');await p.waitForTimeout(800);
 for(const n of pages){
  await p.evaluate(n=>{started=true;go(n)},n);await p.waitForTimeout(2300);
  if(n===4)await p.evaluate(()=>{window.__og=go;go=function(){}}); // p4 has its own 5.3s auto-advance: hold it while we swipe

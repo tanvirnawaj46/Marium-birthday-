@@ -6,7 +6,7 @@ const W=+process.argv[2]||393,H=+process.argv[3]||852;
 (async()=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});let bad=0;const ck=(n,ok,i)=>{if(!ok){bad++;console.log('BAD ',n,i===undefined?'':JSON.stringify(i))}else console.log('ok  ',n,i===undefined?'':JSON.stringify(i))};
 const mk=async(off)=>{const c=await b.newContext({viewport:{width:W,height:H},hasTouch:true,isMobile:true});const p=await c.newPage();const er=[];p.on('pageerror',e=>er.push(e.message));
  if(off)await p.route('**/config.js*',async r=>{const res=await r.fetch();await r.fulfill({response:res,body:(await res.text())+'\nCONFIG.noPull=false;'})});
- await p.goto('http://localhost:8766/index.html');await p.waitForTimeout(700);
+ await p.goto('http://localhost:8766/index.html?noflow');await p.waitForTimeout(700);
  await p.evaluate(()=>{window.__e={prevented:0,moves:0,cancel:0,click:0,pm:0,pd:0};
   addEventListener('touchmove',e=>{__e.moves++;if(e.defaultPrevented)__e.prevented++},{capture:true,passive:true});
   addEventListener('pointercancel',()=>__e.cancel++,true);addEventListener('pointermove',()=>__e.pm++,true);addEventListener('click',()=>__e.click++,true);addEventListener('pointerdown',()=>__e.pd++,true)});

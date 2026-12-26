@@ -5,7 +5,7 @@ const W=+process.argv[2]||393,H=+process.argv[3]||852;
 const NXB={3:'#g3',6:'#p6 .go',7:'#g7',10:'#p10 .go',11:'#g11',14:'#g14',16:'#g16',17:'#g17',18:'#g18',19:'#g19',20:'#g20',12:'#replay'};
 (async()=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});const c=await b.newContext({viewport:{width:W,height:H},hasTouch:true,isMobile:true,deviceScaleFactor:1});const p=await c.newPage();const er=[];
 p.on('pageerror',e=>er.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/agent-proxy|Allowed|googleapis|ERR_|Failed to load/.test(m.text()))er.push(m.text())});
-await p.goto('http://localhost:8766/index.html');await p.waitForTimeout(800);
+await p.goto('http://localhost:8766/index.html?noflow');await p.waitForTimeout(800);
 const st=async(label)=>{const r=await p.evaluate(()=>{const se=document.scrollingElement,R=document.documentElement,pg=document.querySelector('.pg.on');return{cur,pg:pg&&pg.id,dg:R.classList.contains('dg'),ds:R.classList.contains('ds'),sxr:R.classList.contains('sxr'),sc:pg&&pg.classList.contains('sc'),range:se.scrollHeight-innerHeight,sy:Math.round(scrollY)}});console.log(label.padEnd(26),JSON.stringify(r));return r};
 await p.evaluate(()=>{started=true;go(3)});await p.waitForTimeout(5800);await st('p3 (job done)');
 await p.evaluate(()=>go(2));await p.waitForTimeout(2600);await st('p2 wish');

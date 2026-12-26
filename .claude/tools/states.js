@@ -4,7 +4,7 @@ const W=+process.argv[2]||393,H=+process.argv[3]||852,only=(process.argv[4]||'')
 const want=n=>!only.length||only.includes(String(n));
 (async()=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});const c=await b.newContext({viewport:{width:W,height:H},hasTouch:true,isMobile:true});const p=await c.newPage();const er=[];
 p.on('pageerror',e=>er.push(e.message));
-await p.goto('http://localhost:8766/index.html');await p.waitForTimeout(800);
+await p.goto('http://localhost:8766/index.html?noflow');await p.waitForTimeout(800);
 const shot=async n=>{await p.screenshot({path:`/tmp/shots/st_${W}_${n}.png`});console.log('shot',n)};
 const go=async(n,w)=>{await p.evaluate(n=>{started=true;go(n)},n);await p.waitForTimeout(w)};
 const rect=async sel=>p.evaluate(s=>{const e=document.querySelector(s);if(!e)return null;const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}},sel);

@@ -4,7 +4,7 @@ const {chromium}=require('playwright');
 for(const [W,H] of [[393,852],[428,926]]){
 const c=await b.newContext({viewport:{width:W,height:H},hasTouch:true,isMobile:true,deviceScaleFactor:2});const p=await c.newPage();
 const er=[];p.on('pageerror',e=>er.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/ERR_TUNNEL|googleapis|gstatic|Failed to load/.test(m.text()))er.push(m.text())});
-await p.goto('http://localhost:8766/index.html');await p.waitForTimeout(900);
+await p.goto('http://localhost:8766/index.html?noflow');await p.waitForTimeout(900);
 await p.evaluate(()=>{started=true;go(18)});await p.waitForTimeout(1500);
 const nt=await p.evaluate(()=>NXT[18]);
 await p.evaluate(()=>{const g=document.querySelector('#g18');g.classList.remove('hid');g.style.display='';g.click()});

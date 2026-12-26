@@ -5,7 +5,7 @@ const W=+process.argv[2]||393,H=+process.argv[3]||852,pages=(process.argv[4]||'0
 const Q={3:'#g3',6:'#p6 .go',7:'#g7',10:'#p10 .go',11:'#g11',14:'#g14',16:'#g16',17:'#g17',18:'#g18',19:'#g19',20:'#g20',12:'#replay'};
 (async()=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});const c=await b.newContext({viewport:{width:W,height:H},hasTouch:true,isMobile:true,deviceScaleFactor:2});const p=await c.newPage();
 const cdp=await c.newCDPSession(p);await cdp.send('Performance.enable');
-await p.goto(process.env.URL||'http://localhost:8766/index.html');await p.waitForTimeout(900);
+await p.goto(process.env.URL||'http://localhost:8766/index.html?noflow');await p.waitForTimeout(900);
 if(process.env.NOSCR)await p.evaluate(()=>{const cl=document.documentElement.classList,add=cl.add.bind(cl);cl.add=(...a)=>{if(a[0]==='scr')return;add(...a)}});
 await cdp.send('Emulation.setCPUThrottlingRate',{rate:TH});
 const met=async()=>{const m=(await cdp.send('Performance.getMetrics')).metrics;const o={};m.forEach(x=>o[x.name]=x.value);return o};

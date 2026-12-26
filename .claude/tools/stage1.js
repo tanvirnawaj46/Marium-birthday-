@@ -1,7 +1,7 @@
 const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});const er=[];
 for(const [W,H] of [[393,852],[428,926]]){const c=await b.newContext({viewport:{width:W,height:H},hasTouch:true,isMobile:true});const p=await c.newPage();p.on('pageerror',e=>er.push(e.message));
-await p.goto('http://localhost:8766/index.html');await p.waitForTimeout(800);
+await p.goto('http://localhost:8766/index.html?noflow');await p.waitForTimeout(800);
 await p.evaluate(()=>{window.__s={};for(const k of Object.keys(SFX)){const f=SFX[k];if(typeof f==='function')SFX[k]=function(){window.__s[k]=(window.__s[k]||0)+1;return f.apply(this,arguments)}}});
 const out={};
 // p19: box taps play, empty taps don't

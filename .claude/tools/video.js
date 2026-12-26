@@ -1,7 +1,7 @@
 const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});
 for(const [W,H] of [[393,852],[428,926]]){const c=await b.newContext({viewport:{width:W,height:H},hasTouch:true,isMobile:true});const p=await c.newPage();const er=[];p.on('pageerror',e=>er.push(e.message));
-await p.goto('http://localhost:8766/index.html');await p.waitForTimeout(800);
+await p.goto('http://localhost:8766/index.html?noflow');await p.waitForTimeout(800);
 await p.evaluate(()=>{started=true;go(11)});await p.waitForTimeout(3000);
 await p.evaluate(()=>{const v=$('#vid');v.pause();v.dispatchEvent(new Event('ended'))});await p.waitForTimeout(3200);
 const end=await p.evaluate(()=>({cls:$('#vf').className,g:getComputedStyle($('#g11')).display,sc:$('#p11').classList.contains('sc'),mark:$('#mark').className,skip:getComputedStyle($('#skip')).display,txt:$('#vend').textContent}));

@@ -161,7 +161,8 @@ window.CONFIG = {
   // pink.nextTitle = p18-er niche "Up next" card-er lekha, pink.continueText = memory book-er sheshe button-er lekha, pink.backText = fire asha screen-er chhoto lekha, pink.backBtn = oi screen-er button.
   pink:{
     enabled: true,
-    inFlow: true,
+    inFlow: false, // Job 18: memory book ekhon website-er SHURU-te (index.html -> memories.html), tai p18 shorashori porer page-e jay
+    gameLink: "Continue the surprise ›", gameText: "one more thing, just for you ♡", gameBtn: "Continue the surprise ✨",
     nextTitle: "Our memory book 📖",
     continueText: "One more surprise ›",
     backText: "welcome back ♡",

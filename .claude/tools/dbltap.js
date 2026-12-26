@@ -14,7 +14,7 @@ let bad=0;const ok=(name,cond,extra='')=>{if(!cond)bad++;console.log(cond?'ok  '
  const T=(type,pts)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:pts});
  const tap=async(x,y,hold=45)=>{await T('touchStart',[{x,y}]);await sleep(hold);await T('touchEnd',[])};
  const swipe=async(x,y0,y1,steps=10)=>{await T('touchStart',[{x,y:y0}]);for(let i=1;i<=steps;i++){await T('touchMove',[{x,y:y0+(y1-y0)*i/steps}]);await sleep(14)}await T('touchEnd',[])};
- await p.goto('http://localhost:8766/index.html');await sleep(800);
+ await p.goto('http://localhost:8766/index.html?noflow');await sleep(800);
  // probes in the BUBBLE phase on document: they run after every capture listener of main.js, so defaultPrevented shows the final decision
  await p.evaluate(()=>{started=true;go(1);window.__ev=[];
   ['touchstart','touchend','pointerdown','pointerup','click'].forEach(t=>document.addEventListener(t,e=>__ev.push([t,e.defaultPrevented,e.target.id||e.target.className||e.target.tagName]),true));

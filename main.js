@@ -175,7 +175,7 @@ const FLT={
    s.style.cssText=`left:${R(2,94).toFixed(1)}%;${m==='bob'?`top:${R(4,92).toFixed(1)}%;`:''}--z:${R(17,36).toFixed(0)}px;--t:${T.toFixed(1)}s;--w:${R(2.5,5).toFixed(1)}s;--dl:-${R(0,T).toFixed(1)}s;--dx:${R(-40,40).toFixed(0)}px;--op:${R(.6,.92).toFixed(2)}`;L.append(s)}
   pg.prepend(L)})})();
 // ---------- navigation ----------
-const FLOW=[0,1,3,2,4,5,19,6,16,7,14,17,20,8,10,11,18,12];const nextOf=n=>{const i=FLOW.indexOf(n);return i<0?n+1:(FLOW[i+1]??n)};
+const FLOW=[2,4,5,19,16,17,20,8,10,11,18,12]; // Job 18: memory book (memories.html) is the opening, then this journeyconst nextOf=n=>{const i=FLOW.indexOf(n);return i<0?n+1:(FLOW[i+1]??n)};
 // ---- S1 perf: pages that are not showing neither render nor run their infinite animations (SVG ones force a layout every frame) ----
 const parkT=new WeakMap(),isInf=a=>{try{return a.effect.getComputedTiming().iterations===Infinity}catch(e){return false}};
 function pgPark(p,ms){clearTimeout(parkT.get(p));parkT.set(p,setTimeout(()=>{if(p.classList.contains('on'))return;p.classList.add('off');p.getAnimations({subtree:true}).forEach(a=>{if(a.playState==='running'&&isInf(a)){a._pk=1;a.pause()}})},ms==null?1300:ms))}
@@ -1383,9 +1383,9 @@ function recorderInit(){const b=$('#recbtn'),pl=$('#recplay'),dl=$('#recdl'),not
   mr.ondataavailable=e=>e.data.size&&ch.push(e.data);
   mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());hold=0;const type=mr.mimeType||'audio/webm',ext=/mp4/.test(type)?'m4a':/ogg/.test(type)?'ogg':'webm',url=URL.createObjectURL(new Blob(ch,{type}));pl.src=url;pl.classList.remove('hid');dl.href=url;dl.download='voice.'+ext;dl.classList.remove('hid');dl.textContent='⬇ Save voice.'+ext;note.textContent=`Save kore "voice.${ext}" file ta assets folder-e rakho. Tarpor birthday site normal link-e kholo.`;b.textContent='● Record again'};
   mr.start();b.textContent='■ Stop recording'}}
-function welcomeBack(){const rg=$('#rg');if(!rg){go(0);return}$('#rgt').textContent=PK.backText||'welcome back ♡';const b=$('#rgb');b.textContent=PK.backBtn||'Open your birthday card ✨';rg.hidden=false;
- b.onclick=()=>{b.onclick=null;startMusic();try{SFX.chime()}catch(e){}const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,60);tapPt=[r.left+r.width/2,r.top+r.height/2,performance.now()];rg.classList.add('bye');setTimeout(()=>{rg.hidden=true},520);go(12)}}
-if(/[?&]back=12/.test(location.search)&&!REC)welcomeBack();else go(REC?13:0);
+function welcomeBack(first){const T=first?2:12,rg=$('#rg');if(!rg){go(T);return}$('#rgt').textContent=first?(PK.gameText||'one more thing, just for you ♡'):(PK.backText||'welcome back ♡');const b=$('#rgb');b.textContent=first?(PK.gameBtn||'Continue the surprise ✨'):(PK.backBtn||'Open your birthday card ✨');rg.hidden=false;
+ b.onclick=()=>{b.onclick=null;startMusic();try{SFX.chime()}catch(e){}const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,60);tapPt=[r.left+r.width/2,r.top+r.height/2,performance.now()];rg.classList.add('bye');setTimeout(()=>{rg.hidden=true},520);go(T)}}
+if(/[?&]back=12/.test(location.search)&&!REC)welcomeBack();else if(/[?&]game\b/.test(location.search)&&!REC)welcomeBack(1);else go(REC?13:2);
 
 
 // ---------- one continuous scroll page: wish -> tree -> voice ----------

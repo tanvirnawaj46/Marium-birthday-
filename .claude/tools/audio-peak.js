@@ -2,7 +2,7 @@
 //   name            -> SFX.name() once
 //   name:N:ms       -> SFX.name(i) for i=0..N-1, one every ms milliseconds (worst case of overlapping notes)
 // prints peak after the master saturator (must stay < .95)
-const {chromium}=require('playwright');const URL=process.env.URL||'http://localhost:8766/index.html';
+const {chromium}=require('playwright');const URL=process.env.URL||'http://localhost:8766/index.html?noflow';
 (async()=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});const p=await(await b.newContext()).newPage();
 await p.goto(URL);await p.waitForTimeout(800);await p.evaluate(()=>{AC.resume();window.__an=AC.createAnalyser();__an.fftSize=2048;SAT.connect(__an)});
 for(const spec of process.argv.slice(2)){const [n,cnt='1',ms='0']=spec.split(':');

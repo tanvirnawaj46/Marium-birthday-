@@ -10,7 +10,7 @@ let bad=0;const ok=(n,c,x='')=>{if(!c)bad++;console.log(c?'ok  ':'BAD ',n,x)};
  const p=await c.newPage();const cdp=await c.newCDPSession(p);const errs=[];p.on('pageerror',e=>errs.push(String(e)));
  const T=(type,pts)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:pts});
  const drag=async(x0,y0,x1,y1,steps=12)=>{await T('touchStart',[{x:x0,y:y0}]);for(let i=1;i<=steps;i++){await T('touchMove',[{x:x0+(x1-x0)*i/steps,y:y0+(y1-y0)*i/steps}]);await sleep(14)}await T('touchEnd',[])};
- await p.goto('http://localhost:8766/index.html');await sleep(800);
+ await p.goto('http://localhost:8766/index.html?noflow');await sleep(800);
 
  // p2: document scroll (html.ds). Swipe up from a few places; scrollY must grow
  await p.evaluate(()=>{started=true;go(2)});await sleep(2600);

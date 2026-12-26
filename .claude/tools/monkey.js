@@ -3,7 +3,7 @@ const {chromium}=require('playwright');
 const W=+process.argv[2]||393,H=+process.argv[3]||852,only=(process.argv[4]||'').split(',').filter(Boolean).map(Number),late=process.argv[5]==='late';
 (async()=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});const c=await b.newContext({viewport:{width:W,height:H},hasTouch:true,isMobile:true});const p=await c.newPage();const er=[];
 p.on('pageerror',e=>er.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/agent-proxy|Allowed|googleapis|ERR_|Failed to load/.test(m.text()))er.push(m.text())});
-await p.goto('http://localhost:8766/index.html');await p.waitForTimeout(900);
+await p.goto('http://localhost:8766/index.html?noflow');await p.waitForTimeout(900);
 await p.evaluate(()=>{window.__sfx={};window.__lt=0;try{new PerformanceObserver(l=>{for(const e of l.getEntries())window.__lt+=e.duration}).observe({type:'longtask',buffered:true})}catch(e){}
  for(const k of Object.keys(SFX)){const f=SFX[k];if(typeof f==='function')SFX[k]=function(){window.__sfx[k]=(window.__sfx[k]||0)+1;return f.apply(this,arguments)}}});
 const pages=only.length?only:[0,1,3,2,4,5,19,6,16,7,14,17,20,8,10,11,18,12];

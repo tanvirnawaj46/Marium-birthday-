@@ -3,7 +3,7 @@
 const {chromium}=require('playwright');const fs=require('fs');
 const W=+process.argv[2]||393,H=+process.argv[3]||852,OUT=process.argv[4]||'/tmp/shots',SEC=(process.argv[5]||'viewer,album,wall').split(',');
 fs.mkdirSync(OUT,{recursive:true});
-const URL=process.env.URL||'http://localhost:8766/index.html';
+const URL=process.env.URL||'http://localhost:8766/index.html?noflow';
 let bad=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)bad++};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{

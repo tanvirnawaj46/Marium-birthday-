@@ -4,7 +4,7 @@ const {chromium}=require('playwright');
 const W=+process.argv[2]||393,H=+process.argv[3]||852,OUT=process.argv[4]||'/tmp/shots',TAG=process.argv[5]||'p1a';
 (async()=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});
 const c=await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:2,hasTouch:true,isMobile:true});const p=await c.newPage();const er=[];p.on('pageerror',e=>er.push(e.message));p.on('console',m=>{if(m.type()==='error')er.push('console:'+m.text())});
-await p.goto('http://localhost:8766/index.html');await p.waitForTimeout(800);
+await p.goto('http://localhost:8766/index.html?noflow');await p.waitForTimeout(800);
 await p.evaluate(()=>{started=true;go(1)});await p.waitForTimeout(3400);
 const shot=async n=>{await p.screenshot({path:`${OUT}/${TAG}_${W}_${n}.png`})};
 await shot(0);
