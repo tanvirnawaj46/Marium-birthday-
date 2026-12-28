@@ -135,6 +135,36 @@ window.CONFIG = {
   // gift3d: true = intro page-e 3D gift (ghurano jay, tap korle dhakna othe). false = shadharon chhobi (shob phone-e shohoj). Dhimi/purano phone-e ta nijei chhobi hoye jay
   gift3d: true,
 
+  // ======================= SHESHER GIFT: painting treasure box (step 13-16, shobar shesh-e) =======================
+  // Ei 4 ta page ashe: (1) "Wait... one more surprise" (2) 3D treasure box, tap korle khule (3) tomar gift-er picture ekta ekta kore (4) final message + signature.
+  // PICTURE kothay bosabe: assets/treasure/ folder-e 01.jpg, 02.jpg, 03.jpg, 04.jpg, 05.jpg NAAME rakho (same naam = placeholder replace hoye jabe, code bodlate hobe na).
+  //   4 ta dile 4 ta dekhabe, 5 ta dile 5 ta (photos list-er obdhi, jotogulo file ache). jpg/png/webp shob cholbe. Jekono shape-er photo cholbe (lomba, chaowra, selfie) - kichu kete jabe na.
+  //   Boro (4-5 MB) photo hole phone slow hote pare: 1600px lomba pashe chhoto kore dao.
+  // LEKHA kothay bosabe: nicher treasure:{...}-er bhitore. Proti line-er "..." er moddhe jeta ache setar jaygay nijer lekha likho. (Shudhu "..." er bhitore bodlao, baki jaygay na.)
+  treasure:{
+    nextTitle: "One more surprise 🎁",       // p18 (stars)-er niche "Up next" card-e ei naam dekhay
+    introHead: "Wait…",                          // page 1: boro lekha
+    introText: "I have one more special surprise for you!",   // page 1: tar niche lekha
+    introBtn: "Show me ✨",                        // page 1: button
+    boxTitle: "Your treasure box",                    // page 2: upore likha
+    boxHint: "tap the box to open it",                // page 2: box-er niche chhoto lekha
+    revealTitle: "Your little art studio",   // page 3: upore likha
+    // page 3: proti picture-er file (src) + niche hater lekha caption (cap). Caption na chaile cap: "" . pos = photo-r kon ongsho majhkhane ("50% 30%").
+    photos: [
+      {src:"assets/treasure/01.jpg", cap:"Acrylic paints"},
+      {src:"assets/treasure/02.jpg", cap:"Brushes"},
+      {src:"assets/treasure/03.jpg", cap:"Canvas and paper"},
+      {src:"assets/treasure/04.jpg", cap:"A palette of your own"},
+      {src:"assets/treasure/05.jpg", cap:"And a few little extras"}
+    ],
+    revealNext: "One last thing ›",               // page 3: shesh picture-er pore button
+    finalHead: "Happy Birthday",                      // page 4: chhoto hater lekha (nam-er upore). Nam ashbe upore-er `name` theke
+    finalMessage: ["Add your final message here."],   // page 4: tomar message. Proti "..." ekta line/anuchchhed, ekta ekta kore fade hoye ashe. Beshi lekha: ["line 1", "line 2", "line 3"]
+    finalWith: "with all my love,",                   // page 4: signature-er upore
+    finalSign: "",                                    // page 4: signature (hater likhar moto boro). Khali "" dile upore-er `from` naam ashbe
+    finalAgain: "↺ Start again"                  // page 4: shesh button (memory book-e fire jay)
+  },
+
   // ---- LETTER ----
   letter: "Add your letter here. Write everything you feel, in your own words. This is the letter that gets typed out on the envelope page.",   // <-- TOMAR CHITHI ekhane (joto boro khushi)
   // scrollNext: true = prottek page-e (jekhane "Keep going" ache) page-er kaj shesh hole niche ekta chhoto chevron mark ashbe; upore scroll korle

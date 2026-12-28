@@ -3,7 +3,7 @@ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // older iPhones (no dvh): keep --vh equal to the visible height
 if(!(window.CSS&&CSS.supports&&CSS.supports('height','1dvh'))){const sv=()=>document.documentElement.style.setProperty('--vh',innerHeight*.01+'px');sv();addEventListener('resize',sv);addEventListener('orientationchange',()=>setTimeout(sv,300))}
 // status-bar / address-bar tint follows each page's background (no stray bar colour)
-let THEME={"0":["#fbe0f1","#f2dff3"],"1":["#fbe0f1","#f2dff3"],"2":["#fbe0f1","#f2dff3"],"3":["#fbe0f1","#f2dff3"],"4":["#fbe0f1","#f2dff3"],"5":["#fbe0f1","#f2dff3"],"6":["#fbe0f1","#f2dff3"],"7":["#fbe0f1","#f2dff3"],"8":["#fbe0f1","#f2dff3"],"9":["#fbe0f1","#f2dff3"],"10":["#fbe0f1","#f2dff3"],"11":["#fbe0f1","#f2dff3"],"12":["#fbe0f1","#f2dff3"],"13":["#fbe0f1","#f2dff3"],"14":["#fbe0f1","#f2dff3"],"15":["#fbe0f1","#f2dff3"],"16":["#fbe0f1","#f2dff3"],"17":["#fbe0f1","#f2dff3"],"18":["#fbe0f1","#f2dff3"],"19":["#fbe0f1","#f2dff3"],"20":["#fbe0f1","#f2dff3"]},TM=document.querySelector('meta[name=theme-color]');
+let THEME={"0":["#fbe0f1","#f2dff3"],"1":["#fbe0f1","#f2dff3"],"2":["#fbe0f1","#f2dff3"],"3":["#fbe0f1","#f2dff3"],"4":["#fbe0f1","#f2dff3"],"5":["#fbe0f1","#f2dff3"],"6":["#fbe0f1","#f2dff3"],"7":["#fbe0f1","#f2dff3"],"8":["#fbe0f1","#f2dff3"],"9":["#fbe0f1","#f2dff3"],"10":["#fbe0f1","#f2dff3"],"11":["#fbe0f1","#f2dff3"],"12":["#fbe0f1","#f2dff3"],"13":["#fbe0f1","#f2dff3"],"14":["#fbe0f1","#f2dff3"],"15":["#fbe0f1","#f2dff3"],"16":["#fbe0f1","#f2dff3"],"17":["#fbe0f1","#f2dff3"],"18":["#fbe0f1","#f2dff3"],"19":["#fbe0f1","#f2dff3"],"20":["#fbe0f1","#f2dff3"],"21":["#fbe0f1","#f2dff3"],"22":["#fbe0f1","#f2dff3"],"23":["#fbe0f1","#f2dff3"],"24":["#fbe0f1","#f2dff3"]},TM=document.querySelector('meta[name=theme-color]');
 function setTheme(n){const t=THEME[n]||['#fbe0f2','#d9dfff'];if(TM)TM.setAttribute('content',t[0]);const g=`linear-gradient(${t[0]},${t[1]})`;
  [document.documentElement,document.body].forEach(el=>{el.style.backgroundImage=g;el.style.backgroundColor=t[0]});}
 // Safari tints its status bar / bottom bar from solid fixed elements sitting on the screen edges (and from theme-color).
@@ -176,18 +176,21 @@ const FLT={
   pg.prepend(L)})})();
 // ---------- navigation ----------
 /* Job 18: memory book (memories.html) is the opening, then this journey */
-const FLOW=[2,4,5,19,16,17,20,8,10,11,18,12];const nextOf=n=>{const i=FLOW.indexOf(n);return i<0?n+1:(FLOW[i+1]??n)};
+// journey: memory book -> 2 wish+voice -> 4 cake -> 5 candle -> 19 music box -> 16 love meter -> 17 garden -> 20 jar -> 8 envelope -> 10 letter -> 11 video -> 18 stars -> 21 "Wait..." -> 22 3D treasure box -> 23 painting reveal -> 24 final message (the end).
+// p12 (old final card) stays in the DOM but is not in the journey. Keep this comment ABOVE the line: a trailing // comment would swallow nextOf.
+const FLOW=[2,4,5,19,16,17,20,8,10,11,18,21,22,23,24];
+const nextOf=n=>{const i=FLOW.indexOf(n);return i<0?n+1:(FLOW[i+1]??n)};
 // ---- S1 perf: pages that are not showing neither render nor run their infinite animations (SVG ones force a layout every frame) ----
 const parkT=new WeakMap(),isInf=a=>{try{return a.effect.getComputedTiming().iterations===Infinity}catch(e){return false}};
 function pgPark(p,ms){clearTimeout(parkT.get(p));parkT.set(p,setTimeout(()=>{if(p.classList.contains('on'))return;p.classList.add('off');p.getAnimations({subtree:true}).forEach(a=>{if(a.playState==='running'&&isInf(a)){a._pk=1;a.pause()}})},ms==null?1300:ms))}
 function pgWake(p){clearTimeout(parkT.get(p));p.classList.remove('off');p.getAnimations({subtree:true}).forEach(a=>{if(a._pk){a._pk=0;a.play()}})}
 setTimeout(()=>$$('.pg').forEach(p=>{if(!p.classList.contains('on'))pgPark(p,0)}),500);
-function go0(n,seam,fast){LB.kill();g3kill();if(n>20)n=20;const old=seam?$$('.pg.on'):[];voice.pause();$('#vid').pause();hold=0;bgmResume();timers.forEach(t=>{clearTimeout(t);clearInterval(t)});timers=[];stopRain();$$('.pg').forEach(p=>{if(!old.includes(p)){if(p.classList.contains('on'))pgPark(p);p.classList.remove('on')}});if(seam)setTimeout(()=>old.forEach(p=>{p.classList.remove('on');pgPark(p,400)}),900);cur=n;setTheme(n);document.documentElement.classList.remove('ds');const frz=!fast&&document.documentElement.classList.contains('dg')&&scrollY>2; // direct switch (no iris) away from a SCROLLED page: keep it frozen while it fades out
+function go0(n,seam,fast){LB.kill();g3kill();if(n>24)n=24;const old=seam?$$('.pg.on'):[];voice.pause();$('#vid').pause();hold=0;bgmResume();timers.forEach(t=>{clearTimeout(t);clearInterval(t)});timers=[];stopRain();$$('.pg').forEach(p=>{if(!old.includes(p)){if(p.classList.contains('on'))pgPark(p);p.classList.remove('on')}});if(seam)setTimeout(()=>old.forEach(p=>{p.classList.remove('on');pgPark(p,400)}),900);cur=n;setTheme(n);document.documentElement.classList.remove('ds');const frz=!fast&&document.documentElement.classList.contains('dg')&&scrollY>2; // direct switch (no iris) away from a SCROLLED page: keep it frozen while it fades out
  if(!frz)scrollTo(0,0);sxArm(n,frz?1000:0);$('#chd').classList.remove('show');
  later(()=>{pgWake($('#p'+n));$('#p'+n).classList.add('on');(init[n]||(()=>{}))();tagBn($('#p'+n));wrapEmoji($('#p'+n))},seam||cur===0&&!started?0:fast?40:350)}
 // ---- N8d: iris wipe between pages (pink circle grows from the last tap, page swaps under it, then it fades) ----
 let tapPt=[0,0,0],irisOn=0;addEventListener('pointerdown',e=>{tapPt=[e.clientX,e.clientY,performance.now()]},true);
-function go(n,seam){const ir=$('#iris');if(n>20)n=20;if(irisOn&&!seam)return; // ignore double taps while the wipe runs
+function go(n,seam){const ir=$('#iris');if(n>24)n=24;if(irisOn&&!seam)return; // ignore double taps while the wipe runs
  if(!seam&&started&&n===cur)return; // the page we are already on: nothing happens (no accidental replay / double init)
  if(!ir||seam||RM||!started||n===5||n===8||n===10)return go0(n,seam);
  irisOn=1;setTimeout(()=>{irisOn=0},2500);const t=performance.now()-tapPt[2]<2000,x=t?tapPt[0]:innerWidth/2,y=t?tapPt[1]:innerHeight*.6,sz=Math.max(innerWidth,innerHeight)*.4,
@@ -203,15 +206,15 @@ $$('.go').forEach(b=>{const id=+b.closest('.pg').id.slice(1);b.addEventListener(
 // Progress = scrollY / D with a CONSTANT D (Safari's bar collapse changes innerHeight mid-gesture). The card's button presses the page's real button. Stray taps do nothing. ----
 // Job 11 (owner: "cake page and every page after it has no scroll"): every page from the tree on is document-scrollable FROM THE MOMENT IT OPENS (dgOn in sxArm), not only after its
 // job is done, so Safari can collapse its bar everywhere. Ready (job done) only adds html.sxr + the Up-next card + the chevron. p0/p1 = intro, p2/p13 = chapter (html.ds) stay as they are.
-const UDP=[3,4,5,19,6,16,7,14,17,20,8,10,11,18,12];
+const UDP=[3,4,5,19,6,16,7,14,17,20,8,10,11,18,12,21,22,23,24];
 const ROOT=document.documentElement,DGB=$('#dgbg');
 // ---- Job 15: memory book (memories.html) is part of the flow: p18 -> memories.html?flow=1 -> 'One more surprise' -> index.html?back=12 (welcome-back screen) -> p12 final card ----
 const PK=C.pink||{},PKF=PK.enabled!==false&&PK.inFlow!==false&&!/[?&]noflow\b/.test(location.search); // ?noflow = test/preview switch: p18 goes straight to the final card
 function pinkFlow(){if(!PKF)return false;try{SFX.chime()}catch(e){}document.body.style.transition='opacity .45s';document.body.style.opacity=0;setTimeout(()=>{location.href='memories.html?flow=1'},480);return true}
 addEventListener('pageshow',e=>{if(e.persisted){document.body.style.transition='none';document.body.style.opacity=''}});
-const NXB={3:'#g3',6:'#p6 .go',7:'#g7',10:'#p10 .go',11:'#g11',14:'#g14',16:'#g16',17:'#g17',18:'#g18',19:'#g19',20:'#g20',12:'#replay'};
+const NXB={3:'#g3',6:'#p6 .go',7:'#g7',10:'#p10 .go',11:'#g11',14:'#g14',16:'#g16',17:'#g17',18:'#g18',19:'#g19',20:'#g20',12:'#replay',24:'#fa24'};
 // title shown on the card = the page that comes NEXT (key = page you are on). Override in config.js: nextTitles:{3:"..."}
-const NXT={3:'A little wish ✨',19:'Pop the balloons 🎈',6:'A very serious question 🧐',16:'Our love album 💞',7:'All of us, together 💗',14:'Planted just for you 🌷',17:'A jar full of reasons 💌',20:'A letter, just for you 💌',10:'A wish in motion 🎬',11:'Connect our stars ✨',18:PKF?(PK.nextTitle||'Our memory book 📖'):'Happy Birthday, '+(C.name||'you')+' 🎂'};
+const NXT={3:'A little wish ✨',19:'Pop the balloons 🎈',6:'A very serious question 🧐',16:'Our love album 💞',7:'All of us, together 💗',14:'Planted just for you 🌷',17:'A jar full of reasons 💌',20:'A letter, just for you 💌',10:'A wish in motion 🎬',11:'Connect our stars ✨',18:PKF?(PK.nextTitle||'Our memory book 📖'):((C.treasure&&C.treasure.nextTitle)||'One more surprise 🎁'),24:(C.treasure&&C.treasure.againTitle)||'Watch it all again'};
 const SX={n:-1,b:null,pg:null,card:null,u:null,ring:null,mk:null,mo:null,rdy:0,raf:0,live:0,full:0,mkOn:0,t1:0,t2:0,force:0,D:0,ud:0,hold:0,ft:0};
 const RING=125.66; // circumference of the r=20 progress ring
 // document-scroll mode on/off. dgOn copies the page's background onto the fixed layer #dgbg BEFORE the page loses it (.pg.sc{background:none}); a page without its own
@@ -235,7 +238,7 @@ function sxArm(n,frz){const fz=sxClear(frz);SX.n=n;if(C.scrollNext===false)retur
  SX.pg=pg;SX.ud=ud?1:0;if(ud){if(fz)SX.hold=1;else dgOn(pg)} // document scroll from the moment the page opens (Job 11); after a freeze sxStart does it
  if(!b)return; // p4 p5 p8: just the scroll range (bar collapse), no card
  SX.b=b;b.classList.add('nxh');
- const nt=C.nextTitles||{},kick=n===12?'THE END ♡':'UP NEXT',ttl=n===12?(nt[12]||'Watch it all again'):(nt[n]||NXT[n]||'Keep going'),lab=n===12?'Play again ✨':(b.textContent.trim()||'Keep going ✨');
+ const nt=C.nextTitles||{},end=n===12||n===24,kick=end?'THE END ♡':'UP NEXT',ttl=end?(nt[n]||NXT[n]||'Watch it all again'):(nt[n]||NXT[n]||'Keep going'),lab=n===12?'Play again ✨':n===24?((C.treasure&&C.treasure.finalAgain)||'↺ Start again'):(b.textContent.trim()||'Keep going ✨');
  const el=document.createElement('div');el.className='upn';
  el.innerHTML='<div class="upc"><div class="upt"><svg class="upr" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="upg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff7aa8"/><stop offset="1" stop-color="#9b6dff"/></linearGradient></defs><circle class="upb" cx="24" cy="24" r="20"/><circle class="upf" cx="24" cy="24" r="20"/><path class="upm" d="M16.5 28.5l7.5-7.5 7.5 7.5"/><path class="upv" d="M16 24.5l5.6 5.6L32.5 19"/></svg><div class="upx"><small></small><b></b></div></div><button class="btn upk" type="button"></button></div>';
  const u=el.firstChild;u.querySelector('small').textContent=kick;u.querySelector('b').textContent=ttl;const k=u.querySelector('.upk');k.textContent=lab;k.setAttribute('aria-label',lab.replace(/[^\w\s,.!'’-]/g,'').trim()+': '+ttl.replace(/[^\w\s,.!'’-]/g,'').trim());
@@ -1386,7 +1389,7 @@ function recorderInit(){const b=$('#recbtn'),pl=$('#recplay'),dl=$('#recdl'),not
   mr.start();b.textContent='■ Stop recording'}}
 function welcomeBack(first){const T=first?2:12,rg=$('#rg');if(!rg){go(T);return}$('#rgt').textContent=first?(PK.gameText||'one more thing, just for you ♡'):(PK.backText||'welcome back ♡');const b=$('#rgb');b.textContent=first?(PK.gameBtn||'Continue the surprise ✨'):(PK.backBtn||'Open your birthday card ✨');rg.hidden=false;
  b.onclick=()=>{b.onclick=null;startMusic();try{SFX.chime()}catch(e){}const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,60);tapPt=[r.left+r.width/2,r.top+r.height/2,performance.now()];rg.classList.add('bye');setTimeout(()=>{rg.hidden=true},520);go(T)}}
-if(/[?&]back=12/.test(location.search)&&!REC)welcomeBack();else if(/[?&]game\b/.test(location.search)&&!REC)welcomeBack(1);else go(REC?13:2);
+if(/[?&]back=12/.test(location.search)&&!REC)welcomeBack();else if(/[?&]game\b/.test(location.search)&&!REC)welcomeBack(1);else if(/[?&]noflow\b/.test(location.search)&&/[?&]p=(\d+)/.test(location.search))go(+RegExp.$1);else go(REC?13:2);
 
 
 // ---------- one continuous scroll page: wish -> tree -> voice ----------
@@ -1398,6 +1401,91 @@ function chapter(){const root=document.documentElement,dots=[...$('#chd').childr
  const upd=()=>{if(cur!==2)return;const H=innerHeight,k=Math.round(scrollY/H);dots.forEach((d,j)=>d.classList.toggle('on',j===Math.min(k,1)));if(scrollY>60)mk.classList.remove('on')};
  onscroll=upd;upd();
 }
+
+// ---------- 21-24: the artist's gift (Job 18) ----------
+// p21 "Wait..." -> p22 3D treasure box (tap = it opens) -> p23 painting reveal (her real gift photos) -> p24 final message + signature.
+// All words + pictures come from config.js `treasure` and assets/treasure/ (see HOW-TO.txt there). Static art (paint dabs, ribbon, frames) = index.html + style.css.
+const TR=()=>C.treasure||{},PAL=['#e8588d','#ff8a6b','#f5b83d','#a98be0','#79cdbd','#c0286e'];
+const rest=(el,d)=>el.style.setProperty('--d',d.toFixed(2)+'s');
+// a few acrylic-paint dots fly out of a point (DOM + WAAPI, removed when done); positions are relative to the page so it works in document-scroll mode too
+function paintDots(pg,cx,cy,n){const pr=pg.getBoundingClientRect();for(let i=0;i<n;i++){const e=document.createElement('i'),d=8+Math.random()*10,a=Math.random()*6.283,r=60+Math.random()*130,dx=Math.cos(a)*r,dy=Math.sin(a)*r-40;
+ e.className='pdt';e.style.cssText=`width:${d}px;height:${d}px;margin:${-d/2}px 0 0 ${-d/2}px;background:${PAL[i%6]};left:${cx-pr.left}px;top:${cy-pr.top}px`;pg.appendChild(e);
+ e.animate([{transform:'translate(0,0) scale(.2)',opacity:1},{transform:`translate(${dx*.7}px,${dy*.7}px) scale(1)`,opacity:1,offset:.55},{transform:`translate(${dx}px,${dy+30}px) scale(.6)`,opacity:0}],{duration:1000+Math.random()*500,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>e.remove()}}
+
+// ---- p21: "Wait..." ----
+init[21]=()=>{const t=TR(),h=$('#t21h'),x=$('#t21t'),g=$('#g21');
+ h.textContent=t.introHead||'Wait…';
+ x.textContent='';(t.introText||'I have one more special surprise for you!').split(' ').forEach((w,i,a)=>{const s=document.createElement('span');s.className='w';s.style.setProperty('--k',i);s.textContent=w;x.appendChild(s);if(i<a.length-1)x.appendChild(document.createTextNode(' '))});
+ g.textContent=t.introBtn||'Show me ✨';g.classList.remove('on');
+ g.onclick=()=>{if(cur!==21)return;g.onclick=null;SFX.chime();const r=g.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,36,true);go(22)};
+ later(()=>{if(cur===21)g.classList.add('on')},RM?500:3400)};
+
+// ---- p22: the treasure box. 3D canvas (gift3d.js, theme 'art') or the 2D svg box when WebGL / a strong phone is missing. Tap = it opens, then the painting reveal follows by itself ----
+let tbDone=0;
+function openBox(){if(tbDone||cur!==22)return;tbDone=1;const pg=$('#p22'),r=$('#tbx').getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.42;
+ const sup=pg.querySelector('.sup');if(G3&&G3.rim){const [l,f,rt]=G3.rim(),pc=p=>(p[0]*100).toFixed(1)+'% '+(p[1]*100).toFixed(1)+'%';
+  sup.style.setProperty('--rim',f[1].toFixed(3));sup.style.clipPath=`polygon(-10% -20%,110% -20%,110% ${(rt[1]*100).toFixed(1)}%,${pc(rt)},${pc(f)},${pc(l)},-10% ${(l[1]*100).toFixed(1)}%)`} // supplies stand INSIDE the box: clipped along its front rim
+ pg.classList.add('open');if(G3)G3.open();SFX.pop();later(()=>SFX.perfect(),170);
+ burst(cx,cy,48,true);later(()=>{if(cur===22)burst(cx,cy-r.height*.14,32)},430);if(!RM)paintDots(pg,cx,cy,14);
+ later(()=>{tapPt=[cx,cy,performance.now()];go(23)},RM?1300:2600)}
+init[22]=()=>{const t=TR(),pg=$('#p22'),w=$('#tbx'),cv=$('#g3t'),hint=t.boxHint||'tap the box to open it';tbDone=0;pg.classList.remove('open');{const sup=pg.querySelector('.sup');sup.style.clipPath='';sup.style.removeProperty('--rim')}
+ $('#t22').textContent=t.boxTitle||'Your treasure box';$('#tbh').textContent=hint;w.setAttribute('aria-label',hint+'. Drag to turn it.');w.classList.remove('nog3d');g3kill();
+ const fail=()=>{g3kill();w.classList.add('nog3d')},low=(navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2)||(navigator.connection&&navigator.connection.saveData);
+ if(C.gift3d===false||low||!window.Gift3D)fail();
+ else{try{G3=window.Gift3D(cv,{theme:'art',dist:8.2,ty:-.04,alive:()=>cur===22,reduce:RM,dpr:1.5,onFail:fail,onTap:()=>openBox()})}catch(e){G3=null}if(!G3)fail();else G3.start()}
+ w.onclick=()=>{if(w.classList.contains('nog3d'))openBox()}; // in 3D mode the canvas reports real taps itself (a drag to turn the box must not open it)
+ w.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openBox()}}};
+
+// ---- p23: the painting reveal. One gilded frame at a time (size follows the photo's real shape), paint-wipe between photos, auto-advance, tap / swipe / dots ----
+let tvTok=0;
+init[23]=()=>{const t=TR(),tok=++tvTok,st=$('#tfr'),cp=$('#tcp'),dots=$('#tdots'),nx=$('#g23');
+ $('#t23').textContent=t.revealTitle||'Your little art studio';nx.textContent=t.revealNext||'One last thing ›';nx.classList.remove('on');
+ nx.onclick=()=>{if(cur!==23)return;nx.onclick=null;SFX.chime();const r=nx.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,30,true);go(24)};
+ st.innerHTML='';dots.innerHTML='';cp.textContent='';
+ const src=(Array.isArray(t.photos)?t.photos:[]).map(p=>typeof p==='string'?{src:p,cap:''}:Object.assign({},p)).filter(p=>p&&p.src).slice(0,8);
+ let L=[],idx=-1,cur0=null,gen=0,lockT=0,dn=null;const ok=()=>tok===tvTok&&cur===23;
+ // the PICTURE area takes the photo's own shape (nothing gets cut); 36 = gilded frame + mat around it
+ const box=a=>{a=Math.max(.5,Math.min(2,a||.75));const w=Math.min(Math.min(innerWidth*.84,358)-36,(Math.min(innerHeight*.5,460)-36)*a);return [Math.round(w)+36,Math.round(w/a)+36]};
+ const slide=p=>{const [w,h]=box(p.w/p.h),s=document.createElement('article');s.className='tsl';s.style.width=w+'px';s.style.height=h+'px';
+  s.innerHTML='<div class="tmat"><div class="tpic"></div></div><i class="tcn c1"></i><i class="tcn c2"></i><i class="tcn c3"></i><i class="tcn c4"></i>';s.querySelector('.tpic').appendChild(picImg(p,'tim'));return s};
+ const setCap=(p,first)=>{const txt=p.cap||'';if(first||RM){cp.textContent=txt;return}
+  const a=cp.animate([{opacity:1},{opacity:0}],{duration:180,fill:'forwards'});a.onfinish=()=>{a.cancel();cp.textContent=txt;cp.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:620,easing:'cubic-bezier(.16,1,.3,1)'})}};
+ function show(i){if(!ok()||i<0||i>=L.length||i===idx)return;const now=performance.now();if(now<lockT)return;lockT=now+(RM?200:520);
+  const p=L[i],dir=i>idx?1:-1,first=idx<0,old=cur0;idx=i;const g=++gen;[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));
+  const s=slide(p);st.appendChild(s);cur0=s;setCap(p,first);
+  if(first||RM){s.animate([{opacity:0,transform:'scale(.96)'},{opacity:1,transform:'none'}],{duration:RM?250:800,easing:'cubic-bezier(.16,1,.3,1)'});if(old)old.remove()}
+  else{const ox=20+Math.random()*60,oy=dir>0?78:30;
+   const a=s.animate([{clipPath:`circle(0% at ${ox}% ${oy}%)`},{clipPath:`circle(150% at ${ox}% ${oy}%)`}],{duration:950,easing:'cubic-bezier(.5,0,.2,1)'});a.onfinish=()=>a.cancel(); // paint-wipe: the new frame is painted in from a point
+   old.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.95)'}],{duration:900,delay:200,easing:'ease-in',fill:'forwards'}).onfinish=()=>old.remove();
+   const r=st.getBoundingClientRect();paintDots($('#p23'),r.left+r.width*ox/100,r.top+r.height*oy/100,7)}
+  if(!RM)requestAnimationFrame(()=>requestAnimationFrame(()=>{if(g===gen)s.classList.add('kb')})); // slow push-in on the photo
+  if(started){if(first)SFX.glint(0);else{SFX.page();later(()=>SFX.glint(i),120)}}
+  if(i<L.length-1)later(()=>{if(ok()&&g===gen)show(i+1)},4600);else later(()=>{if(ok()&&g===gen)nx.classList.add('on')},1000)} // last photo unlocks the button
+ st.onpointerdown=e=>{dn={x:e.clientX,y:e.clientY,t:performance.now()}};
+ st.onpointerup=e=>{if(!dn)return;const dx=e.clientX-dn.x,dy=e.clientY-dn.y,dt=performance.now()-dn.t;dn=null;
+  if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.3)show(idx+(dx<0?1:-1));else if(Math.abs(dx)<12&&Math.abs(dy)<12&&dt<600)show(idx+1)};
+ st.onpointercancel=()=>{dn=null};
+ Promise.race([Promise.all(src.map(p=>picInfo(p))),new Promise(r=>setTimeout(r,2600))]).then(()=>{if(!ok())return;L=src.filter(p=>!p.bad);
+  if(!L.length){cp.textContent=t.emptyNote||'Add your pictures to assets/treasure/';nx.classList.add('on');return}
+  L.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.className='tdot';b.style.setProperty('--c',PAL[i%6]);b.setAttribute('aria-label','Photo '+(i+1));b.onclick=e=>{e.stopPropagation();show(i)};dots.appendChild(b)});
+  show(0)})};
+
+// ---- p24: the final message (script greeting, name, the owner's words, signature written in; then the end card offers Start again) ----
+init[24]=()=>{const t=TR(),nm=$('#fn24'),msg=$('#fm24'),fa=$('#fa24');
+ $('#fh24').textContent=t.finalHead||'Happy Birthday';
+ nm.textContent='';let k=0;(C.name||'').split(' ').forEach((w,wi,a)=>{const nw=document.createElement('span');nw.className='nw';[...w].forEach(ch=>{const c=document.createElement('span');c.className='ch';c.style.setProperty('--k',k++);c.textContent=ch;nw.appendChild(c)});nm.appendChild(nw);if(wi<a.length-1)nm.appendChild(document.createTextNode(' '))});
+ const lines=(Array.isArray(t.finalMessage)?t.finalMessage:[t.finalMessage]).map(s=>String(s||'').trim()).filter(Boolean);if(!lines.length)lines.push('Add your final message here.');
+ msg.innerHTML='';msg.scrollTop=0;let d=3;lines.forEach(s=>{const p=document.createElement('p');p.className='rv';p.textContent=s;rest(p,d);d+=1.05;msg.appendChild(p)});
+ const wt=$('#fw24'),sg=$('#fs24');wt.textContent=t.finalWith||'with all my love,';wt.classList.add('rv');rest(wt,d);d+=.6;sg.textContent=t.finalSign||C.from||'';rest(sg,d);
+ fa.textContent=t.finalAgain||'↺ Start again';fa.classList.remove('show');
+ // timeline: card .1s, greeting .7s, name 1.5s, flourish 2.5s, message from 3s (1.05s apart), "with all my love", signature writes in (1.7s), then the end card
+ // a long message scrolls inside the card: it follows the lines as they appear (until she touches it) and fades at the bottom while there is more
+ let touched=0;const more=()=>{msg.classList.toggle('more',msg.scrollTop+msg.clientHeight<msg.scrollHeight-4);msg.classList.toggle('up',msg.scrollTop>4)};
+ msg.onscroll=more;msg.onpointerdown=msg.ontouchstart=msg.onwheel=()=>{touched=1};later(more,60);
+ [...msg.children].forEach(p=>later(()=>{const y=p.offsetTop+p.offsetHeight-msg.clientHeight+14;if(cur===24&&!touched&&y>msg.scrollTop)msg.scrollTo({top:y,behavior:RM?'auto':'smooth'})},parseFloat(p.style.getPropertyValue('--d'))*1000));
+ later(()=>{if(cur===24&&started)SFX.chime()},900);
+ if(started&&!RM){later(()=>{if(cur===24)SFX.scribble()},(d+.1)*1000);later(()=>{if(cur===24)SFX.sign()},(d+1.75)*1000)}
+ later(()=>{if(cur===24)fa.classList.add('show')},(d+(RM?.4:2.2))*1000)};
 
 // ===== no zoom at all (owner: double tap zoomed the page on his iPhone) =====
 // iOS Safari ignores user-scalable=no / maximum-scale. WebKit skips double-tap zoom ONLY for touch-action:none (style.css sets that on every page that does
@@ -1429,5 +1517,5 @@ if(C.noPull!==false){const R=document.documentElement;let o=null;
  addEventListener('touchstart',e=>{const t=e.touches[0];o=e.touches.length===1&&(R.classList.contains('dg')||R.classList.contains('ds'))&&document.scrollingElement.scrollTop<=0?{x:t.clientX,y:t.clientY}:null},{passive:true,capture:true});
  addEventListener('touchmove',e=>{if(!o)return;const t=e.touches[0],dy=t.clientY-o.y;
   if(e.touches.length>1||dy<-4){o=null;return}
-  if(dy>8&&dy>Math.abs(t.clientX-o.x)*1.2&&e.cancelable){const l=e.target.closest&&e.target.closest('#letter');if(!(l&&l.scrollTop>0))e.preventDefault()}},{passive:false,capture:true});
+  if(dy>8&&dy>Math.abs(t.clientX-o.x)*1.2&&e.cancelable){const l=e.target.closest&&e.target.closest('#letter,#fm24');if(!(l&&l.scrollTop>0))e.preventDefault()}},{passive:false,capture:true});
  addEventListener('touchend',()=>{o=null},{passive:true,capture:true});addEventListener('touchcancel',()=>{o=null},{passive:true,capture:true})}

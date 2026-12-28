@@ -2,10 +2,10 @@
 // so Safari can collapse its bar on the cake page and every page after it. The one drag surface that needs every direction (p18 stars #cst) may refuse; its top/bottom margins must still scroll.
 // usage: node .claude/tools/touchopen.js [W H] [pages]
 const {chromium}=require('playwright');
-const W=+process.argv[2]||393,H=+process.argv[3]||852,pages=(process.argv[4]||'3,4,5,19,6,16,7,14,17,20,8,10,11,18,12').split(',').map(Number);
+const W=+process.argv[2]||393,H=+process.argv[3]||852,pages=(process.argv[4]||'3,4,5,19,6,16,7,14,17,20,8,10,11,18,12,21,22,23,24').split(',').map(Number);
 const starts=[[.5,.78],[.5,.5],[.2,.3],[.82,.62],[.5,.2],[.15,.85],[.3,.07],[.6,.93]];
 // start points that are ALLOWED not to scroll (rect = fractions of the screen) : drag-only surfaces
-const NOSCROLL={18:[[0,.16,1,.86]]};
+const NOSCROLL={18:[[0,.16,1,.86]],22:[[.06,.28,.94,.73]]}; // p18 stars + the p22 3D box (drag turns it) keep their own touches
 (async()=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});const c=await b.newContext({viewport:{width:W,height:H},hasTouch:true,isMobile:true});const p=await c.newPage();
 const cdp=await c.newCDPSession(p);let bad=0;const er=[];
 p.on('pageerror',e=>er.push(e.message));

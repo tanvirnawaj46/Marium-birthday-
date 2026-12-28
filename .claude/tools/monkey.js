@@ -6,7 +6,7 @@ p.on('pageerror',e=>er.push(e.message));p.on('console',m=>{if(m.type()==='error'
 await p.goto('http://localhost:8766/index.html?noflow');await p.waitForTimeout(900);
 await p.evaluate(()=>{window.__sfx={};window.__lt=0;try{new PerformanceObserver(l=>{for(const e of l.getEntries())window.__lt+=e.duration}).observe({type:'longtask',buffered:true})}catch(e){}
  for(const k of Object.keys(SFX)){const f=SFX[k];if(typeof f==='function')SFX[k]=function(){window.__sfx[k]=(window.__sfx[k]||0)+1;return f.apply(this,arguments)}}});
-const pages=only.length?only:[0,1,3,2,4,5,19,6,16,7,14,17,20,8,10,11,18,12];
+const pages=only.length?only:[0,1,3,2,4,5,19,6,16,7,14,17,20,8,10,11,18,12,21,22,23,24];
 for(const n of pages){
  await p.evaluate(n=>{started=true;go(n)},n);await p.waitForTimeout(late?(n===5?13500:3500):2600);
  if(late&&n===11)await p.evaluate(()=>{const v=$('#vid');v.pause();v.dispatchEvent(new Event('ended'))});

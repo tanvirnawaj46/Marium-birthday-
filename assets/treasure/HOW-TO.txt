@@ -1,0 +1,13 @@
+TOMAR GIFT-ER PICTURE KOTHAY BOSABE
+===================================
+1) Picture: ei folder-e (assets/treasure/) 01.jpg, 02.jpg, 03.jpg, 04.jpg, 05.jpg NAAME rakho.
+   - Ekhon ekhane placeholder ('Your gift photo 01') ache. Same naam-e tomar picture dile oita replace hoye jabe, code bodlate hobe na.
+   - 4 ta picture dile 4 ta dekhabe, 5 ta dile 5 ta. (File jotogulo thakbe totogulo.)
+   - jpg / jpeg / png / webp shob cholbe. Jekono shape (lomba, chaowra, selfie, square), kata jabe na.
+   - Boro (4-5 MB) hole phone slow hote pare: 1600px lomba pashe chhoto kore dao (phone-er resize ba squoosh.app).
+
+2) Lekha (intro, caption, final message, signature): config.js-e 'treasure' block (SHESHER GIFT lekha ache). Seekhane ... er moddhe nijer lekha bosao:
+   introHead / introText   -> prothom page ("Wait... I have one more special surprise for you!")
+   boxTitle / boxHint      -> 3D box page
+   revealTitle + photos[].cap -> picture-er page (proti picture-er niche hater lekha caption)
+   finalMessage / finalWith / finalSign -> shesh page-er message ar signature

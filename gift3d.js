@@ -5,7 +5,9 @@
    Mobile rules (same list as a Three.js performance review): loop only while the page is alive + the tab is visible,
    no per-frame allocations beyond a few tiny matrices, context loss -> onFail (static SVG gift), everything disposed in destroy().
    Input: pointer events only (mouse AND touch): drag = turn the gift with inertia, tap/click = the lid pops and the heart spins (silent).
-   Gift3D(canvas,{alive:()=>bool, reduce:bool, dpr:2, onFail:fn, onTap:fn(xCss,yCss)}) -> {start,stop,poke(power),destroy} or null (unsupported) */
+   Gift3D(canvas,{alive:()=>bool, reduce:bool, dpr:2, onFail:fn, onTap:fn(xCss,yCss), theme:'art', dist:8.1, ty:.2}) -> {start,stop,poke(power),open(on),destroy} or null (unsupported)
+   Job 18: theme 'art' = the artist's treasure box (cream box, blush lid, satin rose ribbon, rose-gold heart; the body ribbons stop under the rim so the opening stays clear);
+   open(true) = the lid slides off to the side and tips, the heart rises and keeps turning, a velvet inside shows, the camera pulls back (all springs, no extra draw cost besides one 4-vertex quad). */
 (function(){
 'use strict';
 /* ---- tiny column-major mat4 helpers ---- */
@@ -16,6 +18,7 @@ const RX=a=>{const m=I4(),c=Math.cos(a),s=Math.sin(a);m[5]=c;m[6]=s;m[9]=-s;m[10
 const RY=a=>{const m=I4(),c=Math.cos(a),s=Math.sin(a);m[0]=c;m[2]=-s;m[8]=s;m[10]=c;return m};
 const RZ=a=>{const m=I4(),c=Math.cos(a),s=Math.sin(a);m[0]=c;m[1]=s;m[4]=-s;m[5]=c;return m};
 const PERSP=(fov,asp,n,f)=>{const t=1/Math.tan(fov/2),m=new Float32Array(16);m[0]=t/asp;m[5]=t;m[10]=(f+n)/(n-f);m[11]=-1;m[14]=2*f*n/(n-f);return m};
+const SC=s=>{const m=I4();m[0]=m[5]=m[10]=s;return m};
 const nrm3=m=>{const o=new Float32Array(9);for(let c=0;c<3;c++){const x=m[c*4],y=m[c*4+1],z=m[c*4+2],l=Math.hypot(x,y,z)||1;o[c*3]=x/l;o[c*3+1]=y/l;o[c*3+2]=z/l}return o};
 
 /* ---- geometry ---- */
@@ -29,6 +32,7 @@ function rbox(hx,hy,hz,r,q){
  face(X,Y,(u,v)=>[u,v,hz]);face(X,Y,(u,v)=>[u,v,-hz]);face(Y,Z,(u,v)=>[hx,u,v]);face(Y,Z,(u,v)=>[-hx,u,v]);face(X,Z,(u,v)=>[u,hy,v]);face(X,Z,(u,v)=>[u,-hy,v]);
  return {pos,nor,idx};
 }
+const fanUp=(h,y)=>{const n=(x,yy,z)=>{const l=Math.hypot(x,yy,z);return [x/l,yy/l,z/l]};return {pos:[0,y,0,-h,y,-h,h,y,-h,h,y,h,-h,y,h],nor:[...n(-.15,.2,1),...n(-.6,.5,.45),...n(.65,.4,.45),...n(.6,-.55,.45),...n(-.6,-.55,.45)],idx:[0,2,1,0,3,2,0,4,3,0,1,4]}}; // velvet inside: a fan whose normals are VIEW-space (lit middle, shaded corners) = depth without extra draws
 const shift=(g,dx,dy,dz)=>{const p=g.pos.slice();for(let i=0;i<p.length;i+=3){p[i]+=dx;p[i+1]+=dy;p[i+2]+=dz}return {pos:p,nor:g.nor,idx:g.idx}};
 const join=l=>{const pos=[],nor=[],idx=[];l.forEach(g=>{const o=pos.length/3;for(let i=0;i<g.pos.length;i++){pos.push(g.pos[i]);nor.push(g.nor[i])}for(let i=0;i<g.idx.length;i++)idx.push(g.idx[i]+o)});return {pos,nor,idx}};
 // inflated heart: sphere-like parametrisation (theta from the front pole to the back pole, t around the outline), normals accumulated from the faces
@@ -73,6 +77,12 @@ window.Gift3D=function(cv,opt){
   lid:matcap('#ff9fc6','#ffeaf3','#c0568f',.6,'rgba(255,214,236,.55)'),
   rib:matcap('#ffeab8','#ffffff','#d9a64e',.95,'rgba(255,246,214,.6)'),
   hrt:matcap('#e2366f','#ff9fbe','#7a0f3e',1,'rgba(255,170,205,.5)')};
+ if(opt.theme==='art'){ /* Job 18: artist's treasure box = cream box, blush lid, satin rose ribbon, rose-gold heart */
+  mats.body=matcap('#fff0e2','#ffffff','#d6a78e',.5,'rgba(255,226,214,.6)');
+  mats.lid=matcap('#f8c4d2','#fff1f5','#c9788f',.6,'rgba(255,226,236,.55)');
+  mats.rib=matcap('#d9507c','#ffc4d6','#8c2f4b',.9,'rgba(255,190,210,.5)');
+  mats.hrt=matcap('#e3ad9c','#fff1e8','#a8675f',1,'rgba(255,224,210,.55)')}
+ mats.vel=matcap('#c84a7c','#f08fb4','#7a1f4e',.12,'rgba(255,170,205,.32)'); // velvet inside the open box
  const mk=(g,tex)=>{const pb=gl.createBuffer(),nb=gl.createBuffer(),ib=gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER,pb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(g.pos),gl.STATIC_DRAW);
   gl.bindBuffer(gl.ARRAY_BUFFER,nb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(g.nor),gl.STATIC_DRAW);
@@ -80,22 +90,24 @@ window.Gift3D=function(cv,opt){
   const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tex);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
   return {pb,nb,ib,t,n:g.idx.length}};
+ const ART=opt.theme==='art',rH=ART?.6425:.66+d,rY=ART?-.5425:BODY[1]; // art box: the body ribbons end just under the rim, so nothing crosses the opening when the lid is off
  const body=mk(shift(rbox(1,.66,1,.2,3),...BODY),mats.body),
-  bribs=mk(join([shift(rbox(RW,.66+d,1+d,.05,2),...BODY),shift(rbox(1+d,.66+d,RW,.05,2),...BODY)]),mats.rib),
+  bribs=mk(join([shift(rbox(RW,rH,1+d,.05,2),0,rY,0),shift(rbox(1+d,rH,RW,.05,2),0,rY,0)]),mats.rib),
   lid=mk(shift(rbox(1.1,.22,1.1,.12,3),...LID),mats.lid),
   lribs=mk(join([shift(rbox(RW,.22+.03,1.1+d,.05,2),...LID),shift(rbox(1.1+d,.22+.03,RW,.05,2),...LID)]),mats.rib),
-  hrt=mk(heart(7,40,.42,.78),mats.hrt);
- const parts=[body,bribs,lid,lribs,hrt];
+  hrt=mk(heart(7,40,.42,.78),mats.hrt),
+  inner=mk(fanUp(.74,.164),mats.vel); // flat velvet at the rim height: hidden under the lid, shows when the lid is off
+ const parts=[body,bribs,lid,lribs,hrt,inner];
  let verts=0;[rbox(1,.66,1,.2,3),heart(7,40,.42,.78)].forEach(g=>verts+=g.pos.length/3);
 
  /* ---- state ---- */
  let dpr=Math.min(opt.dpr||2,devicePixelRatio||1),asp=1,raf=0,running=false,dead=false,last=0,t=0,slow=0,ema=.016;
  const idle=!opt.reduce;
  let uYaw=0,uPitch=0,vYaw=0,hold=0,dragging=false,px=0,py=0,moved=0,downT=0,lastM=0;
- let lift=0,lv=0,hop=0,hv=0,spin=0,sw=0;
- const P=PERSP(28*Math.PI/180,1,2,20);
+ let lift=0,lv=0,hop=0,hv=0,spin=0,sw=0,op=0,ov=0,opT=0; // op = how far the box is open (0..1, springs a little past 1)
+ const ID3=new Float32Array([1,0,0,0,1,0,0,0,1]),P=PERSP(28*Math.PI/180,1,2,20),DIST=opt.dist||8.1,TY=opt.ty!=null?opt.ty:.2,HY=ART?1.38:1.12,HS=ART?.9:1; // art box: the heart floats just above the lid (its point must not sink in)
  const resize=()=>{const w=Math.max(2,Math.round(cv.clientWidth*dpr)),h=Math.max(2,Math.round(cv.clientHeight*dpr));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}gl.viewport(0,0,w,h);asp=w/h;P[0]=1/Math.tan(14*Math.PI/180)/asp};
- const busy=()=>dragging||Math.abs(vYaw)>.02||Math.abs(lift)>.002||Math.abs(lv)>.02||Math.abs(hop)>.002||Math.abs(hv)>.02||Math.abs(sw)>.02||Math.abs(uYaw)>.002||Math.abs(uPitch)>.002;
+ const busy=()=>dragging||Math.abs(vYaw)>.02||Math.abs(lift)>.002||Math.abs(lv)>.02||Math.abs(hop)>.002||Math.abs(hv)>.02||Math.abs(sw)>.02||Math.abs(uYaw)>.002||Math.abs(uPitch)>.002||Math.abs(op-opT)>.002||Math.abs(ov)>.02;
 
  function step(dt){
   t+=dt;
@@ -107,21 +119,27 @@ window.Gift3D=function(cv,opt){
   lv+=(-70*lift-6.5*lv)*dt;lift+=lv*dt;
   hv+=(-90*hop-7*hv)*dt;hop+=hv*dt;
   spin+=sw*dt;sw*=Math.exp(-2.2*dt);if(Math.abs(sw)<.02&&sw!==0){sw=0;spin=Math.round(spin/6.2832)*6.2832}
+  ov+=(-44*(op-opT)-7.2*ov)*dt;op+=ov*dt;if(Math.abs(op-opT)<.0015&&Math.abs(ov)<.01){op=opT;ov=0} // open/close spring (a little overshoot)
  }
  function draw(){
   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-  const bob=idle?Math.sin(t*1.7)*.035:0,yaw=.55+(idle?Math.sin(t*.55)*.3:0)+uYaw,pitch=.3+(idle?Math.sin(t*.4+1)*.025:0)+uPitch;
-  const V=mul(T(0,.2,-8.1),mul(RX(pitch),mul(RY(yaw),T(0,-.2+bob+hop,0)))), // model-view of the box
-   Vl=mul(V,mul(T(0,lift,0),RZ(Math.min(.35,lift*.28)))), // lid
-   Vh=mul(Vl,mul(T(0,1.12+Math.max(0,lift)*.35+(idle?Math.sin(t*2.1)*.025:0),0),mul(RZ((idle?Math.sin(t*1.3)*.06:0)+.1),RY(spin+(idle?Math.sin(t*.9)*.3:0)-.35)))); // heart
-  const draws=[[body,V],[bribs,V],[lid,Vl],[lribs,Vl],[hrt,Vh]];
+  const O=op,w=1-Math.max(0,Math.min(1,O)),wy=uYaw-Math.round(uYaw/6.2832)*6.2832; // while it opens, sway + drag ease out so the box ends in ONE known pose (rim() below relies on it)
+  const bob=idle?Math.sin(t*1.7)*.035*w:0,yaw=.55+((idle?Math.sin(t*.55)*.3:0)+wy)*w,pitch=.3+((idle?Math.sin(t*.4+1)*.025:0)+uPitch)*w;
+  const V=mul(T(0,TY-.7*O,-(DIST+3*O)),mul(RX(pitch),mul(RY(yaw),T(0,-.2+bob+hop,0)))), // model-view of the box (the camera pulls back while it opens)
+   Vl0=mul(V,mul(T(0,lift,0),RZ(Math.min(.35,lift*.28)))), // lid as it hops (before the open move)
+   Vl=O?mul(Vl0,mul(T(1.7*O,1.55*O,-.6*O),mul(T(0,.4,0),mul(RZ(-.42*O),mul(RX(.85*O),T(0,-.4,0)))))):Vl0, // lid lifts off to the side and leans back (its ribbon cross faces her)
+   Vh=mul(Vl0,mul(T(-.45*O,HY+Math.max(0,lift)*.35+O*1.05+(idle?Math.sin(t*2.1)*.025:0),0),mul(SC(HS*(1+.22*O)),mul(RZ((idle?Math.sin(t*1.3)*.06:0)+.1),RY(spin+(idle?Math.sin(t*.9)*.3:0)+O*t*.9-.35))))); // heart (rises out when open)
+  const draws=[[body,V],[bribs,V],[inner,V],[lid,Vl],[lribs,Vl],[hrt,Vh]];
   gl.activeTexture(gl.TEXTURE0);
   for(const [m,MV] of draws){
-   gl.uniformMatrix4fv(uM,false,mul(P,MV));gl.uniformMatrix3fv(uN,false,nrm3(MV)); // MV is rotation + translation only, so its 3x3 is the normal matrix
+   gl.uniformMatrix4fv(uM,false,mul(P,MV));gl.uniformMatrix3fv(uN,false,m===inner?ID3:nrm3(MV)); // MV is rotation + translation only, so its 3x3 is the normal matrix (the velvet's normals are already in view space)
    gl.bindBuffer(gl.ARRAY_BUFFER,m.pb);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,0);
    gl.bindBuffer(gl.ARRAY_BUFFER,m.nb);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,3,gl.FLOAT,false,0,0);
    gl.bindTexture(gl.TEXTURE_2D,m.t);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.ib);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_SHORT,0)}
  }
+ // where the front rim of the OPEN box sits on the canvas: [left, front, right] corners as 0..1 fractions (main.js clips the rising art supplies along it)
+ function rim(){const m=mul(P,mul(T(0,TY-.7,-(DIST+3)),mul(RX(.3),mul(RY(.55),T(0,-.2,0))))),c=[[-.93,-.93],[.93,-.93],[.93,.93],[-.93,.93]].map(([x,z])=>{const y=.16,cw=m[3]*x+m[7]*y+m[11]*z+m[15];return [((m[0]*x+m[4]*y+m[8]*z+m[12])/cw+1)/2,(1-(m[1]*x+m[5]*y+m[9]*z+m[13])/cw)/2]});
+  const byX=[...c].sort((a,b)=>a[0]-b[0]);return [byX[0],[...c].sort((a,b)=>b[1]-a[1])[0],byX[3]]}
  function frame(now){
   raf=0;if(dead||!running)return;
   if(opt.alive&&!opt.alive()){destroy();return}
@@ -133,6 +151,7 @@ window.Gift3D=function(cv,opt){
  }
  const wake=()=>{if(running&&!raf&&!dead&&!document.hidden)raf=requestAnimationFrame(frame)};
  function poke(power){if(dead)return;const p=power||1;lv+=7.5*p;hv-=2.6*p;sw+=(sw>=0?1:-1)*11*p;hold=1.2;wake()}
+ function open(on){if(dead)return;opT=on===false?0:1;ov+=opT?1.4:0;hold=1.2;wake()} // true / undefined = open the box, false = close it again
 
  /* ---- pointer input (mouse + touch) ---- */
  const down=e=>{if(dead)return;dragging=true;moved=0;px=e.clientX;py=e.clientY;downT=performance.now();lastM=downT;vYaw=0;try{cv.setPointerCapture(e.pointerId)}catch(_){}wake()};
@@ -155,7 +174,7 @@ window.Gift3D=function(cv,opt){
  return {
   start(){if(dead)return;running=true;resize();step(0);draw();wake()},
   stop(){running=false;if(raf)cancelAnimationFrame(raf);raf=0},
-  poke,destroy,verts,
+  poke,open,rim,destroy,verts,
   get dpr(){return dpr}
  };
 };

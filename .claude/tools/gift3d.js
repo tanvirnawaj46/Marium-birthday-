@@ -5,7 +5,7 @@
 // leaving p0 frees the GL context, no page errors, frame times under 4x CPU throttle, tap on the gift is silent + changes no page.
 const {chromium}=require('playwright');const sharp=require('sharp');const fs=require('fs');
 const W=+process.argv[2]||393,H=+process.argv[3]||852,OUT=process.argv[4]||'/tmp/gift3d_shots';fs.mkdirSync(OUT,{recursive:true});
-const URL=process.env.URL||'http://localhost:8766/index.html?noflow';
+const URL=process.env.URL||'http://localhost:8766/index.html?noflow&p=0'; // p0 is no longer in the journey: open it directly
 const res=[];const ok=(n,c,d)=>{res.push({n,ok:!!c});console.log((c?'OK   ':'FAIL ')+n+(d?'   '+d:''))};
 const raw=async buf=>sharp(buf).ensureAlpha().raw().toBuffer({resolveWithObject:true});
 const diff=(a,b,th=36)=>{let n=0;for(let i=0;i<a.data.length;i+=4){if(Math.abs(a.data[i]-b.data[i])+Math.abs(a.data[i+1]-b.data[i+1])+Math.abs(a.data[i+2]-b.data[i+2])>th)n++}return n};

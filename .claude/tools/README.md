@@ -33,3 +33,4 @@ Output noise from the proxy ("agent-proxy"/fonts) can be ignored: pipe through `
 
 ## Added 2026-12-19 (Job 17: design excellence pass)
 - `audit_ui.js [W H] [pages...]`  per FLOW page: tap targets (<44px), WCAG text contrast (screenshot with all text transparent -> real background behind each text box; large text 3:1, else 4.5:1), tiny text (<11px). Skips emoji-only text and gradient-clip headings (listed as 'check by eye'). Env `URL` (default index.html?noflow on :8766), `OUT` = dir for audit_W.json. NOTE p0 'Unwrap it' sits under the scratch foil (measure after scratching), p10 letters mid ink-in = artifacts. Prints TOTAL line at the end; a run at 428 takes ~3 min (do not share the CPU with other test runs).
+- `treasure.js W H` : p21-p24 closing gift pages (journey order, box opens, photo reveal, final card, bar colours). Screens in /tmp/treasure.

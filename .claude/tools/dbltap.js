@@ -108,7 +108,7 @@ let bad=0;const ok=(name,cond,extra='')=>{if(!cond)bad++;console.log(cond?'ok  '
   for(const pg of document.querySelectorAll('.pg')){const kids=[pg,...pg.querySelectorAll('.btn,button,.top,svg,canvas,img,p,div')].slice(0,60);out.push([pg.id,pg.classList.contains('sc'),[...new Set(kids.map(ta))].join('|')])}
   const g=s=>{const e=document.querySelector(s);return e?ta(e):'-'};
   return {pages:out,car:g('#car'),pol:g('#car .ap'),letter:g('#letter'),ltxt:g('#ltxt'),mus:g('#mus'),lb:g('#lb'),p2:g('#p2'),s2:g('#s2')}});
- for(const [id,sc,v] of audit.pages){const good=id==='p2'?v.includes('pan-x pan-y'):sc?v.includes('pan-x pan-y'):(id==='p7'||id==='p10'||id==='p6'||id==='p16'||id==='p17'||id==='p18')?(v==='none'||v.includes('pan-x pan-y')):v==='none';ok(`touch-action ${id}${sc?' (.sc)':''}`,good,v)}
+ for(const [id,sc,v] of audit.pages){const good=id==='p23'&&!sc?v.split('|').every(x=>x==='none'||x==='pan-y'):id==='p2'?v.includes('pan-x pan-y'):sc?v.includes('pan-x pan-y'):(id==='p7'||id==='p10'||id==='p6'||id==='p16'||id==='p17'||id==='p18')?(v==='none'||v.includes('pan-x pan-y')):v==='none';ok(`touch-action ${id}${sc?' (.sc)':''}`,good,v)}
  console.log('car/pol/letter/ltxt/mus/lb/p2/s2 =',audit.car,'/',audit.pol,'/',audit.letter,'/',audit.ltxt,'/',audit.mus,'/',audit.lb,'/',audit.p2,'/',audit.s2);
  ok('#car keeps panning',audit.car==='pan-x pan-y'&&audit.pol==='pan-x pan-y');ok('#letter keeps panning',audit.letter==='pan-x pan-y'&&audit.ltxt==='pan-x pan-y');
  ok('#mus / #lb are none',audit.mus==='none'&&audit.lb==='none');ok('#p2 / #s2 keep panning',audit.p2==='pan-x pan-y'&&audit.s2==='pan-x pan-y');

@@ -1280,3 +1280,130 @@ html.fgate #p0 .gcard,html.fgate #p0 .scr,html.fgate #p0 .cap{animation-play-sta
 body:has(#p11.on) #mus{color:#4a1250;background:#ffffffee}
 #p11 .skip{background:linear-gradient(150deg,#ffffff40,#ffffff14 50%,#ffffff26),#2a0f4a8c}
 #mus,#p11 .skip{min-height:44px;min-width:44px}
+
+/* ===== Job 18: the artist's gift (p21 intro, p22 treasure box, p23 painting reveal, p24 final message) =====
+   Sibling of memories.html (Pink Elegance): the same pastel page gradient as every .pst page (edge strips / THEME untouched), deep-berry ink, ruby brush strokes,
+   rose-gold frames, cream mats, acrylic dabs. Animated props: transform / opacity / translate / scale / rotate only (+ one-shot clip-path and stroke-dashoffset entrances). */
+:is(#p21,#p22,#p23,#p24).pst{background:linear-gradient(180deg,#fbe0f1 0%,#f9cfe8 30%,#ecd0f4 68%,#f2dff3 100%);color:#7c2160}
+@keyframes tzSplat{from{opacity:0;transform:scale(.35)}60%{opacity:.92;transform:scale(1.08)}to{opacity:.9;transform:none}}
+@keyframes tzRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes tzPaint{from{clip-path:inset(-6% 100% -10% -3%)}to{clip-path:inset(-6% -4% -10% -3%)}}
+@keyframes tzDraw{to{stroke-dashoffset:0}}
+@keyframes tzFade{from{opacity:0}to{opacity:1}}
+@keyframes tzDrop{0%{transform:translateY(-105%)}62%{transform:translateY(2.5%)}100%{transform:none}}
+@keyframes tzSway{from{transform:rotate(-2.4deg)}to{transform:rotate(2.4deg)}}
+@keyframes tzCard{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes tzGlow{from{transform:scale(.9);opacity:.7}to{transform:scale(1.5);opacity:1}}
+@keyframes tzBob{from{transform:translateY(0) rotate(-1.2deg)}to{transform:translateY(-6px) rotate(1.2deg)}}
+/* acrylic dabs: authored splat + bristle-smear SVGs (colour = currentColor), static, they pop in once */
+.pdab{position:absolute;left:var(--x);top:var(--y);width:var(--w,var(--s,90px));height:var(--h,var(--s,90px));rotate:var(--r,0deg);opacity:0;pointer-events:none;z-index:0}
+.pdab svg{display:block;width:100%;height:100%;overflow:visible}
+.pc-r{color:#e8588d}.pc-c{color:#ff8a6b}.pc-g{color:#f5b83d}.pc-l{color:#a98be0}.pc-a{color:#79cdbd}.pc-b{color:#c0286e}
+.pg.on .pdab{animation:tzSplat .8s cubic-bezier(.16,1,.3,1) calc(var(--i,0)*110ms + 120ms) both}
+.pdec{position:absolute;pointer-events:none;z-index:1;opacity:0}
+.dpal{left:max(14px,4vw);bottom:max(44px,calc(var(--sab) + 38px));width:96px;rotate:-8deg}
+.dbrs{right:max(10px,3vw);bottom:max(50px,calc(var(--sab) + 44px));width:128px;rotate:-24deg}
+.pg.on .pdec{animation:tzRise .9s cubic-bezier(.16,1,.3,1) 1s both}
+.pdt{position:absolute;left:0;top:0;border-radius:50%;pointer-events:none;z-index:5}
+
+/* p21: "Wait..." (a hanging satin ribbon, the heading paints in, one line of text, the button waits) */
+#p21 .rbn{position:absolute;top:max(30px,calc(var(--sat) + 14px));left:50%;height:min(26*var(--vh),230px);aspect-ratio:120/330;translate:-50% 0;z-index:1;pointer-events:none}
+#p21 .rbs{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 3%}
+#p21.on .rbn{animation:tzDrop 1.3s cubic-bezier(.2,.9,.2,1) .1s both}
+#p21.on .rbs{animation:tzSway 5.2s ease-in-out 1.5s infinite alternate}
+#p21 .tzw{position:relative;z-index:2;width:min(90vw,400px);margin-top:7vh}
+#t21h{margin:0;padding:.02em .08em .1em;font:italic 600 clamp(3.6rem,19vw,5.4rem)/1 "Cormorant Garamond",Georgia,serif;letter-spacing:-.01em;color:#a3205f}
+#p21.on #t21h{animation:tzPaint 1.4s cubic-bezier(.65,0,.2,1) .55s both}
+#p21 .swash{display:block;width:min(60vw,236px);height:auto;margin:.05rem auto .95rem;overflow:visible}
+#p21 .swash path{fill:none;stroke:#c0286e;stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+#p21 .swash .s2{stroke:#f5b83d;stroke-width:2.6}
+#p21.on .swash path{animation:tzDraw .9s cubic-bezier(.5,0,.2,1) 1.6s forwards}
+#p21.on .swash .s2{animation-delay:1.85s}
+#t21t{margin:0 auto;max-width:17em;font:italic 500 clamp(1.45rem,6.6vw,1.85rem)/1.34 "Cormorant Garamond",Georgia,serif;color:#7c2160;text-wrap:balance}
+#t21t .w{display:inline-block;opacity:0}
+#p21.on #t21t .w{animation:tzRise .85s cubic-bezier(.16,1,.3,1) calc(2.1s + var(--k)*90ms) both}
+#g21,#g23{position:absolute;bottom:max(46px,calc(var(--sab) + 38px));left:50%;translate:-50% 0;visibility:hidden;white-space:nowrap}
+#g21.on,#g23.on{visibility:visible;animation:tzRise .9s cubic-bezier(.16,1,.3,1) both}
+
+/* p22: the treasure box (3D canvas, 2D svg fallback) */
+#tbw{position:relative;z-index:2;width:min(88vw,340px,calc(50*var(--vh)));aspect-ratio:1;margin-top:2vh}
+.tglow{position:absolute;inset:-16%;border-radius:50%;background:radial-gradient(closest-side,#fffffff2 0%,#ffe3f1cc 34%,#ffd0e800 72%);pointer-events:none}
+#p22.open .tglow{animation:tzGlow 1.6s cubic-bezier(.16,1,.3,1) both}
+/* art supplies that rise out of the opened box (the container's bottom edge = the box opening, so they emerge from inside) */
+.sup{position:absolute;inset:0;pointer-events:none;z-index:2;clip-path:inset(-20% -10% 35.5% -10%)} /* flat cut at the rim until main.js sets the 3D rim's V shape */
+.sup i{position:absolute;bottom:calc((1 - var(--rim,.645))*100% - 10px);left:var(--x);height:calc(var(--h)*.37%);aspect-ratio:40/92;transform-origin:50% 100%;transform:translateX(-50%) translateY(108%)}
+.sup i.br{aspect-ratio:44/150}
+.sup svg{display:block;width:100%;height:100%;overflow:visible}
+#p22.open .sup i{animation:tzSup 1s cubic-bezier(.2,1.35,.35,1) calc(.36s + var(--k)*.09s) both}
+@keyframes tzSup{from{transform:translateX(-50%) translateY(108%) rotate(0deg)}to{transform:translateX(-50%) translateY(0) rotate(var(--r))}}
+#tbx.nog3d~.sup{--rim:.56;clip-path:inset(-20% -10% 44% -10%)}
+/* p22 + p23 titles speak in the same voice as the pages around them */
+#p22 .top,#p23 .top{font:italic 600 clamp(1.8rem,8vw,2.35rem)/1.12 'Cormorant Garamond',Georgia,serif;color:#8f2a74;-webkit-text-fill-color:#8f2a74;background:none;filter:none;letter-spacing:0}
+#p22 .top:after,#p23 .top:after{display:none}
+#tbx{position:absolute;inset:0;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:24px}
+#tbx:focus-visible{outline:3px solid #c0286e;outline-offset:6px}
+#tbx #g3t,#tbx .g2d{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#tbx .g2d{display:none;overflow:visible}
+#tbx.nog3d #g3t{display:none}
+#tbx.nog3d .g2d{display:block;animation:tzBob 3.6s ease-in-out infinite alternate}
+#p22 .g2d .tl,#p22 .g2d .th{transform-box:fill-box;transform-origin:50% 50%}
+#p22 .g2d .tl{transition:transform .9s cubic-bezier(.2,.9,.3,1.15)}
+#p22 .g2d .th{transition:transform 1s cubic-bezier(.2,.9,.3,1.15) .15s}
+#p22.open .g2d .tl{transform:translate(36px,-34px) rotate(16deg)}
+#p22.open .g2d .th{transform:translateY(-40px) scale(1.18)}
+#tbh{position:absolute;left:50%;translate:-50% 0;bottom:max(min(150px,calc(17*var(--vh))),calc(var(--sab) + 104px));z-index:3;margin:0;padding:.55rem 1.15rem;border-radius:99px;font:600 .95rem Fredoka,system-ui,sans-serif;white-space:nowrap;color:var(--lg-ink,#8f2a74);background:var(--lg-clear);border:1px solid #ffffff8c;box-shadow:var(--lg-rim),var(--lg-drop)}
+#p22.open #tbh{opacity:0;transition:opacity .35s}
+
+/* p23: the painting reveal (one gilded frame at a time, hung on a wire, paint-wipe between photos) */
+#tst{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center;gap:.35rem;margin-top:3.6vh}
+#tfr{position:relative;width:min(88vw,380px);height:min(52*var(--vh),470px);touch-action:pan-y;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tsl{position:absolute;left:50%;bottom:0;translate:-50% 0;box-sizing:border-box;padding:9px;border-radius:7px;background:linear-gradient(135deg,#f9dfd0,#d99a8a 38%,#f3cbb8 56%,#b9675f);box-shadow:0 16px 34px #7c216030,0 3px 8px #7c21602a,inset 0 1.5px 0 #ffffffaa}
+.tsl:before{content:"";position:absolute;left:50%;bottom:100%;width:60%;height:28px;translate:-50% 0;background:linear-gradient(to top left,#0000 calc(50% - .8px),#caa05a calc(50% - .8px),#caa05a calc(50% + .8px),#0000 calc(50% + .8px)) left/50% 100% no-repeat,linear-gradient(to top right,#0000 calc(50% - .8px),#caa05a calc(50% - .8px),#caa05a calc(50% + .8px),#0000 calc(50% + .8px)) right/50% 100% no-repeat}
+.tsl:after{content:"";position:absolute;left:50%;bottom:calc(100% + 24px);width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#e0a83a 60%,#9b6a14)}
+.tmat{box-sizing:border-box;width:100%;height:100%;padding:9px;background:#fffaf6;border-radius:3px;box-shadow:inset 0 0 0 1px #d9a38f66,inset 0 4px 10px #7c216014}
+.tpic{position:relative;width:100%;height:100%;overflow:hidden;border-radius:2px;background:#f2dff3}
+.tim{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;user-select:none}
+.tsl.kb .tim{scale:1.03;transition:scale 7.5s linear}
+.tcn{position:absolute;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#d9a03a 70%,#8d5f12)}
+.tcn.c1{left:3px;top:3px}.tcn.c2{right:3px;top:3px}.tcn.c3{left:3px;bottom:3px}.tcn.c4{right:3px;bottom:3px}
+#tcp{margin:.55rem 0 -.3rem;min-height:2.4rem;max-width:88vw;font:600 clamp(1.6rem,7vw,2rem)/1.1 Caveat,"Segoe Script",cursive;color:#8f2a74;text-wrap:balance}
+#tdots{display:flex;align-items:center;justify-content:center;min-height:44px}
+.tdot{all:unset;box-sizing:border-box;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tdot:before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c);opacity:.5;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .3s}
+.tdot.on:before{transform:scale(1.55);opacity:1}
+.tdot:focus-visible{outline:2px solid #c0286e;outline-offset:-8px;border-radius:50%}
+
+/* p24: the final message (cream card with a rose-gold double rule, script greeting, name, the owner's words, signature) */
+#fcd{position:relative;z-index:2;width:min(90vw,400px);box-sizing:border-box;padding:1.45rem 1.25rem 1.3rem;border-radius:26px;background:linear-gradient(172deg,#fffdfb 0%,#fff4f0 100%);box-shadow:0 0 0 5px #fffaf6c0,0 0 0 6.5px #e2b3a2,0 24px 52px #c0286e2e,0 4px 10px #7c216018;text-align:center}
+#p24.on #fcd{animation:tzCard 1s cubic-bezier(.16,1,.3,1) .1s both}
+#fh24{margin:0;font:400 clamp(2.5rem,12vw,3.2rem)/1.05 "Pinyon Script","Snell Roundhand","Apple Chancery",cursive;color:#c0286e}
+#p24.on #fh24{animation:tzPaint 1.3s cubic-bezier(.65,0,.2,1) .7s both}
+#fn24{margin:.05rem 0 0;font:italic 600 clamp(3rem,15.5vw,4.4rem)/1.05 "Cormorant Garamond",Georgia,serif;letter-spacing:-.005em;color:#8f2a74}
+#fn24 .nw{display:inline-block;white-space:nowrap}
+#fn24 .ch{display:inline-block}
+#p24.on #fn24 .ch{animation:tzRise .85s cubic-bezier(.16,1,.3,1) calc(1.5s + var(--k)*65ms) both}
+#p24 .flo{display:block;width:min(46vw,170px);height:auto;margin:.15rem auto .65rem;overflow:visible}
+#p24 .flo path{fill:none;stroke:#c0286e;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+#p24 .flo circle{fill:#f5b83d;opacity:0}
+#p24.on .flo path{animation:tzDraw 1s cubic-bezier(.5,0,.2,1) 2.5s forwards}
+#p24.on .flo circle{animation:tzFade .5s ease 3.3s both}
+#fm24.more,#fm24.up{-webkit-mask-image:linear-gradient(#0000,#000 var(--mt,0px),#000 calc(100% - var(--mb,0px)),#0000);mask-image:linear-gradient(#0000,#000 var(--mt,0px),#000 calc(100% - var(--mb,0px)),#0000)}
+#fm24.more{--mb:34px}#fm24.up{--mt:26px} /* soft edges only where there is more to read */
+#fm24{position:relative;max-height:calc(38*var(--vh));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:0 .1rem}
+#fm24::-webkit-scrollbar{display:none}
+#fm24 p{margin:.5rem 0;font:italic 500 clamp(1.18rem,5.2vw,1.42rem)/1.5 "Cormorant Garamond",Georgia,serif;color:#5e1f49;text-wrap:pretty}
+#fw24{margin:.7rem 0 0;font:500 1.4rem/1.1 Caveat,"Segoe Script",cursive;color:#8f2a74}
+#fs24{margin:.1rem 0 0;font:400 clamp(2.2rem,10.5vw,2.9rem)/1.15 "Pinyon Script","Snell Roundhand","Apple Chancery",cursive;color:#c0286e}
+#p24 .rv{opacity:0}
+#p24.on .rv{animation:tzRise .9s cubic-bezier(.16,1,.3,1) var(--d,0s) both}
+#p24.on #fs24{animation:tzPaint 1.7s cubic-bezier(.5,0,.3,1) var(--d,6s) both}
+#fa24{position:absolute;bottom:max(46px,calc(var(--sab) + 38px));left:50%;translate:-50% 0;display:none;white-space:nowrap}
+#fa24.show{display:inline-block}
+@media (prefers-reduced-motion:reduce){
+ .pg.on .pdab{animation:none;opacity:.9}
+ .pg.on .pdec,#p21.on .rbn,#p21.on .rbs,#p21.on #t21h,#p21.on #t21t .w,#p24.on #fcd,#p24.on #fh24,#p24.on #fn24 .ch,#p24.on .flo circle,#p24.on .rv,#p24.on #fs24,#g21.on,#g23.on{animation:none;opacity:1;clip-path:none;transform:none}
+ #p21.on .swash path,#p24.on .flo path{animation:none;stroke-dashoffset:0}
+ #tbx.nog3d .g2d,#p22.open .tglow{animation:none}
+ #p22.open .sup i{animation:none;transform:translateX(-50%) rotate(var(--r))}
+ .tsl.kb .tim{transition:none;scale:1}
+}
