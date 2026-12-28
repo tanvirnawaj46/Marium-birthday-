@@ -178,7 +178,7 @@ const FLT={
 /* Job 18: memory book (memories.html) is the opening, then this journey */
 // journey: memory book -> 2 wish+voice -> 4 cake -> 5 candle -> 19 music box -> 16 love meter -> 17 garden -> 20 jar -> 8 envelope -> 10 letter -> 11 video -> 18 stars -> 21 "Wait..." -> 22 3D treasure box -> 23 painting reveal -> 24 final message (the end).
 // p12 (old final card) stays in the DOM but is not in the journey. Keep this comment ABOVE the line: a trailing // comment would swallow nextOf.
-const FLOW=[2,4,5,19,16,17,20,8,10,11,18,21,22,23,24];
+const FLOW=[3,2,4,5,19,16,17,20,8,10,11,18,21,22,23,24];
 const nextOf=n=>{const i=FLOW.indexOf(n);return i<0?n+1:(FLOW[i+1]??n)};
 // ---- S1 perf: pages that are not showing neither render nor run their infinite animations (SVG ones force a layout every frame) ----
 const parkT=new WeakMap(),isInf=a=>{try{return a.effect.getComputedTiming().iterations===Infinity}catch(e){return false}};
@@ -214,7 +214,7 @@ function pinkFlow(){if(!PKF)return false;try{SFX.chime()}catch(e){}document.body
 addEventListener('pageshow',e=>{if(e.persisted){document.body.style.transition='none';document.body.style.opacity=''}});
 const NXB={3:'#g3',6:'#p6 .go',7:'#g7',10:'#p10 .go',11:'#g11',14:'#g14',16:'#g16',17:'#g17',18:'#g18',19:'#g19',20:'#g20',12:'#replay',24:'#fa24'};
 // title shown on the card = the page that comes NEXT (key = page you are on). Override in config.js: nextTitles:{3:"..."}
-const NXT={3:'A little wish ✨',19:'Pop the balloons 🎈',6:'A very serious question 🧐',16:'Our love album 💞',7:'All of us, together 💗',14:'Planted just for you 🌷',17:'A jar full of reasons 💌',20:'A letter, just for you 💌',10:'A wish in motion 🎬',11:'Connect our stars ✨',18:PKF?(PK.nextTitle||'Our memory book 📖'):((C.treasure&&C.treasure.nextTitle)||'One more surprise 🎁'),24:(C.treasure&&C.treasure.againTitle)||'Watch it all again'};
+const NXT={3:'A little wish ✨',19:'A very serious question 🧐',6:'A very serious question 🧐',16:'Planted just for you 🌷',7:'All of us, together 💗',14:'Planted just for you 🌷',17:'A jar full of reasons 💌',20:'A letter, just for you 💌',10:'A wish in motion 🎬',11:'Connect our stars ✨',18:PKF?(PK.nextTitle||'Our memory book 📖'):((C.treasure&&C.treasure.nextTitle)||'One more surprise 🎁'),24:(C.treasure&&C.treasure.againTitle)||'Watch it all again'};
 const SX={n:-1,b:null,pg:null,card:null,u:null,ring:null,mk:null,mo:null,rdy:0,raf:0,live:0,full:0,mkOn:0,t1:0,t2:0,force:0,D:0,ud:0,hold:0,ft:0};
 const RING=125.66; // circumference of the r=20 progress ring
 // document-scroll mode on/off. dgOn copies the page's background onto the fixed layer #dgbg BEFORE the page loses it (.pg.sc{background:none}); a page without its own
@@ -1387,9 +1387,10 @@ function recorderInit(){const b=$('#recbtn'),pl=$('#recplay'),dl=$('#recdl'),not
   mr.ondataavailable=e=>e.data.size&&ch.push(e.data);
   mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());hold=0;const type=mr.mimeType||'audio/webm',ext=/mp4/.test(type)?'m4a':/ogg/.test(type)?'ogg':'webm',url=URL.createObjectURL(new Blob(ch,{type}));pl.src=url;pl.classList.remove('hid');dl.href=url;dl.download='voice.'+ext;dl.classList.remove('hid');dl.textContent='⬇ Save voice.'+ext;note.textContent=`Save kore "voice.${ext}" file ta assets folder-e rakho. Tarpor birthday site normal link-e kholo.`;b.textContent='● Record again'};
   mr.start();b.textContent='■ Stop recording'}}
-function welcomeBack(first){const T=first?2:12,rg=$('#rg');if(!rg){go(T);return}$('#rgt').textContent=first?(PK.gameText||'one more thing, just for you ♡'):(PK.backText||'welcome back ♡');const b=$('#rgb');b.textContent=first?(PK.gameBtn||'Continue the surprise ✨'):(PK.backBtn||'Open your birthday card ✨');rg.hidden=false;
- b.onclick=()=>{b.onclick=null;startMusic();try{SFX.chime()}catch(e){}const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,60);tapPt=[r.left+r.width/2,r.top+r.height/2,performance.now()];rg.classList.add('bye');setTimeout(()=>{rg.hidden=true},520);go(T)}}
-if(/[?&]back=12/.test(location.search)&&!REC)welcomeBack();else if(/[?&]game\b/.test(location.search)&&!REC)welcomeBack(1);else if(/[?&]noflow\b/.test(location.search)&&/[?&]p=(\d+)/.test(location.search))go(+RegExp.$1);else go(REC?13:2);
+function welcomeBack(){const rg=$('#rg');if(!rg){go(12);return}$('#rgt').textContent=PK.backText||'welcome back ♡';const b=$('#rgb');b.textContent=PK.backBtn||'Open your birthday card ✨';rg.hidden=false;
+ b.onclick=()=>{b.onclick=null;startMusic();try{SFX.chime()}catch(e){}const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,60);tapPt=[r.left+r.width/2,r.top+r.height/2,performance.now()];rg.classList.add('bye');setTimeout(()=>{rg.hidden=true},520);go(12)}}
+if(/[?&]back=12/.test(location.search)&&!REC)welcomeBack();else if(/[?&]game\b/.test(location.search)&&!REC)go(3); // from the memory book's end button: straight to the tree, music starts on her first touch
+else if(/[?&]noflow\b/.test(location.search)&&/[?&]p=(\d+)/.test(location.search))go(+RegExp.$1);else go(REC?13:2);
 
 
 // ---------- one continuous scroll page: wish -> tree -> voice ----------

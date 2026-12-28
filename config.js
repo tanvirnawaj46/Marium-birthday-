@@ -192,7 +192,7 @@ window.CONFIG = {
   pink:{
     enabled: true,
     inFlow: false, // Job 18: memory book ekhon website-er SHURU-te (index.html -> memories.html), tai p18 shorashori porer page-e jay
-    gameLink: "Continue the surprise ›", gameText: "one more thing, just for you ♡", gameBtn: "Continue the surprise ✨",
+    gameLink: "Continue the surprise ›",
     nextTitle: "Our memory book 📖",
     continueText: "One more surprise ›",
     backText: "welcome back ♡",

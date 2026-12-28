@@ -18,9 +18,9 @@ const waitCur=async(p,n,ms)=>{const t=Date.now();while(Date.now()-t<ms){if(await
 // ---------- 1. journey order ----------
 {const {c,p,er}=await mk();
  const f=await p.evaluate(()=>({FLOW:FLOW.slice(),n18:nextOf(18),n21:nextOf(21),n22:nextOf(22),n23:nextOf(23),n24:nextOf(24)}));
- ok(JSON.stringify(f.FLOW)==='[2,4,5,19,16,17,20,8,10,11,18,21,22,23,24]','FLOW = '+JSON.stringify(f.FLOW));
+ ok(JSON.stringify(f.FLOW)==='[3,2,4,5,19,16,17,20,8,10,11,18,21,22,23,24]','FLOW = '+JSON.stringify(f.FLOW));
  ok(f.n18===21&&f.n21===22&&f.n22===23&&f.n23===24,'nextOf chain 18->21->22->23->24 ('+[f.n18,f.n21,f.n22,f.n23]+')');
- ok(!f.FLOW.some(n=>[0,1,3,6,7,12,14].includes(n)),'removed pages (0 1 3 6 7 12 14) are not in the journey');
+ ok(!f.FLOW.some(n=>[0,1,6,7,12,14].includes(n)),'removed pages (0 1 6 7 12 14) are not in the journey');
  const pg=await p.evaluate(()=>[21,22,23,24].map(n=>{const e=document.querySelector('#p'+n);return !!e&&e.classList.contains('pst')&&!!e.querySelector('.edge.eT')&&!!e.querySelector('.edge.eB')}));
  ok(pg.every(Boolean),'p21..p24 exist as .pg.pst with top + bottom edge strips '+pg);
  const th=await p.evaluate(()=>[21,22,23,24].map(n=>!!THEME[n]));ok(th.every(Boolean),'THEME has 21..24');
