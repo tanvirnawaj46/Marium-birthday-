@@ -93,23 +93,9 @@ window.CONFIG = {
   loveQ2: "How much do I love you?",
   loveEnd: "Always one more ♡",
 
-  // ---- FINAL PAGE parallax (p12) : true hole iPhone prothom tap-er por "Motion & Orientation Access" chaibe, tarpor phone helale orb/ring halka nore. Permission popup chai na tai false ----
-  gyro: false,
-
-  // ---- FINAL PAGE wallpaper button ("keep this as a wallpaper") : false = button thakbe na. Abar chaile true koro ----
-  wallpaper: false,
-
   // ---- CANDLE (p5) : true = phone-er mic-e fuu diye candle nibhano jabe (mic permission chaibe). Kaj na korle / deny korle candle-e tap korlei nibhe.
   //      iPhone-e ekbar test koro; kono somossa hole false koro (tokhon shudhu candle tap) ----
   blowMic: true,
-
-  // ---- FINAL PAGE extras (p12) ----
-  // secret: orb-er (naam-er golpar) upor 1.2 second-er moddhe 3 bar tap korle ei chhoto note ashe; note-e tap korle ba abar 3 bar tap korle lukiye jay
-  secret: "Add your secret note",   // <-- tomar gopon chhoto note
-  // since: "YYYY-MM-DD" dile final page-e live "together for 2 years 3 months 14 days" ashbe (prottek second-e update). Khali "" = kichu dekhabe na
-  since: "",
-  // dob: "YYYY-MM-DD" (jonmodin) dile "19 years = 6,939 days" ashbe. Khali "" = kichu dekhabe na
-  dob: "",
 
   // ---- BOW GAME (p1) ----
   // bowAssist: true = "love guides the arrow": boro heart-er khub kachhe jaoa tir-ta ektu (max 7 degree) ghure heart-e lage (miss korle ar-o beshi help).
@@ -173,31 +159,19 @@ window.CONFIG = {
   // noPull: true = page-er sobar upore thaka obosthay niche tanle (pull-to-refresh) Safari pura website reload kore dey, ta atkano hoy (kebol niche-tana, upore-scroll/tap thik thake).
   // Jodi kono page-e swipe-e ajib lage, false kore dekho
   noPull: true,
-  // nextTitles: card-e porer page-er naam. Key = ekhon je page-e acho, value = je lekha dekhabe. Khali {} = default naam. Example: {6:"Balloons are done 🎈", 12:"Watch it all again"}
+  // nextTitles: card-e porer page-er naam. Key = ekhon je page-e acho, value = je lekha dekhabe. Khali {} = default naam. Example: {6:"Balloons are done 🎈"}
   nextTitles: {},
-  finalLine: "Add your final message here",   // <-- last page-er message, name er niche
-  signoff: "Add sign-off,",   // letter-er sheshe, tarpor "from" name ashe (last page-er handwriting line-eo ei signoff + from),
+  signoff: "Add sign-off,",   // letter-er sheshe, tarpor "from" name ashe
 
   // ======================= PINK ÉLÉGANCE (memories.html) =======================
-  // Final page-e ekta "open our memory book" link ashe -> memories.html (luxury pink scroll website: 7 section, lightbox, music).
-  // pink.enabled: false = link ta lukano thake. pink.linkText = link-er lekha.
   // pink.music: "assets/music.mp3" (default) = ei website-er gaan, shudhu button tap korle baje (autoplay nei). "" = music button thakbe na. Nijer gaan dite file-er path likho.
   // pink.photos: 15 ta picture, ORDER ei: [0]=hero boro picture, [1-4]=Little moments, [5-7]=Out there together, [8-9]=Good food, [10-14]=Frames to remember (polaroid).
   //   Shohoj upay: assets/pink/ folder-e 01.webp ... 15.webp NAAME nijer picture rakho (jpg/png dileo cholbe, file-er naam same rakho: 01.jpg). Kono code lagbe na. Je kono shape-er photo cholbe.
   //   Ba nicher list-e src bodlao. alt = screen-reader-er jonno chhoto bornona, pos = kon ongsho majhkhane thakbe (face upore hole "50% 25%").
   //   AUTO: frame ta nijei photo-r asol shape (lomba/chaowra/selfie/square) nei, kichu kete jabe na. Chaile kono photo-e fit:"cover" likhle oi jaygar designed shape-ei thakbe (kete boshbe, pos diye mukh thik koro).
   //   Boro (4-5 MB) photo hole phone slow hote pare: 1600px lomba pashe + 400KB-1MB-te chhoto kore dao (squoosh.app / phone-er resize).
-  // pink.inFlow: true = p18 (stars) "Keep going" tarpor SORASORI memory book-e jay, sheshe "One more surprise" chaple final birthday card-e fire ashe. false = shudhu final page-er link-e thake.
-  // pink.nextTitle = p18-er niche "Up next" card-er lekha, pink.continueText = memory book-er sheshe button-er lekha, pink.backText = fire asha screen-er chhoto lekha, pink.backBtn = oi screen-er button.
   pink:{
-    enabled: true,
-    inFlow: false, // Job 18: memory book ekhon website-er SHURU-te (index.html -> memories.html), tai p18 shorashori porer page-e jay
     gameLink: "Continue the surprise ›",
-    nextTitle: "Our memory book 📖",
-    continueText: "One more surprise ›",
-    backText: "welcome back ♡",
-    backBtn: "Open your birthday card ✨",
-    linkText: "✦ open our memory book",
     music: "assets/music.mp3",
     photos: [
       {src:"assets/pink/01.webp", alt:"A personal photograph", pos:"50% 30%"},

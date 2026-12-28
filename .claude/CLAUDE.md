@@ -343,3 +343,6 @@ Owner order: 1 memory book (memories.html, unchanged) -> 2-3 wish + voice (p2 sc
 
 ## Job 19 (2026-12-28): no in-between screen, tree page is first after the memory book  [x] DONE (?v=20261228b)
 Owner: the memory book's end button must open the tree page (p3) directly, no "one more thing / Continue" screen; the rest follows. FLOW=[3,2,4,5,19,16,17,20,8,10,11,18,21,22,23,24]; `?game=1` boots `go(3)` (music starts on her first touch). `#rg` is now only for `?back=12`. Also fixed stale Up-next titles (p19, p16). Test: `.claude/tools/journey.js W H`.
+
+## Job 20 (2026-12-29): welcome-back screen + old birthday card (p12) deleted  [x] DONE (?v=20261229a)
+Owner: remove both completely. Gone: `#rg` screen, `#p12` section and all its code/CSS/config (finalLine, secret, since, dob, gyro, wallpaper, pink.enabled/inFlow/linkText/nextTitle/continueText/backText/backBtn), `?back=12`, the memory book's `?flow=1` button, tools/pinkflow.js. Older Job notes about p12 are history only. p24 is the last page.

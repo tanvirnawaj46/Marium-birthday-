@@ -3,11 +3,11 @@
 // #dgbg carries the background, the card sits below the scene, and the page returns to normal (no dg, scrollY 0) after leaving.
 // usage: node .claude/tools/scrollnext.js [W H] [pages]   (shots: /tmp/shots/sx_W_n_{h,m,e}.png)
 const {chromium}=require('playwright');
-const W=+process.argv[2]||393,H=+process.argv[3]||852,pages=(process.argv[4]||'3,6,7,10,11,14,16,17,18,19,20,12').split(',').map(Number);
+const W=+process.argv[2]||393,H=+process.argv[3]||852,pages=(process.argv[4]||'3,6,7,10,11,14,16,17,18,19,20').split(',').map(Number);
 (async()=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});const c=await b.newContext({viewport:{width:W,height:H},hasTouch:true,isMobile:true,deviceScaleFactor:1});const p=await c.newPage();const er=[];
 p.on('pageerror',e=>er.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/agent-proxy|Allowed|googleapis|ERR_|Failed to load/.test(m.text()))er.push(m.text())});
 await p.goto('http://localhost:8766/index.html?noflow');await p.waitForTimeout(800);
-const Q={3:'#g3',6:'#p6 .go',7:'#g7',10:'#p10 .go',11:'#g11',14:'#g14',16:'#g16',17:'#g17',18:'#g18',19:'#g19',20:'#g20',12:'#replay'};
+const Q={3:'#g3',6:'#p6 .go',7:'#g7',10:'#p10 .go',11:'#g11',14:'#g14',16:'#g16',17:'#g17',18:'#g18',19:'#g19',20:'#g20'};
 require('fs').mkdirSync('/tmp/shots',{recursive:true});let bad=0;
 for(const n of pages){
  await p.evaluate(n=>{started=true;go(n)},n);await p.waitForTimeout(2300);
@@ -30,7 +30,7 @@ for(const n of pages){
  await p.touchscreen.tap(end.r[0]+end.r[2]/2,end.r[1]+end.r[3]/2); // real touch at the button centre (the ready pulse keeps the box moving, so locator.tap() would wait forever)
  await p.waitForTimeout(2600);
  const after=await p.evaluate(n=>[cur,document.documentElement.classList.contains('dg'),document.querySelector('#p'+n).classList.contains('sc'),Math.round(scrollY),document.querySelectorAll('.upn').length,document.querySelector('#p'+cur).classList.contains('sc')],n);
- const exp=n===12?1:await p.evaluate(n=>nextOf(n),n); // p12 'Play again' restarts at page 1
+ const exp=await p.evaluate(n=>nextOf(n),n);
  // assertions
  const why=[];
  if(!pre.dg||!pre.sc)why.push('dg/sc not on from the moment the page opened');

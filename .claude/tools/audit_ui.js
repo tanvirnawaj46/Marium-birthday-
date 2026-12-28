@@ -5,7 +5,7 @@
 const {chromium}=require('playwright');const fs=require('fs');
 const a=process.argv.slice(2);const W=+a[0]||393,H=+a[1]||852;let pages=a.slice(2).map(Number);
 const URL=process.env.URL||'http://localhost:8766/index.html?noflow';
-const WAIT={4:6000,5:2500,6:3500,7:3500,8:2500,10:9000,11:2500,12:7000,14:3500,2:4500,3:6500,13:3500,17:2500,21:5500,23:3500,24:11000};
+const WAIT={4:6000,5:2500,6:3500,7:3500,8:2500,10:9000,11:2500,14:3500,2:4500,3:6500,13:3500,17:2500,21:5500,23:3500,24:11000};
 const lum=([r,g,b])=>{const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(r)+.7152*f(g)+.0722*f(b)};
 const ratio=(c1,c2)=>{const l1=lum(c1),l2=lum(c2);return (Math.max(l1,l2)+.05)/(Math.min(l1,l2)+.05)};
 (async()=>{

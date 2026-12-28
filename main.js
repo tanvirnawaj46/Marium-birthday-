@@ -149,7 +149,7 @@ function spark(x,y,vx,vy){P.push({x,y,vx,vy,g:.025,l:1,d:.045,r:1.5+Math.random(
 function startRain(hearts,rate=400){stopRain();rainOn=setInterval(()=>rain(1,hearts&&Math.random()<.7),RM?900:rate*.4)}
 function stopRain(){clearInterval(rainOn);rainOn=null}
 let QUIET=0; // 1 while the microphone listens (no chimes then, they would be heard as a blow)
-function fireworks(){const i=setInterval(()=>{if(!rainOn&&cur!==12&&cur!==5)return clearInterval(i);if(QUIET)return;burst(W*(.15+Math.random()*.7),H*(.1+Math.random()*.4),40);SFX.chime()},1500);timers.push(i)}
+function fireworks(){const i=setInterval(()=>{if(!rainOn&&cur!==5)return clearInterval(i);if(QUIET)return;burst(W*(.15+Math.random()*.7),H*(.1+Math.random()*.4),40);SFX.chime()},1500);timers.push(i)}
 // ---------- floating dreamy layer (per page) ----------
 const FLT={
  0:{e:['🦋','🎀','⭐','🫧','🌸','💗','✨'],m:['bob'],o:['#ff9ec9','#b9a3ff','#9fd2ff']},
@@ -162,7 +162,6 @@ const FLT={
  8:{e:['✨','⭐','🌙','💫','🫧'],m:['bob','fall'],o:['#8aa0ff','#c4a1ff','#6ee7f9']},
  10:{e:['🌸','💌','💗','🎀','✨','🌷'],m:['fall'],o:['#ff9ec6','#f0abfc','#fcd5a5']},
  11:{e:['🎉','✨','🎈','⭐','🫧'],m:['rise'],o:['#f472b6','#818cf8','#fbbf24']},
- 12:{e:['🎈','🌷','🌸','🦋','✨','💖','🎀','⭐','🫧'],m:['rise','bob'],n:10,o:['#6366f1','#ec4899','#22d3ee']},
  13:{e:['🎵','🎶','💗','✨','🫧','🎀'],m:['rise'],o:['#ff9ed1','#a78bfa','#7dd3fc']},
  14:{e:['🦋','🌸','💗','✨','🎀','🌷'],m:['bob','fall'],n:6,o:['#ffb4a8','#f9a8d4','#c4b5fd']}
 };FLT[5]=FLT[4];FLT[9]=FLT[8];
@@ -177,7 +176,6 @@ const FLT={
 // ---------- navigation ----------
 /* Job 18: memory book (memories.html) is the opening, then this journey */
 // journey: memory book -> 2 wish+voice -> 4 cake -> 5 candle -> 19 music box -> 16 love meter -> 17 garden -> 20 jar -> 8 envelope -> 10 letter -> 11 video -> 18 stars -> 21 "Wait..." -> 22 3D treasure box -> 23 painting reveal -> 24 final message (the end).
-// p12 (old final card) stays in the DOM but is not in the journey. Keep this comment ABOVE the line: a trailing // comment would swallow nextOf.
 const FLOW=[3,2,4,5,19,16,17,20,8,10,11,18,21,22,23,24];
 const nextOf=n=>{const i=FLOW.indexOf(n);return i<0?n+1:(FLOW[i+1]??n)};
 // ---- S1 perf: pages that are not showing neither render nor run their infinite animations (SVG ones force a layout every frame) ----
@@ -206,15 +204,11 @@ $$('.go').forEach(b=>{const id=+b.closest('.pg').id.slice(1);b.addEventListener(
 // Progress = scrollY / D with a CONSTANT D (Safari's bar collapse changes innerHeight mid-gesture). The card's button presses the page's real button. Stray taps do nothing. ----
 // Job 11 (owner: "cake page and every page after it has no scroll"): every page from the tree on is document-scrollable FROM THE MOMENT IT OPENS (dgOn in sxArm), not only after its
 // job is done, so Safari can collapse its bar everywhere. Ready (job done) only adds html.sxr + the Up-next card + the chevron. p0/p1 = intro, p2/p13 = chapter (html.ds) stay as they are.
-const UDP=[3,4,5,19,6,16,7,14,17,20,8,10,11,18,12,21,22,23,24];
+const UDP=[3,4,5,19,6,16,7,14,17,20,8,10,11,18,21,22,23,24];
 const ROOT=document.documentElement,DGB=$('#dgbg');
-// ---- Job 15: memory book (memories.html) is part of the flow: p18 -> memories.html?flow=1 -> 'One more surprise' -> index.html?back=12 (welcome-back screen) -> p12 final card ----
-const PK=C.pink||{},PKF=PK.enabled!==false&&PK.inFlow!==false&&!/[?&]noflow\b/.test(location.search); // ?noflow = test/preview switch: p18 goes straight to the final card
-function pinkFlow(){if(!PKF)return false;try{SFX.chime()}catch(e){}document.body.style.transition='opacity .45s';document.body.style.opacity=0;setTimeout(()=>{location.href='memories.html?flow=1'},480);return true}
-addEventListener('pageshow',e=>{if(e.persisted){document.body.style.transition='none';document.body.style.opacity=''}});
-const NXB={3:'#g3',6:'#p6 .go',7:'#g7',10:'#p10 .go',11:'#g11',14:'#g14',16:'#g16',17:'#g17',18:'#g18',19:'#g19',20:'#g20',12:'#replay',24:'#fa24'};
+const NXB={3:'#g3',6:'#p6 .go',7:'#g7',10:'#p10 .go',11:'#g11',14:'#g14',16:'#g16',17:'#g17',18:'#g18',19:'#g19',20:'#g20',24:'#fa24'};
 // title shown on the card = the page that comes NEXT (key = page you are on). Override in config.js: nextTitles:{3:"..."}
-const NXT={3:'A little wish ✨',19:'A very serious question 🧐',6:'A very serious question 🧐',16:'Planted just for you 🌷',7:'All of us, together 💗',14:'Planted just for you 🌷',17:'A jar full of reasons 💌',20:'A letter, just for you 💌',10:'A wish in motion 🎬',11:'Connect our stars ✨',18:PKF?(PK.nextTitle||'Our memory book 📖'):((C.treasure&&C.treasure.nextTitle)||'One more surprise 🎁'),24:(C.treasure&&C.treasure.againTitle)||'Watch it all again'};
+const NXT={3:'A little wish ✨',19:'A very serious question 🧐',6:'A very serious question 🧐',16:'Planted just for you 🌷',7:'All of us, together 💗',14:'Planted just for you 🌷',17:'A jar full of reasons 💌',20:'A letter, just for you 💌',10:'A wish in motion 🎬',11:'Connect our stars ✨',18:(C.treasure&&C.treasure.nextTitle)||'One more surprise 🎁',24:(C.treasure&&C.treasure.againTitle)||'Watch it all again'};
 const SX={n:-1,b:null,pg:null,card:null,u:null,ring:null,mk:null,mo:null,rdy:0,raf:0,live:0,full:0,mkOn:0,t1:0,t2:0,force:0,D:0,ud:0,hold:0,ft:0};
 const RING=125.66; // circumference of the r=20 progress ring
 // document-scroll mode on/off. dgOn copies the page's background onto the fixed layer #dgbg BEFORE the page loses it (.pg.sc{background:none}); a page without its own
@@ -238,13 +232,13 @@ function sxArm(n,frz){const fz=sxClear(frz);SX.n=n;if(C.scrollNext===false)retur
  SX.pg=pg;SX.ud=ud?1:0;if(ud){if(fz)SX.hold=1;else dgOn(pg)} // document scroll from the moment the page opens (Job 11); after a freeze sxStart does it
  if(!b)return; // p4 p5 p8: just the scroll range (bar collapse), no card
  SX.b=b;b.classList.add('nxh');
- const nt=C.nextTitles||{},end=n===12||n===24,kick=end?'THE END ♡':'UP NEXT',ttl=end?(nt[n]||NXT[n]||'Watch it all again'):(nt[n]||NXT[n]||'Keep going'),lab=n===12?'Play again ✨':n===24?((C.treasure&&C.treasure.finalAgain)||'↺ Start again'):(b.textContent.trim()||'Keep going ✨');
+ const nt=C.nextTitles||{},end=n===24,kick=end?'THE END ♡':'UP NEXT',ttl=end?(nt[n]||NXT[n]||'Watch it all again'):(nt[n]||NXT[n]||'Keep going'),lab=n===24?((C.treasure&&C.treasure.finalAgain)||'↺ Start again'):(b.textContent.trim()||'Keep going ✨');
  const el=document.createElement('div');el.className='upn';
  el.innerHTML='<div class="upc"><div class="upt"><svg class="upr" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="upg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff7aa8"/><stop offset="1" stop-color="#9b6dff"/></linearGradient></defs><circle class="upb" cx="24" cy="24" r="20"/><circle class="upf" cx="24" cy="24" r="20"/><path class="upm" d="M16.5 28.5l7.5-7.5 7.5 7.5"/><path class="upv" d="M16 24.5l5.6 5.6L32.5 19"/></svg><div class="upx"><small></small><b></b></div></div><button class="btn upk" type="button"></button></div>';
  const u=el.firstChild;u.querySelector('small').textContent=kick;u.querySelector('b').textContent=ttl;const k=u.querySelector('.upk');k.textContent=lab;k.setAttribute('aria-label',lab.replace(/[^\w\s,.!'’-]/g,'').trim()+': '+ttl.replace(/[^\w\s,.!'’-]/g,'').trim());
  k.onclick=()=>{if(!SX.live||cur!==SX.n)return;const r=k.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,24);try{k.animate([{transform:'scale(.95)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:280,easing:'cubic-bezier(.3,1.6,.5,1)'})}catch(e){}SX.b.click()};
  document.body.appendChild(el);SX.card=el;SX.u=u;SX.ring=u.querySelector('.upf'); // body level: it must sit OUTSIDE the clipped scene so it extends the document's scroll range
- SX.mo=new MutationObserver(sxCheck);SX.mo.observe(b,{attributes:true,attributeFilter:['class','style']});later(sxCheck,n===3?5200:n===12?6500:1100)}
+ SX.mo=new MutationObserver(sxCheck);SX.mo.observe(b,{attributes:true,attributeFilter:['class','style']});later(sxCheck,n===3?5200:1100)}
 function sxStart(){if(!SX.pg||cur!==SX.n)return;SX.hold=0;if(SX.ud)dgOn(SX.pg);sxCheck()} // end of a freeze (see sxClear): the new page enters document-scroll mode now
 function sxCheck(){const b=SX.b,pg=SX.pg;if(!b||cur!==SX.n||SX.hold)return;const r=getComputedStyle(b).display!=='none';if(r===!!SX.rdy)return;SX.rdy=r?1:0;
  if(r){if(!SX.ud)dgOn(pg);ROOT.classList.add('sxr');addEventListener('scroll',sxOnScroll,{passive:true});
@@ -1205,139 +1199,7 @@ init[18]=()=>{const st=$('#cst'),cv=$('#cvc'),cf=$('#cvf'),ring=$('#cring'),hand
  st.onpointermove=e=>{if(!down||done)return;const[x,y]=pos(e);test(lx,ly,x,y);lx=fx=x;ly=fy=y;draw()};
  st.onpointerup=st.onpointercancel=()=>{down=false;if(!done){draw();arm()}};
  hint.textContent='touch the glowing star, then drag to the next ✦';placeRing();arm();later(showBtn,45000);
- g.onclick=()=>{if(!pinkFlow())go(nextOf(18))}};
-// ---------- keepsake wallpaper (p12): draws a 1179x2556 lock-screen picture ----------
-let wallF=null,wallP=null;
-async function makeWall(){
- const W=1179,H=2556,cx=W/2,cy=1380,R=340,RR=R+64,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
- const SER='"Cormorant Garamond",Georgia,"Times New Roman",serif',SAN='Fredoka,system-ui,-apple-system,sans-serif';
- try{await Promise.all([document.fonts.load('italic 600 170px "Cormorant Garamond"'),document.fonts.load('italic 500 54px "Cormorant Garamond"'),document.fonts.load('600 40px Fredoka'),document.fonts.load('400 26px Fredoka')]);await document.fonts.ready}catch(e){}
- const nm=(C.name||'').trim()||'You',fr=(C.from||'').trim(),line=C.finalLine||'Another year of you, my favourite part of every single day.';
- const stops=(q,a)=>{a.forEach(([o,c])=>q.addColorStop(o,c));return q};
- g.fillStyle=stops(g.createLinearGradient(0,0,0,H),[[0,'#fbe0f1'],[.3,'#f9cfe8'],[.68,'#ecd0f4'],[1,'#f2dff3']]);g.fillRect(0,0,W,H);
- const glow=(x,y,r,a)=>{g.fillStyle=stops(g.createRadialGradient(x,y,0,x,y,r),a);g.fillRect(x-r,y-r,r*2,r*2)};
- glow(cx,H*.3,1000,[[0,'rgba(255,255,255,.72)'],[1,'rgba(255,255,255,0)']]);
- glow(W*.1,H*.62,640,[[0,'rgba(255,170,215,.24)'],[1,'rgba(255,170,215,0)']]);glow(W*.94,H*.8,640,[[0,'rgba(190,160,255,.24)'],[1,'rgba(190,160,255,0)']]);
- // seeded stars + dust
- let sd=20261110;const rnd=()=>{sd=(sd+0x6D2B79F5)|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
- const spark=(x,y,r,col,a)=>{g.globalAlpha=a;g.fillStyle=col;g.beginPath();for(let k=0;k<8;k++){const rr=k%2?r*.24:r,an=k*Math.PI/4-Math.PI/2;g.lineTo(x+Math.cos(an)*rr,y+Math.sin(an)*rr)}g.closePath();g.fill();g.globalAlpha=1};
- const bad=(x,y)=>Math.hypot(x-cx,y-cy)<RR+130||(y>cy-RR-180&&y<cy-RR-60&&Math.abs(x-cx)<430)||(y>cy+RR+30&&y<2240&&Math.abs(x-cx)<500);
- for(let i=0,n=0;n<40&&i<900;i++){const x=40+rnd()*(W-80),y=40+rnd()*(H-80);if(bad(x,y))continue;
-  const calm=y<H*.3||y>H*.88,r=(calm?7:9)+rnd()*(calm?9:17),gold=n%3!==1;if(r>15)glow(x,y,r*3,gold?[[0,'rgba(255,214,130,.5)'],[1,'rgba(255,214,130,0)']]:[[0,'rgba(255,150,205,.45)'],[1,'rgba(255,150,205,0)']]);
-  spark(x,y,r,gold?'#f5b83d':'#ff8fc7',calm?.6:.95);n++}
- for(let i=0;i<70;i++){const x=rnd()*W,y=rnd()*H;if(Math.hypot(x-cx,y-cy)<RR+30)continue;g.fillStyle=`rgba(255,255,255,${.35+rnd()*.5})`;g.beginPath();g.arc(x,y,1.5+rnd()*3,0,6.2832);g.fill()}
- // glass orb
- glow(cx,cy,R*1.95,[[0,'rgba(255,150,205,0)'],[.5,'rgba(255,150,205,.42)'],[1,'rgba(255,150,205,0)']]);
- g.beginPath();g.arc(cx,cy,R,0,6.2832);g.fillStyle=stops(g.createRadialGradient(cx-R*.28,cy-R*.4,0,cx-R*.28,cy-R*.4,R*1.5),[[0,'rgba(255,255,255,.88)'],[.4,'rgba(255,255,255,.4)'],[.8,'rgba(255,196,230,.42)'],[1,'rgba(255,255,255,.12)']]);g.fill();
- g.lineWidth=4;g.strokeStyle='rgba(255,255,255,.92)';g.stroke();g.beginPath();g.arc(cx,cy,R-16,0,6.2832);g.lineWidth=1.5;g.strokeStyle='rgba(255,255,255,.55)';g.stroke();
- // ring of text
- let fz=26;g.font=`400 ${fz}px ${SAN}`;const cw=c=>g.measureText(c).width,ph=`made with love ✦ for ${nm} ✦ ${fr?'by '+fr+' ✦ ':''}`,circ=2*Math.PI*RR;
- const w1=[...ph].reduce((a,c)=>a+cw(c),0);if(w1+ph.length*5>circ){fz=Math.max(12,Math.floor(fz*circ/(w1+ph.length*5)));g.font=`400 ${fz}px ${SAN}`}
- const one=[...ph].reduce((a,c)=>a+cw(c),0),k=Math.max(1,Math.floor(circ/(one+ph.length*10))),all=[...ph.repeat(k)],tot=all.reduce((a,c)=>a+cw(c),0),gap=Math.max(1,(circ-tot)/all.length);
- g.fillStyle='#9b2f78';g.globalAlpha=.78;g.textAlign='left';g.textBaseline='alphabetic';let an=-Math.PI/2;
- all.forEach(c=>{const w=cw(c),th=an+(w/2)/RR;g.save();g.translate(cx+Math.cos(th)*RR,cy+Math.sin(th)*RR);g.rotate(th+Math.PI/2);g.fillText(c,-w/2,0);g.restore();an+=(w+gap)/RR});g.globalAlpha=1;
- // HAPPY BIRTHDAY (spaced)
- g.font=`600 40px ${SAN}`;g.fillStyle='#9b2f78';g.globalAlpha=.9;{const cs=[...'HAPPY BIRTHDAY'],ws=cs.map(cw),gp=26,tw=ws.reduce((a,b)=>a+b,0)+gp*(cs.length-1);let px=cx-tw/2;cs.forEach((c,i)=>{g.fillText(c,px,cy-RR-112);px+=ws[i]+gp})}g.globalAlpha=1;
- // name
- let fs=170;g.font=`italic 600 ${fs}px ${SER}`;const w0=g.measureText(nm).width,mw=R*1.62;if(w0>mw){fs=Math.floor(fs*mw/w0);g.font=`italic 600 ${fs}px ${SER}`}
- const tw=g.measureText(nm).width;g.fillStyle=stops(g.createLinearGradient(cx-tw/2,0,cx+tw/2,0),[[0,'#b0286e'],[.5,'#cf4496'],[1,'#8a4fd1']]);g.textAlign='center';g.fillText(nm,cx,cy+fs*.18);
- {const x=cx,y=cy+118,s=22;g.beginPath();g.moveTo(x,y+s*.9);g.bezierCurveTo(x-s*1.5,y-s*.1,x-s*.7,y-s,x,y-s*.35);g.bezierCurveTo(x+s*.7,y-s,x+s*1.5,y-s*.1,x,y+s*.9);g.closePath();g.fillStyle=stops(g.createLinearGradient(x,y-s,x,y+s),[[0,'#f06aa8'],[1,'#c0286e']]);g.fill()}
- // ornament + final line + signature
- const oy=cy+RR+84;g.strokeStyle='rgba(155,47,120,.35)';g.lineWidth=2;g.beginPath();g.moveTo(cx-200,oy);g.lineTo(cx-44,oy);g.moveTo(cx+44,oy);g.lineTo(cx+200,oy);g.stroke();spark(cx,oy,15,'#f5b83d',1);
- const wrap=(t,m)=>{const out=[];let c='';t.split(/\s+/).forEach(w=>{const tt=c?c+' '+w:w;if(g.measureText(tt).width>m&&c){out.push(c);c=w}else c=tt});if(c)out.push(c);return out};
- let ls=[],lf=54;for(const f of [54,50,46,42,38,34]){lf=f;g.font=`italic 500 ${f}px ${SER}`;ls=wrap(line,860);if(ls.length<=2||(ls.length<=3&&f<=46))break}
- g.fillStyle='#8a2a78';g.globalAlpha=.92;g.textAlign='center';const lh=lf*1.4;ls.forEach((t,i)=>g.fillText(t,cx,oy+96+i*lh));g.globalAlpha=1;
- const sy=Math.min(2150,oy+96+(ls.length-1)*lh+100);
- if(fr){g.font=`italic 500 50px ${SER}`;g.fillStyle='#9b2f78';g.globalAlpha=.88;g.fillText('— '+fr,cx,sy);g.globalAlpha=1}
- {g.font=`400 28px ${SAN}`;g.fillStyle='#9b2f78';g.globalAlpha=.6;const cs=[...String(new Date().getFullYear())],ws=cs.map(cw),gp=16,tw2=ws.reduce((a,b)=>a+b,0)+gp*(cs.length-1);let px=cx-tw2/2;g.textAlign='left';cs.forEach((c,i)=>{g.fillText(c,px,sy+(fr?58:0));px+=ws[i]+gp});g.globalAlpha=1}
- return new Promise((res,rej)=>cv.toBlob(b=>{cv.width=cv.height=0;b?res(b):rej(new Error('blob'))},'image/png'))}
-function wallShow(f){let o=$('#wp');if(!o){o=document.createElement('div');o.id='wp';o.innerHTML='<button id="wpx" type="button" aria-label="close">✕</button><div class="wpc"><img id="wpi" alt="wallpaper"><p>press &amp; hold the picture, then <b>Save to Photos</b></p><a id="wpd">⬇ download</a></div>';document.body.appendChild(o);$('#wpx').onclick=()=>o.classList.remove('on')}
- const u=URL.createObjectURL(f);$('#wpi').src=u;const a=$('#wpd');a.href=u;a.download=f.name;o.classList.add('on')}
-function pinkInit(){const a=$('#pinkgo');if(!a)return;const P=C.pink||{};if(P.enabled===false){a.hidden=true;return}a.hidden=false;if(P.linkText)a.textContent=P.linkText}
-function wallInit(){const keep=$('#keep'),T0='✦ keep this as a wallpaper';keep.textContent=T0;keep.classList.remove('busy');
- if(C.wallpaper===false){keep.style.display='none';return}keep.style.display='';
- const prep=()=>wallP||(wallP=makeWall().then(b=>{wallF=new File([b],`happy-birthday-${(C.name||'').replace(/[^\w-]+/g,'')||'you'}.png`,{type:'image/png'});return wallF}).catch(e=>{wallP=null;throw e}));
- if(!wallF)later(()=>{prep().catch(()=>{})},4800);
- const reset=()=>{keep.textContent=T0;keep.classList.remove('busy')},done=()=>{keep.textContent='saved ✓';keep.classList.remove('busy');SFX.chime()};
- const send=f=>{let can=false;try{can=!!(navigator.share&&navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){}
-  if(!can){wallShow(f);reset();return}
-  navigator.share({files:[f]}).then(done,e=>{if(e&&e.name==='AbortError')reset();else{wallShow(f);reset()}})};
- keep.onclick=()=>{if(keep.classList.contains('busy'))return;keep.classList.add('busy');if(wallF)return send(wallF);keep.textContent='✦ making it…';prep().then(send,()=>{keep.textContent='couldn’t make it, tap to retry';keep.classList.remove('busy')})}}
-// ---------- p12 extras: secret note (N8b) + live counters (N8c) ----------
-function p12Extras(){
- const sec=$('#sec12'),orb=$('#p12 .f-head'),cn=$('#cnt12');sec.textContent=C.secret||'P.S. You are my favourite thing, always. ♡';sec.classList.remove('show');
- let taps=[];const toggle=()=>{if(sec.classList.contains('show')){sec.classList.remove('show');return}sec.classList.add('show');burst(innerWidth/2,innerHeight*.48,60,true);SFX.chime()};
- orb.onpointerdown=()=>{const n=performance.now();taps=taps.filter(t=>n-t<1200);taps.push(n);if(taps.length>=3){taps=[];toggle()}};sec.onclick=()=>sec.classList.remove('show');
- const pd=s=>{const q=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||'').trim());if(!q)return null;const d=new Date(+q[1],+q[2]-1,+q[3]);return isNaN(d)?null:d},since=pd(C.since),dob=pd(C.dob);
- cn.textContent='';cn.style.display=since||dob?'':'none';if(!(since||dob))return;
- const ymd=(a,b)=>{let y=b.getFullYear()-a.getFullYear(),m=b.getMonth()-a.getMonth(),d=b.getDate()-a.getDate();if(d<0){m--;d+=new Date(b.getFullYear(),b.getMonth(),0).getDate()}if(m<0){y--;m+=12}return[y,m,d]};
- const un=(n,w)=>n+' '+w+(n===1?'':'s'),z=n=>String(n).padStart(2,'0');
- const render=()=>{const now=new Date(),clock=z(now.getHours())+':'+z(now.getMinutes())+':'+z(now.getSeconds()),L=[];
-  if(since&&since<=now){const[y,m,d]=ymd(since,now),P=[];if(y)P.push(un(y,'year'));if(m)P.push(un(m,'month'));if(d||!P.length)P.push(un(d,'day'));L.push('together for '+P.join(' ')+' · '+clock)}
-  if(dob&&dob<=now){const[y]=ymd(dob,now),days=Math.floor((now-dob)/864e5);L.push(un(y,'year')+' = '+days.toLocaleString('en-US')+' days')}
-  cn.textContent=L.join('\n')};
- cn.style.whiteSpace='pre-line';const tick=()=>{if(cur!==12)return;render();later(tick,1000)};tick()}
-init[12]=()=>{const p=$('#p12'),head=$('#p12 .f-head');p.classList.remove('run');void p.offsetWidth;p.classList.add('run');$('#sky').innerHTML='';
- const W=p.clientWidth,H=p.clientHeight;let sd=29;const rn=()=>(sd=sd*16807%2147483647)/2147483647;
- // ---- big name, letter by letter (colour glides pink -> violet) ----
- const nm=$('#n12'),name=Array.from(String(C.name||'')),ST=[[150,28,96],[184,34,116],[108,58,180]];nm.innerHTML='';nm.setAttribute('aria-label',name.join(''));
- nm.style.fontSize=Math.min(5.2,30/Math.max(name.length,4))+'rem';
- name.forEach((ch,i)=>{const s=document.createElement('span'),t=name.length>1?i/(name.length-1):0,k=t*2,j=Math.min(1,Math.floor(k)),f=k-j,a=ST[j],b=ST[j+1];
-  s.textContent=ch===' '?' ':ch;s.style.color=`rgb(${a.map((v,m)=>Math.round(v+(b[m]-v)*f)).join(',')})`;s.style.setProperty('--ld',(1.15+i*.12).toFixed(2)+'s');nm.appendChild(s)});
- $('#fl').textContent=C.finalLine||'Another year of you, my favourite part of every single day.';
- $('#sig12').textContent=(C.signoff||'With all my love,')+' '+(C.from||'')+'\u00a0♡';
- SFX.chime();
- // ---- bunting: string + 9-10 swaying flags that follow the curve ----
- const bu=$('#bunt12'),n=Math.max(8,Math.round(W/42)),sag=46,y0=8,FC=['#ff8fbe','#c4a2f2','#ffd27a','#ffa89a','#9fd8ff','#f78fd0'];
- let fg='';for(let i=0;i<n;i++){const t=(i+.5)/n,x=(1-t)*(1-t)*-10+2*(1-t)*t*(W/2)+t*t*(W+10),y=(1-t)*(1-t)*y0+2*(1-t)*t*(y0+sag)+t*t*y0,dx=2*(1-t)*(W/2+10)+2*t*(W/2+10),dy=2*(1-t)*sag-2*t*sag,ang=Math.atan2(dy,dx)*180/Math.PI;
-  fg+=`<i class="fg" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;--r:${ang.toFixed(1)}deg;--c:${FC[i%FC.length]};--sd:${(2.3+rn()*1.2).toFixed(2)}s;--dl:${(-rn()*3).toFixed(2)}s"></i>`}
- bu.innerHTML=`<svg viewBox="0 0 ${W} 116" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 ${y0}Q${W/2} ${y0+2*sag} ${W+10} ${y0}" fill="none" stroke="#c98fb6" stroke-width="1.6"/><circle cx="-2" cy="${y0}" r="3.2" fill="#f5b83d"/><circle cx="${W+2}" cy="${y0}" r="3.2" fill="#f5b83d"/></svg>`+fg;
- // ---- balloon bouquets (tap one to pop it, a new one floats up) + gift boxes ----
- const bl=$('#bal12');bl.innerHTML='';
- const BC=[['#ffd0e4','#ff8fbe','#ec5a98'],['#e9dcff','#c4a2f2','#9a72e0'],['#fff0b8','#ffd27a','#ffb13d'],['#ffd9d0','#ffa89a','#ff7a66'],['#ffffff','#fbe4f1','#f0bfd9'],['#d8f0ff','#9fd8ff','#6bb8f0'],['#ffc6ea','#f78fd0','#e063b4']];
- let uid=0;const bal=c=>{const k=++uid,[hi,c1,c2]=c;return `<svg viewBox="0 0 60 172"><defs><radialGradient id="bg${k}" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="${hi}"/><stop offset=".5" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs><path d="M30 86C24 100 36 114 29 128C24 140 33 152 30 172" fill="none" stroke="#c58ab5" stroke-width="1.3" stroke-linecap="round"/><path class="bd" d="M30 2C13 2 2 15 2 33C2 55 19 72 30 77C41 72 58 55 58 33C58 15 47 2 30 2Z" fill="url(#bg${k})"/><path d="M30 77L24.5 86H35.5Z" fill="${c2}"/><ellipse cx="19" cy="22" rx="5.5" ry="10.5" transform="rotate(24 19 22)" fill="#fff" opacity=".55" pointer-events="none"/></svg>`};
- const gift=(a,b,c,d)=>`<svg viewBox="0 0 100 84"><rect x="3" y="38" width="56" height="44" rx="5" fill="${a}"/><rect x="0" y="28" width="62" height="14" rx="4" fill="${b}"/><rect x="26" y="28" width="10" height="54" fill="${c}"/><path d="M31 27C20 10 6 14 12 24C16 29 27 28 31 27ZM31 27C42 10 56 14 50 24C46 29 35 28 31 27Z" fill="${c}"/><circle cx="31" cy="27" r="4.5" fill="${d}"/><rect x="52" y="56" width="44" height="26" rx="4" fill="${c}"/><rect x="49" y="49" width="50" height="10" rx="3" fill="${d}"/><rect x="69" y="49" width="10" height="33" fill="${a}"/></svg>`;
- const sets=[{ax:.2,rots:[-11,3,17,30],sc:[1.02,1.16,.98,.84],cols:[0,1,2,3],g:gift('#ffb6d6','#ff8fbe','#c4a2f2','#f5b83d')},{ax:.8,rots:[11,-3,-17,-30],sc:[1.06,.92,1.14,.84],cols:[5,4,6,2],g:gift('#d9c8ff','#c4a2f2','#ffd27a','#ff8fbe')}];
- sets.forEach((s,si)=>{const gw=88,gl=document.createElement('div');gl.className='gift';gl.style.left=(W*s.ax-gw/2-(si?14:-14)*0).toFixed(1)+'px';gl.innerHTML=s.g;bl.appendChild(gl);
-  s.rots.forEach((r,j)=>{const w=60*s.sc[j]*1.02,h=w*172/60,e=document.createElement('div');e.className='bl';
-   e.style.cssText=`left:${(W*s.ax-w/2+(si?-6:6)).toFixed(1)}px;bottom:calc(var(--sab) + 96px);width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;--r:${r}deg;--dl:${(.5+si*.18+j*.3).toFixed(2)}s;--sd:${(3.4+rn()*2).toFixed(2)}s`;
-   e.innerHTML=bal(BC[s.cols[j]]);bl.appendChild(e)})});
- bl.onpointerdown=e=>{const b=e.target.closest('.bl');if(!b||b.classList.contains('pop'))return;const r=b.querySelector('.bd').getBoundingClientRect();
-  b.classList.add('pop');burst(r.left+r.width/2,r.top+r.height/2,26,true);SFX.pop();
-  later(()=>{b.classList.remove('pop');b.style.setProperty('--dl','0s');b.style.animation='none';void b.offsetWidth;b.style.animation=''},2600)};
- // ---- confetti, petals and little hearts drifting down ----
- const pet=$('#pet');pet.innerHTML='';
- if(!RM){const cols=['#ffb3d4','#ff8fbe','#ffffff','#d9c2ff','#ffd27a','#9fd8ff','#ffa89a'];
-  for(let i=0;i<16;i++){const e=document.createElement('i');if(i%4===3){e.className='h';e.textContent='♥'}else if(i%4===1)e.className='c';
-   e.style.cssText=`--x:${(3+i*6+rn()*4).toFixed(1)}%;--s:${(9+rn()*8).toFixed(1)}px;--c:${cols[i%cols.length]};--d:${(10+rn()*8).toFixed(1)}s;--dl:${(2.5+rn()*9).toFixed(1)}s;--sw:${((rn()-.5)*90).toFixed(0)}px`;pet.appendChild(e)}
-  later(()=>{if(cur!==12)return;const r=nm.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,46,true)},2200)}
- $('#replay').onclick=()=>{bgm.currentTime=0;go(1)};wallInit();pinkInit();p12Extras();p12Para()};
-// ---------- p12: gentle parallax (iPhone: motion sensor after the first tap; elsewhere: finger / mouse move) ----------
-const PARA={tx:0,ty:0,x:0,y:0,raf:0,gyro:0,asked:0,l:0,bx:null,by:null};
-function p12Para(){
- const p=$('#p12'),orb=$('#p12 .f-head'),ring=$('#bal12'),sky=$('#sky');
- PARA.tx=PARA.ty=PARA.x=PARA.y=0;PARA.bx=PARA.by=null;PARA.gyro=0;[orb,ring,sky].forEach(e=>{e.style.translate=''});
- if(RM||C.gyro===false)return;
- const tr=(e,x,y)=>{e.style.translate=x.toFixed(2)+'px '+y.toFixed(2)+'px'};
- const step=()=>{PARA.raf=0;if(cur!==12)return;
-  PARA.x+=(PARA.tx-PARA.x)*.09;PARA.y+=(PARA.ty-PARA.y)*.09;
-  tr(orb,PARA.x*4,PARA.y*4);tr(ring,PARA.x*4,PARA.y*4);tr(sky,-PARA.x*8,-PARA.y*8); // orb 4px + ring 4px more = 8px; sky moves the other way
-  if(Math.abs(PARA.tx-PARA.x)>.002||Math.abs(PARA.ty-PARA.y)>.002)PARA.raf=requestAnimationFrame(step)};
- const set=(x,y)=>{PARA.tx=Math.max(-1,Math.min(1,x));PARA.ty=Math.max(-1,Math.min(1,y));if(!PARA.raf&&cur===12)PARA.raf=requestAnimationFrame(step)};
- p.onpointermove=e=>{if(PARA.gyro)return;const r=p.getBoundingClientRect();set((e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1)};
- p.onpointerup=p.onpointercancel=e=>{if(!PARA.gyro&&e.pointerType==='touch')set(0,0)};
- p.onpointerleave=()=>{if(!PARA.gyro)set(0,0)};
- const onO=e=>{if(cur!==12||e.gamma==null||e.beta==null)return;
-  if(PARA.bx==null){PARA.bx=e.gamma;PARA.by=e.beta}PARA.gyro=1;
-  PARA.bx+=(e.gamma-PARA.bx)*.004;PARA.by+=(e.beta-PARA.by)*.004; // slowly re-centre, so however she holds the phone becomes the middle
-  set((e.gamma-PARA.bx)/18,(e.beta-PARA.by)/18)};
- const listen=()=>{if(PARA.l)return;PARA.l=1;window.addEventListener('deviceorientation',onO)};
- if(PARA.asked===2)listen(); // already allowed earlier this visit
- // iOS only allows the motion-sensor prompt inside a real tap (click), so ask on the first tap of this page (not on buttons)
- p.onclick=e=>{if(PARA.asked||e.target.closest('button'))return;PARA.asked=1;
-  try{const D=window.DeviceOrientationEvent;
-   if(D&&typeof D.requestPermission==='function')D.requestPermission().then(r=>{if(r==='granted'){PARA.asked=2;listen()}else PARA.asked=3}).catch(()=>{PARA.asked=3});
-   else if(D){PARA.asked=2;listen()}else PARA.asked=3}catch(_){PARA.asked=3}}}
+ g.onclick=()=>go(nextOf(18))};
 // ---------- scratch cards ----------
 const REC=/[?&]record/.test(location.search),hnd=$('#hnd');
 function scratchInit(cv,type,onDone,hint){
@@ -1387,9 +1249,7 @@ function recorderInit(){const b=$('#recbtn'),pl=$('#recplay'),dl=$('#recdl'),not
   mr.ondataavailable=e=>e.data.size&&ch.push(e.data);
   mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());hold=0;const type=mr.mimeType||'audio/webm',ext=/mp4/.test(type)?'m4a':/ogg/.test(type)?'ogg':'webm',url=URL.createObjectURL(new Blob(ch,{type}));pl.src=url;pl.classList.remove('hid');dl.href=url;dl.download='voice.'+ext;dl.classList.remove('hid');dl.textContent='⬇ Save voice.'+ext;note.textContent=`Save kore "voice.${ext}" file ta assets folder-e rakho. Tarpor birthday site normal link-e kholo.`;b.textContent='● Record again'};
   mr.start();b.textContent='■ Stop recording'}}
-function welcomeBack(){const rg=$('#rg');if(!rg){go(12);return}$('#rgt').textContent=PK.backText||'welcome back ♡';const b=$('#rgb');b.textContent=PK.backBtn||'Open your birthday card ✨';rg.hidden=false;
- b.onclick=()=>{b.onclick=null;startMusic();try{SFX.chime()}catch(e){}const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,60);tapPt=[r.left+r.width/2,r.top+r.height/2,performance.now()];rg.classList.add('bye');setTimeout(()=>{rg.hidden=true},520);go(12)}}
-if(/[?&]back=12/.test(location.search)&&!REC)welcomeBack();else if(/[?&]game\b/.test(location.search)&&!REC)go(3); // from the memory book's end button: straight to the tree, music starts on her first touch
+if(/[?&]game\b/.test(location.search)&&!REC)go(3); // from the memory book's end button: straight to the tree, music starts on her first touch
 else if(/[?&]noflow\b/.test(location.search)&&/[?&]p=(\d+)/.test(location.search))go(+RegExp.$1);else go(REC?13:2);
 
 

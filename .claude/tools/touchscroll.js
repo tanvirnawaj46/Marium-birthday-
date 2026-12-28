@@ -1,8 +1,8 @@
 // REAL touch swipes on every gated page (Job 10: the DOCUMENT must follow a finger that starts anywhere; the page itself must never scroll, so Safari can collapse its bar)
 // usage: node .claude/tools/touchscroll.js [W H] [pages]
 const {chromium}=require('playwright');
-const W=+process.argv[2]||393,H=+process.argv[3]||852,pages=(process.argv[4]||'3,6,7,10,11,14,16,17,18,19,20,12').split(',').map(Number);
-const Q={3:'#g3',6:'#p6 .go',7:'#g7',10:'#p10 .go',11:'#g11',14:'#g14',16:'#g16',17:'#g17',18:'#g18',19:'#g19',20:'#g20',12:'#replay'};
+const W=+process.argv[2]||393,H=+process.argv[3]||852,pages=(process.argv[4]||'3,6,7,10,11,14,16,17,18,19,20').split(',').map(Number);
+const Q={3:'#g3',6:'#p6 .go',7:'#g7',10:'#p10 .go',11:'#g11',14:'#g14',16:'#g16',17:'#g17',18:'#g18',19:'#g19',20:'#g20'};
 const starts=[[.5,.78],[.5,.5],[.2,.3],[.82,.62],[.5,.2]];
 (async()=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});const c=await b.newContext({viewport:{width:W,height:H},hasTouch:true,isMobile:true});const p=await c.newPage();
 const cdp=await c.newCDPSession(p);let bad=0;

@@ -2,7 +2,7 @@
 // usage: node realflow.js [W H]
 const {chromium}=require('playwright');
 const W=+process.argv[2]||393,H=+process.argv[3]||852;
-const NXB={3:'#g3',6:'#p6 .go',7:'#g7',10:'#p10 .go',11:'#g11',14:'#g14',16:'#g16',17:'#g17',18:'#g18',19:'#g19',20:'#g20',12:'#replay'};
+const NXB={3:'#g3',6:'#p6 .go',7:'#g7',10:'#p10 .go',11:'#g11',14:'#g14',16:'#g16',17:'#g17',18:'#g18',19:'#g19',20:'#g20'};
 (async()=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});const c=await b.newContext({viewport:{width:W,height:H},hasTouch:true,isMobile:true,deviceScaleFactor:1});const p=await c.newPage();const er=[];
 p.on('pageerror',e=>er.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/agent-proxy|Allowed|googleapis|ERR_|Failed to load/.test(m.text()))er.push(m.text())});
 await p.goto('http://localhost:8766/index.html?noflow');await p.waitForTimeout(800);
@@ -14,7 +14,7 @@ await p.evaluate(()=>go(4));await p.waitForTimeout(1500);await st('p4 cake (afte
 await p.mouse.wheel(0,200);await p.waitForTimeout(500);await st('p4 after wheel 200');
 // p4 has its own timer, let it run
 await p.waitForTimeout(5500);await st('p4 +5.5s');
-for(const n of [5,19,6,16,7,14,17,20,8,10,11,18,12]){
+for(const n of [5,19,6,16,7,14,17,20,8,10,11,18]){
  await p.evaluate(n=>go(n),n);await p.waitForTimeout(n===8||n===10?2500:2300);
  const a=await st('p'+n+' opened');
  if(NXB[n]){await p.evaluate(q=>{const g=document.querySelector(q);g.classList.remove('hid');g.classList.add('show')},NXB[n]);await p.waitForTimeout(1300);await st('p'+n+' ready');}

@@ -208,10 +208,9 @@ h1.bn.bn,h2.bn.bn{font-family:'Galada','Hind Siliguri',cursive;font-weight:400;z
 #p8,#p9{background:radial-gradient(35% 25% at 82% 10%,#dbe4ff88,transparent 70%),radial-gradient(ellipse at 50% 30%,#3a47c9,#1d1a6b 60%,#5b2fa0)}
 #p10{background:radial-gradient(60% 40% at 18% 8%,#ff9ec677,transparent 70%),radial-gradient(60% 40% at 88% 100%,#f8a8ff55,transparent 70%),linear-gradient(170deg,#6a2f7e,#2d1450 70%,#6a2f6a)}
 #p11{background:radial-gradient(60% 40% at 50% 0%,#f472b655,transparent 70%),linear-gradient(160deg,#35165f,#160a33 60%,#4a1a5e)}
-#p12{background:radial-gradient(60% 40% at 50% 28%,#6366f1aa,transparent 70%),radial-gradient(60% 40% at 50% 100%,#ec489977,transparent 70%),linear-gradient(#0f0a2e,#2a1058 70%,#5b1f6e)}
+
 #p13{background:radial-gradient(60% 40% at 80% 5%,#ffa6d466,transparent 70%),linear-gradient(160deg,#7b5cd6,#4a2f9e 55%,#c04f9a)}
 #p14{background:radial-gradient(60% 40% at 85% 5%,#ffd1a366,transparent 70%),radial-gradient(ellipse at 30% 10%,#ff9fb8,#c2527f 45%,#4b2a7a 110%)}
-
 
 /* ---- bow & arrow game (v4 "Cupid's Bow", Job 12): scene layers + art are built by init[1]; animate transform/opacity ONLY ---- */
 :root{--hm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 88'%3E%3Cpath d='M50 88C10 55 0 35 0 22 0 9 10 0 24 0c11 0 21 6 26 15C55 6 65 0 76 0c14 0 24 9 24 22 0 13-10 33-50 66z'/%3E%3C/svg%3E")}
@@ -328,7 +327,6 @@ h1.bn.bn,h2.bn.bn{font-family:'Galada','Hind Siliguri',cursive;font-weight:400;z
 #p6 #cards{gap:.4rem}
 #p6 .card{padding:.45rem 1rem}
 
-
 /* ================= full-screen / iPhone (v4) ================= */
 :root{--vh:1vh;--sat:env(safe-area-inset-top,0px);--sar:env(safe-area-inset-right,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--top:max(calc(6*var(--vh)),calc(var(--sat) + .9rem))}
 @supports (height:1dvh){:root{--vh:1dvh}}
@@ -341,8 +339,6 @@ img{-webkit-user-drag:none;-webkit-touch-callout:none}
 .hint{bottom:max(calc(5*var(--vh)),calc(var(--sab) + 1rem))}
 .bunting{top:var(--top)}
 #p6{padding-top:calc(var(--top) + 3.4rem)}
-
-
 
 /* ================= envelope scene v5: seal cracks, flap opens, paper slides out, unfolds into the letter ================= */
 :root{--lw:min(92vw,480px);--lh:min(calc(var(--lw)*1.3),calc(66*var(--vh)));--paper:repeating-linear-gradient(transparent 0 1.85rem,#6f8fb633 1.85rem 1.9rem) 0 .5rem local,var(--grain),#fbf3e1}
@@ -485,11 +481,11 @@ html.nd body{min-height:calc(100% + 2px)}
 html.ds{overflow:visible}
 
 /* ===== pastel theme for every page after the intro: edges are exactly the bar colours ===== */
-:is(#p3,#p4,#p5,#p6,#p7,#p8,#p10,#p11,#p12,#p14).pst{background:linear-gradient(180deg,#fbe0f1 0%,#f9cfe8 30%,#ecd0f4 68%,#f2dff3 100%);color:#9b2f78}
+
 .pst .fl .orb{opacity:.35}
-:is(#p3,#p4,#p5,#p6,#p7,#p8,#p10,#p11,#p12,#p14).pst :is(.top,.cap,p,h1,h2,h3,.pre,.sub){color:#9b2f78;text-shadow:none}
+
 .pst .btn{color:#fff}
-#p4 .glow,#p5 h1,#p5 .glow,#p12 .glow,#p12 h1,#p12 h2,#p5 .big{color:#d12e86;text-shadow:0 3px 18px #fff9,0 0 28px #ff8fc7aa}
+#p4 .glow,#p5 h1,#p5 .glow,#p5 .big{color:#d12e86;text-shadow:0 3px 18px #fff9,0 0 28px #ff8fc7aa}
 #p6 #bfield{border-color:#d12e8666;background:#ffffff40}
 #p10 .lw,#p11 .vid,#p8 .e-shadow{filter:none}
 .skip{color:#9b2f78}
@@ -566,7 +562,7 @@ html.ds{overflow:visible}
 #vplay{animation:tpulse 2.2s ease-in-out infinite}
 .bunting{animation:sway2 4s ease-in-out infinite;transform-origin:50% 0}
 @keyframes sway2{50%{rotate:1.4deg}}
-@media (prefers-reduced-motion:reduce){#p0 .gcard,#p0 .gcard:after,.bunting,#p12 .flowers,#p12 .cat,#p4 .ck,#p5 .ck{animation:none}}
+@media (prefers-reduced-motion:reduce){#p0 .gcard,#p0 .gcard:after,.bunting,#p4 .ck,#p5 .ck{animation:none}}
 .top .em{display:inline-block;-webkit-text-fill-color:initial;background:none}
 
 /* no double-tap / pinch zoom anywhere. iOS Safari ignores user-scalable=no, and WebKit skips double-tap zoom ONLY when touch-action is "none"
@@ -581,108 +577,23 @@ html.dtw :is(.pg.sc,#p2,#car,#letter),html.dtw :is(.pg.sc,#p2,#car,#letter) *{to
 html.dtw.sxr :is(#bfield,#cst,#gst,#lmw){touch-action:none!important}
 
 /* ===== final page: minimal, elegant, with wish lanterns that turn into stars ===== */
-#p12{gap:0;justify-content:flex-start;padding-top:calc(var(--sat) + 122px);color:#8a2a78;overflow:hidden}
-/* ===== final page: birthday card = bunting + big name + message card + balloon bouquets ===== */
-#p12 .fbg{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-#p12 .fbg i{position:absolute;border-radius:50%;opacity:0}
-#p12 .fbg .b1{width:96vw;height:96vw;left:-38vw;top:-10vh;background:radial-gradient(circle,#ffa6d4b0,#ffa6d400 68%)}
-#p12 .fbg .b2{width:108vw;height:108vw;right:-46vw;bottom:-16vh;background:radial-gradient(circle,#b7a2ff90,#b7a2ff00 68%)}
-#p12.run .fbg i{animation:bgin 2.4s ease .2s forwards,bgdrift 17s ease-in-out 2.6s infinite alternate}
-#p12.run .fbg .b2{animation-duration:2.4s,21s}
-@keyframes bgin{to{opacity:1}}
-@keyframes bgdrift{to{translate:7vw -3vh}}
-/* bunting */
-#bunt12{position:absolute;left:0;right:0;top:calc(var(--sat) + 24px);height:116px;pointer-events:none;z-index:2;opacity:0}
-#p12.run #bunt12{animation:bdrop 1.2s cubic-bezier(.3,1.35,.5,1) .15s both}
-@keyframes bdrop{from{translate:0 -150px;opacity:0}to{translate:0 0;opacity:1}}
-#bunt12 svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
-#bunt12 .fg{position:absolute;width:32px;height:42px;margin-left:-16px;transform-origin:50% 0;rotate:var(--r);clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(135deg,#ffffff70,#ffffff00 58%),var(--c);animation:fsw var(--sd) ease-in-out var(--dl) infinite alternate}
-#bunt12 .fg:after{content:"";position:absolute;left:50%;top:22%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#ffffffd8}
-@keyframes fsw{from{rotate:calc(var(--r) - 3.5deg)}to{rotate:calc(var(--r) + 3.5deg)}}
-/* title + name */
-#p12 .f-head{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
-#p12 .f-hb{margin:0;display:flex;align-items:center;gap:.8rem;opacity:0;transform:translateY(-10px)}
-#p12 .f-hb b{font:700 clamp(2.1rem,9.4vw,2.7rem)/1.05 Caveat,"Segoe Script",cursive;background:linear-gradient(90deg,#b0286e,#ec5aa0 50%,#8a4fd1);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding:0 .1em}
-#p12 .f-hb i{font-style:normal;color:#f5b83d;font-size:1rem;animation:ftw 2.8s ease-in-out infinite}
-#p12 .f-hb i:last-child{animation-delay:1.2s;color:#ff8fc7}
-#p12.run .f-hb{animation:up 1.4s cubic-bezier(.2,.8,.2,1) .6s forwards}
-@keyframes ftw{50%{opacity:.3;scale:.7}}
-#p12.pst .f-name{margin:.05rem 0 0;font:italic 600 5rem/1.05 "Cormorant Garamond",Georgia,serif;letter-spacing:.005em;text-align:center;white-space:nowrap;text-shadow:0 2px 0 #ffffffb8,0 10px 26px #ff8fc760}
-#p12 .f-name span{display:inline-block;opacity:0}
-#p12.run .f-name span{animation:lin 1.1s cubic-bezier(.2,.9,.3,1.25) var(--ld,1s) both}
-@keyframes lin{from{opacity:0;translate:0 30px;scale:.65}to{opacity:1;translate:0 0;scale:1}}
-#p12 .flo{width:min(54vw,214px);margin-top:.1rem;overflow:visible;opacity:0;pointer-events:none}
-#p12.run .flo{animation:fin 1.4s ease 2.3s forwards}
-@keyframes fin{to{opacity:1}}
-#p12 .gl{position:absolute;color:#f5b83d;font-size:14px;line-height:1;opacity:0;pointer-events:none}
-#p12 .gl.g2{color:#ff8fc7;font-size:11px}
-#p12.run .gl{animation:ftw 3.2s ease-in-out calc(2.2s + var(--d)) infinite}
-/* message card */
-#p12 .f-card{position:relative;z-index:2;margin-top:1.7rem;width:min(86vw,360px);box-sizing:border-box;padding:1.7rem 1.4rem 1.15rem;border-radius:22px;background:linear-gradient(160deg,#fffaf7f2,#fff2f9ee);border:1px solid #ffffffe6;box-shadow:0 18px 44px #b0286e28,0 2px 8px #b0286e18;opacity:0;transform:translateY(16px)}
-#p12 .f-card:before{content:"";position:absolute;inset:8px;border:1.4px dashed #f0b6d2;border-radius:16px;pointer-events:none}
-#p12.run .f-card{animation:up 1.5s cubic-bezier(.2,.8,.2,1) 2.6s forwards}
-#p12 .seal{position:absolute;left:50%;top:-17px;translate:-50% 0;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ff9db9,#e8335f 70%);color:#fff;font-size:.95rem;box-shadow:0 4px 10px #e8335f55;animation:sealb 2.2s ease-in-out infinite}
-@keyframes sealb{50%{scale:1.1}}
-#p12 .f-line{margin:0;max-width:none;font:italic 500 1.22rem/1.5 "Cormorant Garamond",Georgia,serif;color:#8a2a78;text-wrap:balance}
-#p12 .f-dv{display:block;width:46px;height:1.5px;margin:.75rem auto .55rem;background:linear-gradient(90deg,transparent,#e9a4c8,transparent)}
-#p12.pst .f-sig{margin:0;font:700 clamp(1.45rem,6.6vw,1.8rem)/1.15 Caveat,"Segoe Script",cursive;color:#b0286e;text-wrap:balance}
-/* balloon bouquets + gifts */
-#bal12{position:absolute;left:0;right:0;bottom:0;height:50vh;z-index:1;pointer-events:none;overflow:hidden}
-#bal12 .bl{position:absolute;transform-origin:50% 100%;rotate:var(--r);animation:blrise 1.9s cubic-bezier(.2,.9,.3,1) var(--dl,0s) both,blsw var(--sd,4s) ease-in-out calc(var(--dl,0s) + 1.9s) infinite alternate}
-#bal12 .bl svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
-#bal12 .bl .bd{pointer-events:auto;cursor:pointer}
-#bal12 .bl.pop svg{animation:blpop .3s ease-out forwards;transform-origin:50% 22%}
-#bal12 .bl.pop .bd{pointer-events:none}
-@keyframes blrise{from{translate:0 55vh;opacity:0}15%{opacity:1}to{translate:0 0;opacity:1}}
-@keyframes blsw{from{rotate:calc(var(--r) - 3deg)}to{rotate:calc(var(--r) + 3deg)}}
-@keyframes blpop{to{transform:scale(1.4);opacity:0}}
-#bal12 .gift{position:absolute;bottom:calc(var(--sab) + 30px);width:88px;pointer-events:none;opacity:0;animation:gin .9s cubic-bezier(.3,1.4,.5,1) .5s forwards}
-#bal12 .gift svg{display:block;width:100%;height:auto;overflow:visible}
-@keyframes gin{from{opacity:0;translate:0 24px;scale:.8}to{opacity:1;translate:0 0;scale:1}}
-/* confetti + petals + butterflies */
-#pet{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
-#pet i{position:absolute;top:-6vh;left:var(--x);width:var(--s);height:calc(var(--s)*1.3);background:var(--c);border-radius:80% 0 80% 0;opacity:0;font-style:normal;animation:pfall var(--d) linear var(--dl) infinite}
-#pet i.c{border-radius:2px;width:calc(var(--s)*.7);height:calc(var(--s)*1.15)}
-#pet i.h{background:none;color:var(--c);font-size:calc(var(--s)*1.15);line-height:1;border-radius:0;width:auto;height:auto}
-@keyframes pfall{0%{translate:0 0;rotate:0deg;opacity:0}8%{opacity:.9}30%{translate:var(--sw) 28vh;rotate:160deg}60%{translate:calc(var(--sw)*-.6) 62vh;rotate:330deg;opacity:.9}92%{opacity:.7}100%{translate:calc(var(--sw)*.4) 112vh;rotate:540deg;opacity:0}}
-#p12 .bf{position:absolute;left:0;top:0;z-index:5;pointer-events:none;font-size:1.5rem;line-height:1;opacity:0}
-#p12 .bf i{display:block;font-style:normal;animation:flap .3s ease-in-out infinite alternate}
-#p12.run .bfa{animation:fin 1.2s ease 4.4s forwards,bfa 24s ease-in-out 4.4s infinite}
-#p12.run .bfb{font-size:1.2rem;animation:fin 1.2s ease 5.6s forwards,bfb 29s ease-in-out 5.6s infinite}
-@keyframes flap{to{transform:scaleX(.3)}}
-@keyframes bfa{0%{translate:-12vw 74vh;rotate:20deg}16%{translate:22vw 55vh;rotate:-18deg}36%{translate:70vw 38vh;rotate:24deg}56%{translate:88vw 60vh;rotate:-22deg}76%{translate:28vw 20vh;rotate:16deg}100%{translate:-12vw 74vh;rotate:20deg}}
-@keyframes bfb{0%{translate:112vw 24vh;rotate:-20deg}20%{translate:66vw 66vh;rotate:22deg}42%{translate:14vw 44vh;rotate:-16deg}64%{translate:40vw 80vh;rotate:20deg}82%{translate:90vw 40vh;rotate:-24deg}100%{translate:112vw 24vh;rotate:-20deg}}
-#p12 .f-re{position:relative;z-index:2;margin-top:1.1rem;border:0;background:none;font:500 .78rem Fredoka;letter-spacing:.16em;color:#9b2f78;opacity:0}
-#p12.run .f-re{animation:fadeslow 1.2s ease 6.6s forwards}
-@keyframes fadeslow{to{opacity:.55}}
-#sky{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
-#sky .ln{position:absolute;width:64px;display:flex;flex-direction:column;align-items:center;will-change:transform,opacity}
-#sky .lb{position:relative;width:54px;height:68px;border-radius:15px 15px 22px 22px/16px 16px 28px 28px;background:linear-gradient(180deg,#ffe9bf,#ffc08a 62%,#ff9b72);box-shadow:0 0 26px 8px #ffc98a99,0 0 70px 24px #ff9e7a44,inset 0 -10px 16px #ff7a5a66,inset 0 6px 10px #fffa;animation:lsway 5s ease-in-out infinite;transform-origin:50% 0}
-#sky .lb:before{content:"";position:absolute;left:4px;right:4px;top:-4px;height:8px;border-radius:8px;background:#e8895f}
-#sky .lb:after{content:"";position:absolute;left:50%;bottom:6px;width:16px;height:22px;translate:-50% 0;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fffbe0,#ffd36b 60%,transparent 72%);filter:blur(1px)}
 
-@keyframes lsway{50%{rotate:4deg}}
-#sky .lw{margin-top:10px;width:150px;text-align:center;font:italic 600 .92rem/1.25 "Cormorant Garamond",Georgia,serif;color:#8a2a6a;text-shadow:0 0 8px #fff,0 0 14px #fff}
-#sky .st{position:absolute;color:#f5b83d;filter:drop-shadow(0 0 5px #ffd98a);animation:starin 1.6s ease both,tw 2.6s ease-in-out var(--d) infinite 1.6s;translate:-50% -50%}
-@keyframes starin{from{opacity:0;scale:.2}to{opacity:1;scale:1}}
-@media (prefers-reduced-motion:reduce){#p12 .gl,#p12 .f-hb i,#p12 .seal,#bunt12 .fg,#bal12 .bl{animation:none}#p12 .bf,#pet,#p12 .fbg i{display:none}#bal12 .bl{opacity:1}}
+/* ===== final page: birthday card = bunting + big name + message card + balloon bouquets ===== */
+
+/* bunting */
+
+/* title + name */
+
+/* message card */
+
+/* balloon bouquets + gifts */
+
+/* confetti + petals + butterflies */
 
 .vbar{position:absolute;left:0;right:0;bottom:max(18px,calc(var(--sab) + 10px));display:flex;flex-direction:column;align-items:center;gap:.6rem;z-index:3}
 #p17 .vbar .cap,#p18 .vbar .cap,#p20 .vbar .cap{display:inline-block;padding:.32rem .95rem;border-radius:99px;background:#ffffffb0;color:#9b2f78;opacity:1;font-size:.8rem}
 
 /* ===== N2 keepsake wallpaper ===== */
-#p12 .f-keep{margin-top:.3rem;padding:.85rem 1.25rem;border:1px solid #9b2f7840;border-radius:99px;background:#ffffff44;font:600 .74rem Fredoka;letter-spacing:.13em}
-#p12.run .f-keep{animation:fadekeep 1.2s ease 7.4s forwards}
-@keyframes fadekeep{to{opacity:.82}}
-#p12 a.f-pink{display:inline-block;text-decoration:none;margin-top:.7rem;color:#8f2a74;background:linear-gradient(150deg,#ffffffb0,#ffffff55);border-color:#ffffff99}
-#p12 a.f-pink[hidden]{display:none}
-#wp{position:fixed;inset:0;z-index:95;display:none;align-items:center;justify-content:center;background:rgba(251,224,241,.95);opacity:0}
-#wp.on{display:flex;animation:fadein .3s ease forwards}
-.wpc{display:flex;flex-direction:column;align-items:center;gap:.8rem;max-width:90vw}
-#wpi{display:block;max-height:calc(68*var(--vh));max-width:72vw;width:auto;height:auto;border-radius:22px;box-shadow:0 14px 40px #b0286e40;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
-.wpc p{margin:0;font:500 .9rem/1.4 Fredoka,system-ui,sans-serif;color:#9b2f78;text-align:center}
-#wpd{padding:.55rem 1.2rem;border-radius:99px;background:#ffffffaa;color:#9b2f78;font:600 .8rem Fredoka,system-ui,sans-serif;text-decoration:none;letter-spacing:.08em}
-#wpx{position:absolute;top:max(12px,env(safe-area-inset-top));left:14px;width:42px;height:42px;border:0;border-radius:50%;background:#ffffffcc;color:#9b2f78;font-size:1.1rem}
 
 /* ===== p18 constellation heart ===== */
 #cst{position:absolute;left:0;right:0;top:calc(16*var(--vh));bottom:calc(14*var(--vh));touch-action:none}
@@ -787,12 +698,6 @@ html.dtw.sxr :is(#bfield,#cst,#gst,#lmw){touch-action:none!important}
 #p5 #wish{text-wrap:balance}
 
 
-/* ===== p12 extras: secret note + live counters ===== */
-#p12 .f-secret{text-wrap:balance;position:absolute;left:50%;top:calc(56.5*var(--vh));translate:-50% 0;z-index:4;width:max-content;max-width:78vw;padding:.65rem 1.1rem;border-radius:16px;text-align:center;font:italic 500 1.05rem/1.4 "Cormorant Garamond",Georgia,serif;color:#8a2a78;background:linear-gradient(135deg,#ffffffbd,#ffffff78);border:1px solid #ffffffd0;opacity:0;transform:translateY(10px) scale(.96);pointer-events:none;transition:opacity .6s,transform .6s cubic-bezier(.2,.9,.3,1.2)}
-#p12 .f-secret.show{opacity:1;transform:none;pointer-events:auto}
-#p12 .f-cnt{position:relative;z-index:2;margin:.15rem 0 0;padding:0 7vw;text-align:center;font:italic 500 1rem/1.5 "Cormorant Garamond",Georgia,serif;color:#8a2a78;font-variant-numeric:tabular-nums;opacity:0;pointer-events:none}
-#p12.run .f-cnt{animation:fadeslow 1.2s ease 7.4s forwards}
-
 /* ===== N8d: iris page wipe ===== */
 #iris{position:fixed;left:0;top:0;width:40vmax;height:40vmax;margin:-20vmax 0 0 -20vmax;border-radius:50%;background:radial-gradient(circle,#fbe0f1 0,#f9d2ea 55%,#f6bcdf 88%,#f6bcdf 100%);z-index:9000;pointer-events:none;opacity:0;transform:scale(0)}
 
@@ -875,11 +780,7 @@ html.sxr :is(#bfield,#cst,#gst,#lmw){touch-action:pan-x pan-y!important}
 body:has(#p11.on) #mus{-webkit-backdrop-filter:none;backdrop-filter:none}
 
 /* ===== Stage 3: liquid glass cards/panels (BIG surfaces = gradient + rim light only, no backdrop blur) ===== */
-/* p12 final: message card */
-#p12 .f-card{background:linear-gradient(155deg,#ffffffe6 0%,#fff6faab 48%,#ffffffcf 100%);border:1px solid #ffffffe0;
- box-shadow:inset 1.5px 1.5px 1px #fff,inset -1.2px -1.2px 1px #ffffffa6,inset 0 0 28px #ffffff8c,0 18px 44px #b0286e2c,0 2px 8px #b0286e1c}
-#p12 .f-card:after{content:"";position:absolute;left:0;right:0;top:0;height:46%;border-radius:22px 22px 55% 55%/22px 22px 22% 22%;background:linear-gradient(180deg,#ffffff99,#ffffff00);z-index:-1;pointer-events:none}
-#p12 .f-secret{background:linear-gradient(150deg,#ffffffe8,#ffffffb4 55%,#ffffffd2);border:1px solid #ffffffe6;box-shadow:inset 1.5px 1.5px 1px #fff,inset -1px -1px 1px #ffffff99,0 12px 30px #b0286e30}
+
 /* p13 voice card + mic button */
 #s13 .vcard{background:linear-gradient(155deg,#ffffff8c,#ffffff30 52%,#ffffff5c);border:1px solid #ffffffb8;
  box-shadow:inset 1.5px 1.5px 1px #fffffff2,inset -1.2px -1.2px 1px #ffffff80,inset 0 0 44px #ffffff5c,0 14px 50px #e56fb344}
@@ -891,7 +792,6 @@ body:has(#p11.on) #mus{-webkit-backdrop-filter:none;backdrop-filter:none}
 #lmbar,#mbp{background:linear-gradient(180deg,#ffffff70,#ffffffa8);border:1px solid #ffffffb8;box-shadow:inset 0 2px 3px #b0286e22,0 1px 0 #ffffffcc}
 #lmbar:after,#mbp:after{content:"";position:absolute;left:4%;right:4%;top:1px;height:38%;border-radius:99px;background:linear-gradient(180deg,#ffffffa6,#ffffff00);pointer-events:none}
 /* photo lightbox caption */
-
 
 /* Sakura scene: warm bark, layered blossoms, and a soft drifting breeze */
 #tree svg{overflow:visible;filter:drop-shadow(0 14px 22px #7c3d5a24)}
@@ -921,7 +821,6 @@ body:has(#p11.on) #mus{-webkit-backdrop-filter:none;backdrop-filter:none}
 #p3 .txt3 .btn{background:linear-gradient(100deg,#dc7e8f,#be5c7c);box-shadow:0 8px 24px #9b496144}
 @media(prefers-reduced-motion:reduce){#tree .branch{animation:none!important;stroke-dashoffset:0}}
 
-
 /* Sakura v2 (realistic procedural tree): grow-from-base limbs, clustered blossoms, soft sway. transform/opacity only */
 #tree{width:min(92vw,430px);height:auto;aspect-ratio:400/460;filter:none}
 #tree svg{filter:none}
@@ -932,7 +831,6 @@ body:has(#p11.on) #mus{-webkit-backdrop-filter:none;backdrop-filter:none}
 #tree .sw{transform-box:view-box;transform-origin:var(--ox) var(--oy);animation:swayk 7s ease-in-out var(--sd,0s) infinite alternate}
 @keyframes swayk{from{rotate:-.7deg}to{rotate:.8deg}}
 @media(prefers-reduced-motion:reduce){#tree .br,#tree .cl{animation:none!important;scale:1;opacity:1}#tree .sw{animation:none}}
-
 
 /* ===== S1 perf (Job 8): lag fixes ===== */
 /* no backdrop blur on persistent chips (re-blurred every frame on iPhone); frosted look = a bit more white instead */
@@ -1001,7 +899,7 @@ html.sxr .upn{display:flex}
 #mark.on i+i{animation-delay:.3s}
 /* the decorative floaters stay behind while the page content scrolls over them (no clipped glow edge) */
 .pg.sc>.fl{position:fixed}
-#p12.sc>.fbg,#p12.sc>#sky,#p12.sc>#pet{position:fixed}
+
 @keyframes mk{0%{opacity:0;transform:translateY(10px) rotate(45deg)}35%{opacity:1}100%{opacity:0;transform:translateY(-10px) rotate(45deg)}}
 @media (prefers-reduced-motion:reduce){#mark.on i{animation:none;opacity:.9;transform:rotate(45deg)}.upc.full .upk{animation:none}}
 
@@ -1200,7 +1098,6 @@ html.lbo #fx{z-index:95}
 #p7 #g7{position:absolute;left:50%;bottom:calc(var(--sab) + 18px);translate:-50% 0}
 @media (prefers-reduced-motion:reduce){.ap.act .aph img{scale:1;transition:none}.ap.seen .acp .w,.ap.seen .acp small{animation:none}.ap-tall.act .agl{animation:none}.ap.seen .dvl2{transition:none}.csk,.crb,.ap-end.act .eh{animation:none}#cvw,#aop{animation:none}}
 
-
 /* ===================================================================
    Job 13 step 3: HEART WALL (p14). 11 rounded photo tiles on a 7x6 pixel-heart grid (built + placed in px by init[14]).
    Animated: tiles fly in once (WAAPI), then ONE wrapper beats (scale), a pink glow + 4 sparkles pulse (opacity/scale). Nothing else is infinite.
@@ -1241,13 +1138,6 @@ html.lbo #wl.beat #wall,html.lbo #wl.beat #wglow,html.lbo #wl.beat .wsp{animatio
 @media (prefers-reduced-motion:reduce){#wl.beat #wall,#wl.beat #wglow,#wl.beat .wsp{animation:none}}
 
 /* Job 15: 'welcome back' screen after the memory book (same pastel gradient as every page = bars match) */
-#rg{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:linear-gradient(180deg,#fbe0f1 0%,#f9cfe8 30%,#ecd0f4 68%,#f2dff3 100%);color:#9b2f78;text-align:center;opacity:1;transition:opacity .5s ease}
-#rg[hidden]{display:none}
-#rg.bye{opacity:0;pointer-events:none}
-#rg .rgc{display:flex;flex-direction:column;align-items:center;gap:1.6rem;padding:0 8vw}
-#rg h2{margin:0;padding:.05em .3em .12em;font:italic 600 clamp(2.2rem,10vw,3.4rem)/1.1 "Cormorant Garamond",Georgia,serif;background:linear-gradient(90deg,#b0286e,#ec5aa0 50%,#8a4fd1);-webkit-background-clip:text;background-clip:text;color:transparent;animation:rgin .9s cubic-bezier(.2,.8,.2,1) both}
-#rg .btn{color:#fff;animation:rgin .9s cubic-bezier(.2,.8,.2,1) .25s both}
-@keyframes rgin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 
 /* ===== Job 17 / S1: first screen waits for the real fonts (head script adds html.fgate, 1.2s cap) ===== */
 html.fgate #p0 .gcard,html.fgate #p0 .scr,html.fgate #p0 .cap{animation-play-state:paused}
