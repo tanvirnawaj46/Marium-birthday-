@@ -80,9 +80,9 @@ window.Gift3D=function(cv,opt){
  if(opt.theme==='art'){ /* Job 18: artist's treasure box = cream box, blush lid, satin rose ribbon, rose-gold heart */
   mats.body=matcap('#fff0e2','#ffffff','#d6a78e',.5,'rgba(255,226,214,.6)');
   mats.lid=matcap('#f8c4d2','#fff1f5','#c9788f',.6,'rgba(255,226,236,.55)');
-  mats.rib=matcap('#d9507c','#ffc4d6','#8c2f4b',.9,'rgba(255,190,210,.5)');
+  mats.rib=matcap('#b5687a','#ffc4d6','#8c2f4b',.9,'rgba(255,190,210,.5)');
   mats.hrt=matcap('#e3ad9c','#fff1e8','#a8675f',1,'rgba(255,224,210,.55)')}
- mats.vel=matcap('#c84a7c','#f08fb4','#7a1f4e',.12,'rgba(255,170,205,.32)'); // velvet inside the open box
+ mats.vel=matcap('#9c5565','#f08fb4','#7a1f4e',.12,'rgba(255,170,205,.32)'); // velvet inside the open box
  const mk=(g,tex)=>{const pb=gl.createBuffer(),nb=gl.createBuffer(),ib=gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER,pb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(g.pos),gl.STATIC_DRAW);
   gl.bindBuffer(gl.ARRAY_BUFFER,nb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(g.nor),gl.STATIC_DRAW);

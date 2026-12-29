@@ -71,7 +71,7 @@ window.CONFIG = {
   gardenEnd: "{n} flowers for {n} years, and one more to grow with you ♡",
 
   // ---- REASONS JAR (p20 "A jar full of reasons") : jar-e protita heart-e ekta karon. 12 ta rakho (4..16 chalbe). Choto, sweet, tomar nijer kotha-o likhte paro ----
-  reasonsTitle: "A jar full of reasons 💌",
+  reasonsTitle: "A jar full of reasons",
   reasons: [
     "Add reason 1",
     "Add reason 2",
@@ -128,10 +128,10 @@ window.CONFIG = {
   //   Boro (4-5 MB) photo hole phone slow hote pare: 1600px lomba pashe chhoto kore dao.
   // LEKHA kothay bosabe: nicher treasure:{...}-er bhitore. Proti line-er "..." er moddhe jeta ache setar jaygay nijer lekha likho. (Shudhu "..." er bhitore bodlao, baki jaygay na.)
   treasure:{
-    nextTitle: "One more surprise 🎁",       // p18 (stars)-er niche "Up next" card-e ei naam dekhay
+    nextTitle: "One more surprise",       // p18 (stars)-er niche "Up next" card-e ei naam dekhay
     introHead: "Wait…",                          // page 1: boro lekha
     introText: "I have one more special surprise for you!",   // page 1: tar niche lekha
-    introBtn: "Show me ✨",                        // page 1: button
+    introBtn: "Show me",                        // page 1: button
     boxTitle: "Your treasure box",                    // page 2: upore likha
     boxHint: "tap the box to open it",                // page 2: box-er niche chhoto lekha
     revealTitle: "Your little art studio",   // page 3: upore likha
@@ -148,7 +148,7 @@ window.CONFIG = {
     finalMessage: ["Add your final message here."],   // page 4: tomar message. Proti "..." ekta line/anuchchhed, ekta ekta kore fade hoye ashe. Beshi lekha: ["line 1", "line 2", "line 3"]
     finalWith: "with all my love,",                   // page 4: signature-er upore
     finalSign: "",                                    // page 4: signature (hater likhar moto boro). Khali "" dile upore-er `from` naam ashbe
-    finalAgain: "↺ Start again"                  // page 4: shesh button (memory book-e fire jay)
+    finalAgain: "Start again"                  // page 4: shesh button (memory book-e fire jay)
   },
 
   // ---- LETTER ----
