@@ -346,3 +346,17 @@ Owner: the memory book's end button must open the tree page (p3) directly, no "o
 
 ## Job 20 (2026-12-29): welcome-back screen + old birthday card (p12) deleted  [x] DONE (?v=20261229a)
 Owner: remove both completely. Gone: `#rg` screen, `#p12` section and all its code/CSS/config (finalLine, secret, since, dob, gyro, wallpaper, pink.enabled/inFlow/linkText/nextTitle/continueText/backText/backBtn), `?back=12`, the memory book's `?flow=1` button, tools/pinkflow.js. Older Job notes about p12 are history only. p24 is the last page.
+
+## Job 21 (2026-12-29): spec "PINK ÉLÉGANCE — THE ART OF LOVE" applied to the CURRENT journey  (PRIORITY)
+Owner sent a full creative spec ("airkom plan banaw" + "baki kaj koro" = plan like this, then build; do NOT re-ask). Decisions (do not redesign):
+- Keep the CURRENT journey/FLOW. The spec's FLOW list is stale (it names pages the owner removed on 12-26/28: p0 p1 p6 p7 p14 p12): do NOT bring them back unless he asks. memories.html stays untouched (his "without changing anything").
+- Palette: pearl #FFF8F4 (primary), blush #F2D5DC, dusty rose #C98291 (decor only, never small text), rosewood #713B4A (headings + primary buttons), champagne #C6A26B (details only), taupe #8B746A, ink #3C3032. ~65% neutral. Bars: top #fff8f4, bottom #f5dfe3 on EVERY page (.pst gradient, .edge, THEME, theme-color, manifest, iris together; revert = these values).
+- Fonts: Cormorant Garamond (display, italic phrases), Playfair Display (product names), DM Sans (UI/body), Allura (handwritten accents); Hind Siliguri/Galada for Bengali.
+- Scene map: 01 invitation = p8 envelope (blush envelope, champagne-gold seal, "A little surprise, made with all my love." / "Something beautiful is waiting for you." / button "Open your surprise"); 02 = p10 letter ("There's something more..."); 03 = NEW p25 art atelier; 04 = p23 one gift at a time (number, real photo never cropped, name, line, Next gift, full-screen viewer = reuse LB); 05 = NEW p26 whole collection flat-lay; 06 = p24 "Happy Birthday, My Love." + final message + "With all my love.". FLOW ...18,21,22,25,23,26,24 (p22 3D box stays).
+- Gift inventory = config.js `treasure.gifts` [{id,name,photo,text,alt,show,photo2}], order = list order; confirmed: Mont Marte Acrylic Paint Collection, Keep Smiling Artist Brush, Palette Knife, Gloss Medium; optional (show:false until he confirms): Mixing Palette, Mont Marte Brush Washer, Mont Marte Gloss Varnish 250 ml; canvas + notebook (mentioned earlier by him, not in the spec) also show:false. Photos = assets/treasure/<id>.jpg (placeholders until he drops his own). Never invent specs or use stock photos.
+- Also: no floating emoji (soft light motes/petals instead), "calm motion" toggle + reduced motion, keyboard + 44px targets, phone + tablet + desktop, photos lazy/optimised, music only after a touch.
+Stages (each: test at 393x852 + 428x926, screenshots read, bump ?v=, push):
+- [ ] S1 look foundation (palette, bars, fonts, buttons/titles/chips, dark pages to pearl, emoji titles out)
+- [ ] S2 gift finale (inventory, p25, p23, p26, p24, art assets, treasure.js test)
+- [ ] S3 envelope + letter (scenes 01/02)
+- [ ] S4 games restyle + motes/petals + calm toggle + keyboard/desktop/contrast QA + notes for the owner
