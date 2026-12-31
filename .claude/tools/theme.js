@@ -20,7 +20,7 @@ for(const n of flow){await p.evaluate(n=>{started=true;go(n)},n);await p.waitFor
   scan(pg);for(const s of ['#nxd','#mus']){const e=document.querySelector(s);if(e)scan(e)}
   pg.querySelectorAll('.fl span').forEach(s=>{if(s.textContent.trim())o.fl.push(s.textContent)});
   for(const s of ['.eT','.eB']){const e=pg.querySelector(':scope>'+s)||document.querySelector(s);if(e){const x=getComputedStyle(e);o.edge.push(s+' '+x.backgroundImage+' '+x.backgroundColor)}}
-  const h=document.querySelector('#fh24');o.script=n===24&&h?getComputedStyle(h).fontFamily:'';return o},n);
+  const h=document.querySelector('#fw24');o.script=n===24&&h?getComputedStyle(h).fontFamily:'';return o},n);
  if(n!==3&&!r.bg.includes(PEARL))fail(n,'ground is not pearl: '+r.bg.slice(0,90));
  for(const [tx,col,fam] of r.titles){if(col!==WOOD)fail(n,`title "${tx}" colour ${col}`);if(!/Cormorant|Galada/.test(fam))fail(n,`title "${tx}" font ${fam.slice(0,30)}`)}
  for(const [tx,bg,fam] of r.btns){if(!bg.includes(WOOD))fail(n,`button "${tx}" not rosewood`);if(!/DM Sans/.test(fam))fail(n,`button "${tx}" font ${fam.slice(0,30)}`)}

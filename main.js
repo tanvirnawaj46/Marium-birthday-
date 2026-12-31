@@ -3,7 +3,7 @@ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // older iPhones (no dvh): keep --vh equal to the visible height
 if(!(window.CSS&&CSS.supports&&CSS.supports('height','1dvh'))){const sv=()=>document.documentElement.style.setProperty('--vh',innerHeight*.01+'px');sv();addEventListener('resize',sv);addEventListener('orientationchange',()=>setTimeout(sv,300))}
 // status-bar / address-bar tint follows each page's background (no stray bar colour)
-let THEME={"0":["#fff8f4","#f5dfe3"],"1":["#fff8f4","#f5dfe3"],"2":["#fff8f4","#f5dfe3"],"3":["#fff8f4","#f5dfe3"],"4":["#fff8f4","#f5dfe3"],"5":["#fff8f4","#f5dfe3"],"6":["#fff8f4","#f5dfe3"],"7":["#fff8f4","#f5dfe3"],"8":["#fff8f4","#f5dfe3"],"9":["#fff8f4","#f5dfe3"],"10":["#fff8f4","#f5dfe3"],"11":["#fff8f4","#f5dfe3"],"12":["#fff8f4","#f5dfe3"],"13":["#fff8f4","#f5dfe3"],"14":["#fff8f4","#f5dfe3"],"15":["#fff8f4","#f5dfe3"],"16":["#fff8f4","#f5dfe3"],"17":["#fff8f4","#f5dfe3"],"18":["#fff8f4","#f5dfe3"],"19":["#fff8f4","#f5dfe3"],"20":["#fff8f4","#f5dfe3"],"21":["#fff8f4","#f5dfe3"],"22":["#fff8f4","#f5dfe3"],"23":["#fff8f4","#f5dfe3"],"24":["#fff8f4","#f5dfe3"]},TM=document.querySelector('meta[name=theme-color]');
+let THEME={"0":["#fff8f4","#f5dfe3"],"1":["#fff8f4","#f5dfe3"],"2":["#fff8f4","#f5dfe3"],"3":["#fff8f4","#f5dfe3"],"4":["#fff8f4","#f5dfe3"],"5":["#fff8f4","#f5dfe3"],"6":["#fff8f4","#f5dfe3"],"7":["#fff8f4","#f5dfe3"],"8":["#fff8f4","#f5dfe3"],"9":["#fff8f4","#f5dfe3"],"10":["#fff8f4","#f5dfe3"],"11":["#fff8f4","#f5dfe3"],"12":["#fff8f4","#f5dfe3"],"13":["#fff8f4","#f5dfe3"],"14":["#fff8f4","#f5dfe3"],"15":["#fff8f4","#f5dfe3"],"16":["#fff8f4","#f5dfe3"],"17":["#fff8f4","#f5dfe3"],"18":["#fff8f4","#f5dfe3"],"19":["#fff8f4","#f5dfe3"],"20":["#fff8f4","#f5dfe3"],"21":["#fff8f4","#f5dfe3"],"22":["#fff8f4","#f5dfe3"],"23":["#fff8f4","#f5dfe3"],"24":["#fff8f4","#f5dfe3"],"25":["#fff8f4","#f5dfe3"],"26":["#fff8f4","#f5dfe3"]},TM=document.querySelector('meta[name=theme-color]');
 function setTheme(n){const t=THEME[n]||['#fff8f4','#f5dfe3'];if(TM)TM.setAttribute('content',t[0]);const g=`linear-gradient(${t[0]},${t[1]})`;
  [document.documentElement,document.body].forEach(el=>{el.style.backgroundImage=g;el.style.backgroundColor=t[0]});}
 // Safari tints its status bar / bottom bar from solid fixed elements sitting on the screen edges (and from theme-color).
@@ -163,7 +163,10 @@ const FLT={
  10:{m:['fall']},
  11:{m:['rise']},
  13:{m:['rise']},
- 14:{m:['bob','fall'],n:6}
+ 14:{m:['bob','fall'],n:6},
+ 24:{m:['fall','bob'],n:7},   // gift finale: soft petals + champagne motes
+ 25:{m:['bob'],n:4},
+ 26:{m:['bob'],n:4}
 };FLT[5]=FLT[4];FLT[9]=FLT[8];
 (function(){const R=(a,b)=>a+Math.random()*(b-a);
  $$('.pg').forEach(pg=>{const t=FLT[+pg.id.slice(1)];if(!t)return;const L=document.createElement('div');L.className='fl';
@@ -175,20 +178,20 @@ const FLT={
   pg.prepend(L)})})();
 // ---------- navigation ----------
 /* Job 18: memory book (memories.html) is the opening, then this journey */
-// journey: memory book -> 2 wish+voice -> 4 cake -> 5 candle -> 19 music box -> 16 love meter -> 17 garden -> 20 jar -> 8 envelope -> 10 letter -> 11 video -> 18 stars -> 21 "Wait..." -> 22 3D treasure box -> 23 painting reveal -> 24 final message (the end).
-const FLOW=[3,2,4,5,19,16,17,20,8,10,11,18,21,22,23,24];
+// journey: memory book -> 2 wish+voice -> 4 cake -> 5 candle -> 19 music box -> 16 love meter -> 17 garden -> 20 jar -> 8 envelope -> 10 letter -> 11 video -> 18 stars -> 21 "Wait..." -> 22 3D treasure box -> 25 art studio -> 23 one gift at a time -> 26 the whole collection -> 24 happy birthday (the end).
+const FLOW=[3,2,4,5,19,16,17,20,8,10,11,18,21,22,25,23,26,24];
 const nextOf=n=>{const i=FLOW.indexOf(n);return i<0?n+1:(FLOW[i+1]??n)};
 // ---- S1 perf: pages that are not showing neither render nor run their infinite animations (SVG ones force a layout every frame) ----
 const parkT=new WeakMap(),isInf=a=>{try{return a.effect.getComputedTiming().iterations===Infinity}catch(e){return false}};
 function pgPark(p,ms){clearTimeout(parkT.get(p));parkT.set(p,setTimeout(()=>{if(p.classList.contains('on'))return;p.classList.add('off');p.getAnimations({subtree:true}).forEach(a=>{if(a.playState==='running'&&isInf(a)){a._pk=1;a.pause()}})},ms==null?1300:ms))}
 function pgWake(p){clearTimeout(parkT.get(p));p.classList.remove('off');p.getAnimations({subtree:true}).forEach(a=>{if(a._pk){a._pk=0;a.play()}})}
 setTimeout(()=>$$('.pg').forEach(p=>{if(!p.classList.contains('on'))pgPark(p,0)}),500);
-function go0(n,seam,fast){LB.kill();g3kill();if(n>24)n=24;const old=seam?$$('.pg.on'):[];voice.pause();$('#vid').pause();hold=0;bgmResume();timers.forEach(t=>{clearTimeout(t);clearInterval(t)});timers=[];stopRain();$$('.pg').forEach(p=>{if(!old.includes(p)){if(p.classList.contains('on'))pgPark(p);p.classList.remove('on')}});if(seam)setTimeout(()=>old.forEach(p=>{p.classList.remove('on');pgPark(p,400)}),900);cur=n;setTheme(n);document.documentElement.classList.remove('ds');const frz=!fast&&document.documentElement.classList.contains('dg')&&scrollY>2; // direct switch (no iris) away from a SCROLLED page: keep it frozen while it fades out
+function go0(n,seam,fast){LB.kill();g3kill();if(n>26)n=26;const old=seam?$$('.pg.on'):[];voice.pause();$('#vid').pause();hold=0;bgmResume();timers.forEach(t=>{clearTimeout(t);clearInterval(t)});timers=[];stopRain();$$('.pg').forEach(p=>{if(!old.includes(p)){if(p.classList.contains('on'))pgPark(p);p.classList.remove('on')}});if(seam)setTimeout(()=>old.forEach(p=>{p.classList.remove('on');pgPark(p,400)}),900);cur=n;setTheme(n);document.documentElement.classList.remove('ds');const frz=!fast&&document.documentElement.classList.contains('dg')&&scrollY>2; // direct switch (no iris) away from a SCROLLED page: keep it frozen while it fades out
  if(!frz)scrollTo(0,0);sxArm(n,frz?1000:0);$('#chd').classList.remove('show');
  later(()=>{pgWake($('#p'+n));$('#p'+n).classList.add('on');(init[n]||(()=>{}))();tagBn($('#p'+n));wrapEmoji($('#p'+n))},seam||cur===0&&!started?0:fast?40:350)}
 // ---- N8d: iris wipe between pages (pink circle grows from the last tap, page swaps under it, then it fades) ----
 let tapPt=[0,0,0],irisOn=0;addEventListener('pointerdown',e=>{tapPt=[e.clientX,e.clientY,performance.now()]},true);
-function go(n,seam){const ir=$('#iris');if(n>24)n=24;if(irisOn&&!seam)return; // ignore double taps while the wipe runs
+function go(n,seam){const ir=$('#iris');if(n>26)n=26;if(irisOn&&!seam)return; // ignore double taps while the wipe runs
  if(!seam&&started&&n===cur)return; // the page we are already on: nothing happens (no accidental replay / double init)
  if(!ir||seam||RM||!started||n===5||n===8||n===10)return go0(n,seam);
  irisOn=1;setTimeout(()=>{irisOn=0},2500);const t=performance.now()-tapPt[2]<2000,x=t?tapPt[0]:innerWidth/2,y=t?tapPt[1]:innerHeight*.6,sz=Math.max(innerWidth,innerHeight)*.4,
@@ -204,7 +207,7 @@ $$('.go').forEach(b=>{const id=+b.closest('.pg').id.slice(1);b.addEventListener(
 // Progress = scrollY / D with a CONSTANT D (Safari's bar collapse changes innerHeight mid-gesture). The card's button presses the page's real button. Stray taps do nothing. ----
 // Job 11 (owner: "cake page and every page after it has no scroll"): every page from the tree on is document-scrollable FROM THE MOMENT IT OPENS (dgOn in sxArm), not only after its
 // job is done, so Safari can collapse its bar everywhere. Ready (job done) only adds html.sxr + the Up-next card + the chevron. p0/p1 = intro, p2/p13 = chapter (html.ds) stay as they are.
-const UDP=[3,4,5,19,6,16,7,14,17,20,8,10,11,18,21,22,23,24];
+const UDP=[3,4,5,19,6,16,7,14,17,20,8,10,11,18,21,22,23,24,25,26];
 const ROOT=document.documentElement,DGB=$('#dgbg');
 const NXB={3:'#g3',6:'#p6 .go',7:'#g7',10:'#p10 .go',11:'#g11',14:'#g14',16:'#g16',17:'#g17',18:'#g18',19:'#g19',20:'#g20',24:'#fa24'};
 // title shown on the card = the page that comes NEXT (key = page you are on). Override in config.js: nextTitles:{3:"..."}
@@ -669,7 +672,7 @@ const LB=(()=>{
   s.cp.style.cssText=`left:14px;width:${VW-28}px;top:${f.cy}px`;s.lg.style.transformOrigin=`${f.x+f.w/2}px ${f.y+f.h/2}px`;s._f=f}
  function mk(i,fd){const p=L[i],s=document.createElement('div');s.className='ls';
   s.innerHTML='<div class="lg"><i class="lsh"></i><div class="lf"></div><div class="lcp"><p></p><small></small></div></div>';
-  s.lg=s.firstChild;[s.sh,s.lf,s.cp]=s.lg.children;s.cp.firstChild.textContent=p.cap;s.cp.lastChild.textContent=p.when;s._i=i;
+  s.lg=s.firstChild;[s.sh,s.lf,s.cp]=s.lg.children;s.cp.firstChild.textContent=p.cap;s.cp.lastChild.textContent=p.when;s._i=i;if(p.note)s.cp.classList.add('nt');
   if(fd)s.lf.classList.add('fd');s.lf.append(picImg(p));tagBn(s);slides.set(i,s);st.append(s);place(s);
   if(!p.w&&!p.bad)picInfo(p).then(()=>{if(s.isConnected)place(s)});return s}
  function show(i,defer){cur=i;if(onS&&!defer)try{onS(i)}catch(e){}const p=L[i],lv=LOVED.has(p.src);cn.textContent=`${i+1} / ${L.length}`;hb.classList.toggle('on',lv);hb.setAttribute('aria-pressed',lv);pb.disabled=i<=0;nb.disabled=i>=L.length-1;
@@ -1264,7 +1267,7 @@ function chapter(){const root=document.documentElement,dots=[...$('#chd').childr
 }
 
 // ---------- 21-24: the artist's gift (Job 18) ----------
-// p21 "Wait..." -> p22 3D treasure box (tap = it opens) -> p23 painting reveal (her real gift photos) -> p24 final message + signature.
+// p21 "Wait..." -> p22 3D treasure box (tap = it opens) -> p25 art studio -> p23 one gift at a time (her real gift photos) -> p26 the collection -> p24 happy birthday.
 // All words + pictures come from config.js `treasure` and assets/treasure/ (see HOW-TO.txt there). Static art (paint dabs, ribbon, frames) = index.html + style.css.
 const TR=()=>C.treasure||{},PAL=['#c98291','#d99a85','#c6a26b','#b99bb0','#a9b89f','#a35466'];
 const rest=(el,d)=>el.style.setProperty('--d',d.toFixed(2)+'s');
@@ -1281,14 +1284,14 @@ init[21]=()=>{const t=TR(),h=$('#t21h'),x=$('#t21t'),g=$('#g21');
  g.onclick=()=>{if(cur!==21)return;g.onclick=null;SFX.chime();const r=g.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,36,true);go(22)};
  later(()=>{if(cur===21)g.classList.add('on')},RM?500:3400)};
 
-// ---- p22: the treasure box. 3D canvas (gift3d.js, theme 'art') or the 2D svg box when WebGL / a strong phone is missing. Tap = it opens, then the painting reveal follows by itself ----
+// ---- p22: the treasure box. 3D canvas (gift3d.js, theme 'art') or the 2D svg box when WebGL / a strong phone is missing. Tap = it opens, then the art studio follows by itself ----
 let tbDone=0;
 function openBox(){if(tbDone||cur!==22)return;tbDone=1;const pg=$('#p22'),r=$('#tbx').getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.42;
  const sup=pg.querySelector('.sup');if(G3&&G3.rim){const [l,f,rt]=G3.rim(),pc=p=>(p[0]*100).toFixed(1)+'% '+(p[1]*100).toFixed(1)+'%';
   sup.style.setProperty('--rim',f[1].toFixed(3));sup.style.clipPath=`polygon(-10% -20%,110% -20%,110% ${(rt[1]*100).toFixed(1)}%,${pc(rt)},${pc(f)},${pc(l)},-10% ${(l[1]*100).toFixed(1)}%)`} // supplies stand INSIDE the box: clipped along its front rim
  pg.classList.add('open');if(G3)G3.open();SFX.pop();later(()=>SFX.perfect(),170);
  burst(cx,cy,48,true);later(()=>{if(cur===22)burst(cx,cy-r.height*.14,32)},430);if(!RM)paintDots(pg,cx,cy,14);
- later(()=>{tapPt=[cx,cy,performance.now()];go(23)},RM?1300:2600)}
+ later(()=>{tapPt=[cx,cy,performance.now()];go(25)},RM?1300:2600)}
 init[22]=()=>{const t=TR(),pg=$('#p22'),w=$('#tbx'),cv=$('#g3t'),hint=t.boxHint||'tap the box to open it';tbDone=0;pg.classList.remove('open');{const sup=pg.querySelector('.sup');sup.style.clipPath='';sup.style.removeProperty('--rim')}
  $('#t22').textContent=t.boxTitle||'Your treasure box';$('#tbh').textContent=hint;w.setAttribute('aria-label',hint+'. Drag to turn it.');w.classList.remove('nog3d');g3kill();
  const fail=()=>{g3kill();w.classList.add('nog3d')},low=(navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2)||(navigator.connection&&navigator.connection.saveData);
@@ -1297,56 +1300,110 @@ init[22]=()=>{const t=TR(),pg=$('#p22'),w=$('#tbx'),cv=$('#g3t'),hint=t.boxHint|
  w.onclick=()=>{if(w.classList.contains('nog3d'))openBox()}; // in 3D mode the canvas reports real taps itself (a drag to turn the box must not open it)
  w.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openBox()}}};
 
-// ---- p23: the painting reveal. One gilded frame at a time (size follows the photo's real shape), paint-wipe between photos, auto-advance, tap / swipe / dots ----
-let tvTok=0;
-init[23]=()=>{const t=TR(),tok=++tvTok,st=$('#tfr'),cp=$('#tcp'),dots=$('#tdots'),nx=$('#g23');
- $('#t23').textContent=t.revealTitle||'Your little art studio';nx.textContent=t.revealNext||'One last thing ›';nx.classList.remove('on');
- nx.onclick=()=>{if(cur!==23)return;nx.onclick=null;SFX.chime();const r=nx.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,30,true);go(24)};
- st.innerHTML='';dots.innerHTML='';cp.textContent='';
- const src=(Array.isArray(t.photos)?t.photos:[]).map(p=>typeof p==='string'?{src:p,cap:''}:Object.assign({},p)).filter(p=>p&&p.src).slice(0,8);
- let L=[],idx=-1,cur0=null,gen=0,lockT=0,dn=null;const ok=()=>tok===tvTok&&cur===23;
- // the PICTURE area takes the photo's own shape (nothing gets cut); 36 = gilded frame + mat around it
- const box=a=>{a=Math.max(.5,Math.min(2,a||.75));const w=Math.min(Math.min(innerWidth*.84,358)-36,(Math.min(innerHeight*.5,460)-36)*a);return [Math.round(w)+36,Math.round(w/a)+36]};
- const slide=p=>{const [w,h]=box(p.w/p.h),s=document.createElement('article');s.className='tsl';s.style.width=w+'px';s.style.height=h+'px';
-  s.innerHTML='<div class="tmat"><div class="tpic"></div></div><i class="tcn c1"></i><i class="tcn c2"></i><i class="tcn c3"></i><i class="tcn c4"></i>';s.querySelector('.tpic').appendChild(picImg(p,'tim'));return s};
- const setCap=(p,first)=>{const txt=p.cap||'';if(first||RM){cp.textContent=txt;return}
-  const a=cp.animate([{opacity:1},{opacity:0}],{duration:180,fill:'forwards'});a.onfinish=()=>{a.cancel();cp.textContent=txt;cp.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:620,easing:'cubic-bezier(.16,1,.3,1)'})}};
- function show(i){if(!ok()||i<0||i>=L.length||i===idx)return;const now=performance.now();if(now<lockT)return;lockT=now+(RM?200:520);
-  const p=L[i],dir=i>idx?1:-1,first=idx<0,old=cur0;idx=i;const g=++gen;[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));
-  const s=slide(p);st.appendChild(s);cur0=s;setCap(p,first);
-  if(first||RM){s.animate([{opacity:0,transform:'scale(.96)'},{opacity:1,transform:'none'}],{duration:RM?250:800,easing:'cubic-bezier(.16,1,.3,1)'});if(old)old.remove()}
-  else{const ox=20+Math.random()*60,oy=dir>0?78:30;
-   const a=s.animate([{clipPath:`circle(0% at ${ox}% ${oy}%)`},{clipPath:`circle(150% at ${ox}% ${oy}%)`}],{duration:950,easing:'cubic-bezier(.5,0,.2,1)'});a.onfinish=()=>a.cancel(); // paint-wipe: the new frame is painted in from a point
-   old.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.95)'}],{duration:900,delay:200,easing:'ease-in',fill:'forwards'}).onfinish=()=>old.remove();
-   const r=st.getBoundingClientRect();paintDots($('#p23'),r.left+r.width*ox/100,r.top+r.height*oy/100,7)}
-  if(!RM)requestAnimationFrame(()=>requestAnimationFrame(()=>{if(g===gen)s.classList.add('kb')})); // slow push-in on the photo
-  if(started){if(first)SFX.glint(0);else{SFX.page();later(()=>SFX.glint(i),120)}}
-  if(i<L.length-1)later(()=>{if(ok()&&g===gen)show(i+1)},4600);else later(()=>{if(ok()&&g===gen)nx.classList.add('on')},1000)} // last photo unlocks the button
- st.onpointerdown=e=>{dn={x:e.clientX,y:e.clientY,t:performance.now()}};
- st.onpointerup=e=>{if(!dn)return;const dx=e.clientX-dn.x,dy=e.clientY-dn.y,dt=performance.now()-dn.t;dn=null;
-  if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.3)show(idx+(dx<0?1:-1));else if(Math.abs(dx)<12&&Math.abs(dy)<12&&dt<600)show(idx+1)};
- st.onpointercancel=()=>{dn=null};
- Promise.race([Promise.all(src.map(p=>picInfo(p))),new Promise(r=>setTimeout(r,2600))]).then(()=>{if(!ok())return;L=src.filter(p=>!p.bad);
-  if(!L.length){cp.textContent=t.emptyNote||'Add your pictures to assets/treasure/';nx.classList.add('on');return}
-  L.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.className='tdot';b.style.setProperty('--c',PAL[i%6]);b.setAttribute('aria-label','Photo '+(i+1));b.onclick=e=>{e.stopPropagation();show(i)};dots.appendChild(b)});
-  show(0)})};
+// ---- shared by p23 / p26: the gift list from config (order = reveal order, show:false = hidden until he has really bought it) ----
+const GIFTS=()=>(TR().gifts||[]).filter(g=>g&&g.show!==false&&(g.name||g.photo)).map((g,i)=>{const name=String(g.name||''),text=String(g.text||''),
+ pic=(src,second)=>({i,second,note:1,id:g.id||'g'+i,name,text,alt:g.alt||name,src:String(src),url:'',cap:name,when:text,pos:second?'50% 50%':g.pos||'50% 50%',frame:'',bad:src?0:1}),
+ it=pic(g.photo||'',0);it.p2=g.photo2?pic(g.photo2,1):null;return it});
+const giftViews=L=>L.reduce((V,it)=>{if(!it.bad)V.push(it);if(it.p2&&!it.p2.bad)V.push(it.p2);return V},[]); // what the full-screen viewer swipes through
+const giftMissing=it=>{const d=document.createElement('div');d.className='tmiss';d.textContent=it.name;const s=document.createElement('small');s.textContent=TR().emptyNote||'Add your photo';d.appendChild(s);return d};
+// headline that rises word by word (CSS .wr .w)
+function words(el,text,base=0,step=.09){el.textContent='';String(text).split(' ').forEach((w,i,a)=>{const s=document.createElement('span');s.className='w';s.style.setProperty('--d',(base+i*step).toFixed(2)+'s');s.textContent=w;el.appendChild(s);if(i<a.length-1)el.appendChild(document.createTextNode(' '))})}
+const nextPress=(b,page,to)=>{b.onclick=()=>{if(cur!==page)return;b.onclick=null;SFX.chime();const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,30,true);go(to)}};
 
-// ---- p24: the final message (script greeting, name, the owner's words, signature written in; then the end card offers Start again) ----
-init[24]=()=>{const t=TR(),nm=$('#fn24'),msg=$('#fm24'),fa=$('#fa24');
- $('#fh24').textContent=t.finalHead||'Happy Birthday';
- nm.textContent='';let k=0;(C.name||'').split(' ').forEach((w,wi,a)=>{const nw=document.createElement('span');nw.className='nw';[...w].forEach(ch=>{const c=document.createElement('span');c.className='ch';c.style.setProperty('--k',k++);c.textContent=ch;nw.appendChild(c)});nm.appendChild(nw);if(wi<a.length-1)nm.appendChild(document.createTextNode(' '))});
+// ---- p25: the art studio. The canvas gets painted stroke by stroke (CSS), then the button ----
+init[25]=()=>{const t=TR(),g=$('#g25');
+ words($('#t25'),t.studioTitle||'A little world of colours, just for you.',.15);
+ words($('#s25'),t.studioText||'Because every beautiful idea deserves the chance to come to life.',1.5,.05);
+ g.textContent=t.studioBtn||'Show me my gifts';g.classList.remove('on');nextPress(g,25,23);
+ GIFTS().forEach(it=>{if(!it.bad)picInfo(it)}); // warm the gift photos up
+ if(started&&!RM)for(let i=0;i<4;i++)later(()=>{if(cur===25)SFX.page()},550+i*380);
+ later(()=>{if(cur===25)g.classList.add('on')},RM?400:2900)};
+
+// ---- p23: one gift at a time. Number, the real photo whole (frame takes its shape), name + line. Next button / swipe / dabs; tap = full screen. No auto-advance ----
+let tvTok=0,p23Nav=null;
+addEventListener('keydown',e=>{if(cur!==23||!p23Nav||LB.isOn())return;if(e.key==='ArrowRight')p23Nav(1);else if(e.key==='ArrowLeft')p23Nav(-1)});
+init[23]=()=>{const t=TR(),tok=++tvTok,st=$('#tfr'),dots=$('#tdots'),gcap=$('#gcap'),gs=$('#gstk'),no=$('#gno'),cnt=$('#t23'),nm=$('#gnm'),tx=$('#gtx'),nb=$('#g23n'),all=$('#g23'),L=GIFTS(),N=L.length;
+ const ok=()=>tok===tvTok&&cur===23,ease='cubic-bezier(.16,1,.3,1)';
+ let idx=-1,old=null,seen=0,lockT=0,dn=null,gen=0;p23Nav=null;
+ nb.textContent=t.nextGift||'Next gift';all.textContent=N?t.lastGift||'See the whole collection':t.collectionBtn||'One last thing';
+ nb.classList.remove('on');all.classList.remove('on');nextPress(all,23,N?26:24);
+ st.innerHTML='';dots.innerHTML='';no.textContent=cnt.textContent=nm.textContent=tx.textContent='';gs.style.opacity='0';gcap.style.transform='';
+ if(!N){all.classList.add('on');return}
+ // the photo takes its own shape inside the frame (26 = ivory mat + gold line), the words move up under it
+ const place=s=>{const it=s._it,H=st.clientHeight,W=Math.min(st.clientWidth,360),a=Math.max(.45,Math.min(2.4,it.w&&it.h?it.w/it.h:.8)),w=Math.round(Math.min(W-26,(H-26)*a)),h=Math.round(w/a),gap=Math.max(0,(H-h-26)/2),top=Math.round(gap*1.5);
+  s.style.width=w+26+'px';s.style.height=h+26+'px';s.style.top=top+'px';gcap.style.transform=`translateY(${-Math.round(gap*.5)}px)`;
+  gs.style.top=Math.max(30,Math.round(top-gs.offsetWidth*260/760*.36))+'px'};
+ const card=it=>{const s=document.createElement('article'),m=document.createElement('div');s.className='tsl';s._it=it;m.className='tpic';s.appendChild(m);
+  if(it.bad)m.appendChild(giftMissing(it));else{const im=picImg(it,'tim');im.alt=it.alt;im.addEventListener('load',()=>{if(s.isConnected&&s===old)place(s)});m.appendChild(im)}
+  for(let c=1;c<5;c++){const k=document.createElement('i');k.className='tcn c'+c;s.appendChild(k)}
+  if(it.p2&&!it.p2.bad){const b=document.createElement('div');b.className='tin';b.appendChild(picImg(it.p2));s.appendChild(b)}
+  return s};
+ const zoom=second=>{if(!ok())return;const V=giftViews(L);let j=V.findIndex(v=>v.i===idx&&v.second===second);if(j<0)j=V.findIndex(v=>v.i===idx);if(j<0)return;
+  const thumb=k=>{const v=V[k];return v&&!v.second&&v.i===idx?st.querySelector('.tsl:last-child .tim'):null};
+  LB.open(V,j,thumb(j),thumb,k=>show(V[k].i,1))};
+ function show(i,force){if(!ok()||i<0||i>=N||i===idx)return;const now=performance.now();if(!force&&now<lockT)return;lockT=now+(RM?150:480);
+  const it=L[i],dir=i>idx?1:-1,first=idx<0,prev=old,g=++gen;idx=i;
+  [...dots.children].forEach((d,k)=>{d.classList.toggle('on',k===i);d.setAttribute('aria-current',k===i)});
+  no.textContent=String(i+1).padStart(2,'0');cnt.textContent=(t.giftCount||'Gift {n} of {m}').replace('{n}',i+1).replace('{m}',N);
+  nm.textContent=it.name;tx.textContent=it.text;
+  const s=card(it);st.appendChild(s);old=s;
+  if(first){gcap.style.transition='none';place(s);void gcap.offsetWidth;gcap.style.transition=''}else place(s);
+  // a fresh stroke is painted behind every gift
+  gs.src=`assets/art/stroke${i%4+1}.webp`;gs.style.opacity='';
+  if(RM){if(prev)prev.remove();s.animate([{opacity:0},{opacity:1}],{duration:200})}
+  else{gs.animate([{clipPath:'inset(-20% 100% -20% 0)'},{clipPath:'inset(-20% 0% -20% 0)'}],{duration:1000,easing:'cubic-bezier(.6,.05,.25,1)',fill:'backwards',delay:first?150:0});
+   s.animate([{opacity:0,transform:first?'translateY(22px) scale(.95)':`translateX(${dir*56}px) rotate(${dir*4}deg) scale(.95)`},{opacity:1,transform:'none'}],{duration:760,delay:first?300:90,easing:ease,fill:'backwards'});
+   if(prev)prev.animate([{opacity:1,transform:'none'},{opacity:0,transform:`translateX(${-dir*68}px) rotate(${-dir*5}deg) scale(.96)`}],{duration:420,easing:'cubic-bezier(.5,0,.75,.4)',fill:'forwards'}).onfinish=()=>prev.remove();
+   [nm,tx].forEach((el,k)=>el.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:600,delay:(first?520:200)+k*90,easing:ease,fill:'backwards'}))}
+  if(started){if(first)SFX.glint(0);else{SFX.page();later(()=>SFX.glint(i),120)}}
+  nb.classList.toggle('on',i<N-1);
+  if(i<N-1)all.classList.remove('on');else{later(()=>{if(ok()&&g===gen)all.classList.add('on')},seen?150:900);seen=1}} // last gift: the collection button takes over
+ nb.onclick=()=>show(idx+1);
+ st.onpointerdown=e=>{dn={x:e.clientX,y:e.clientY,t:performance.now(),el:e.target}};
+ st.onpointerup=e=>{if(!dn)return;const d=dn,dx=e.clientX-d.x,dy=e.clientY-d.y;dn=null;
+  if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.3)show(idx+(dx<0?1:-1));
+  else if(Math.abs(dx)<12&&Math.abs(dy)<12&&performance.now()-d.t<600&&d.el.closest('.tsl'))zoom(d.el.closest('.tin')?1:0)};
+ st.onpointercancel=()=>{dn=null};
+ Promise.race([Promise.all(L.flatMap(it=>[it.bad?it:picInfo(it),it.p2?picInfo(it.p2):0])),new Promise(r=>setTimeout(r,2600))]).then(()=>{if(!ok())return;
+  L.forEach((it,i)=>{const b=document.createElement('button');b.type='button';b.className='tdot';b.style.setProperty('--c',PAL[i%6]);b.setAttribute('aria-label',`Gift ${i+1}: ${it.name}`);b.onclick=()=>show(i);dots.appendChild(b)});
+  p23Nav=d=>show(idx+d);show(0)})};
+
+// ---- p26: the whole collection, laid out like a flat-lay; tap one = full screen ----
+init[26]=()=>{const t=TR(),gr=$('#cgrid'),g=$('#g26'),L=GIFTS(),N=L.length,cols=N<=1?1:N<=6?2:3,rot=[-2.2,1.6,1.2,-1.8,1.9,-1.3,-1.5,2,1.1],dy=[0,6,-4,3,-3,5,2,-5,0];
+ words($('#t26'),t.collectionTitle||'Your little art collection.',.1);
+ words($('#s26'),t.collectionText||'A little something for all the beautiful things you have yet to create.',.8,.035);
+ g.textContent=t.collectionBtn||'One last thing';g.classList.remove('on');nextPress(g,26,24);
+ gr.style.setProperty('--cols',cols);gr.classList.toggle('three',cols===3);gr.innerHTML='';
+ L.forEach((it,i)=>{const b=document.createElement('button'),pic=document.createElement('span'),name=document.createElement('span');b.type='button';b.className='cg';b.setAttribute('aria-label',it.name);
+  b.style.setProperty('--i',i);b.style.setProperty('--rot',rot[i%9]+'deg');b.style.setProperty('--dy',dy[i%9]+'px');pic.className='cpic';name.className='cname';name.textContent=it.name;
+  if(it.bad)pic.appendChild(giftMissing(it));else{const im=picImg(it);im.alt=it.alt;pic.appendChild(im)}
+  b.append(pic,name);gr.appendChild(b);
+  b.onclick=()=>{if(cur!==26||it.bad)return;const V=giftViews(L),thumb=k=>V[k]&&!V[k].second?gr.children[V[k].i].querySelector('img'):null,j=V.indexOf(it);LB.open(V,j,thumb(j),thumb)}});
+ // every card hugs its own photo's shape inside its grid cell (no empty bands)
+ const fit=()=>{if(cur!==26)return;const cs=getComputedStyle(gr),gap=parseFloat(cs.rowGap)||12,rows=Math.ceil(N/cols),cell=(gr.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-gap*(rows-1))/rows;
+  L.forEach((it,i)=>{const b=gr.children[i];if(!b||!it.w)return;const pic=b.firstChild,name=b.lastChild,extra=b.offsetHeight-pic.offsetHeight;
+   b.style.alignSelf='center';b.style.height=Math.round(Math.min(cell,pic.offsetWidth*it.h/it.w+extra))+'px'})};
+ Promise.all(L.map(it=>it.bad?it:picInfo(it))).then(fit);
+ L.forEach(it=>{if(it.p2)picInfo(it.p2)});
+ if(started)later(()=>{if(cur===26)SFX.chime()},700);
+ later(()=>{if(cur===26)g.classList.add('on')},RM?300:1500)};
+
+// ---- p24: Happy Birthday. Title rises word by word, florals bloom, the message card, a written signature; then the end card offers Start again ----
+init[24]=()=>{const t=TR(),msg=$('#fm24'),sub=$('#fsub24'),wt=$('#fw24'),sg=$('#fs24'),fa=$('#fa24');
+ words($('#fh24'),String(t.finalHead||'Happy Birthday, My Love.').replace('{name}',C.name||''),.35,.22);
+ sub.textContent=t.finalSub||'May your days always be filled with colours, happiness, endless creativity, and beautiful little moments.';sub.classList.add('rv');rest(sub,1.6);
  const lines=(Array.isArray(t.finalMessage)?t.finalMessage:[t.finalMessage]).map(s=>String(s||'').trim()).filter(Boolean);if(!lines.length)lines.push('Add your final message here.');
  msg.innerHTML='';msg.scrollTop=0;let d=3;lines.forEach(s=>{const p=document.createElement('p');p.className='rv';p.textContent=s;rest(p,d);d+=1.05;msg.appendChild(p)});
- const wt=$('#fw24'),sg=$('#fs24');wt.textContent=t.finalWith||'with all my love,';wt.classList.add('rv');rest(wt,d);d+=.6;sg.textContent=t.finalSign||C.from||'';rest(sg,d);
+ wt.textContent=t.finalWith||'With all my love.';wt.classList.add('rv');rest(wt,d);d+=.6;sg.textContent=t.finalSign||C.from||'';rest(sg,d);
  fa.textContent=t.finalAgain||'Start again';fa.classList.remove('show');
- // timeline: card .1s, greeting .7s, name 1.5s, flourish 2.5s, message from 3s (1.05s apart), "with all my love", signature writes in (1.7s), then the end card
- // a long message scrolls inside the card: it follows the lines as they appear (until she touches it) and fades at the bottom while there is more
+ // a long message scrolls inside the card: it follows the lines as they appear (until she touches it) and fades at the edge where there is more
  let touched=0;const more=()=>{msg.classList.toggle('more',msg.scrollTop+msg.clientHeight<msg.scrollHeight-4);msg.classList.toggle('up',msg.scrollTop>4)};
  msg.onscroll=more;msg.onpointerdown=msg.ontouchstart=msg.onwheel=()=>{touched=1};later(more,60);
  [...msg.children].forEach(p=>later(()=>{const y=p.offsetTop+p.offsetHeight-msg.clientHeight+14;if(cur===24&&!touched&&y>msg.scrollTop)msg.scrollTo({top:y,behavior:RM?'auto':'smooth'})},parseFloat(p.style.getPropertyValue('--d'))*1000));
  later(()=>{if(cur===24&&started)SFX.chime()},900);
+ if(!RM)later(()=>{if(cur===24)burst(innerWidth/2,innerHeight*.2,46)},1100);
  if(started&&!RM){later(()=>{if(cur===24)SFX.scribble()},(d+.1)*1000);later(()=>{if(cur===24)SFX.sign()},(d+1.75)*1000)}
- later(()=>{if(cur===24)fa.classList.add('show')},(d+(RM?.4:2.2))*1000)};
+ later(()=>{if(cur===24)fa.classList.add('show')},(d+(RM?.4:1.2))*1000)};
 
 // ===== no zoom at all (owner: double tap zoomed the page on his iPhone) =====
 // iOS Safari ignores user-scalable=no / maximum-scale. WebKit skips double-tap zoom ONLY for touch-action:none (style.css sets that on every page that does

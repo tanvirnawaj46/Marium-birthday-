@@ -121,12 +121,14 @@ window.CONFIG = {
   // gift3d: true = intro page-e 3D gift (ghurano jay, tap korle dhakna othe). false = shadharon chhobi (shob phone-e shohoj). Dhimi/purano phone-e ta nijei chhobi hoye jay
   gift3d: true,
 
-  // ======================= SHESHER GIFT: painting treasure box (step 13-16, shobar shesh-e) =======================
-  // Ei 4 ta page ashe: (1) "Wait... one more surprise" (2) 3D treasure box, tap korle khule (3) tomar gift-er picture ekta ekta kore (4) final message + signature.
-  // PICTURE kothay bosabe: assets/treasure/ folder-e 01.jpg, 02.jpg, 03.jpg, 04.jpg, 05.jpg NAAME rakho (same naam = placeholder replace hoye jabe, code bodlate hobe na).
-  //   4 ta dile 4 ta dekhabe, 5 ta dile 5 ta (photos list-er obdhi, jotogulo file ache). jpg/png/webp shob cholbe. Jekono shape-er photo cholbe (lomba, chaowra, selfie) - kichu kete jabe na.
-  //   Boro (4-5 MB) photo hole phone slow hote pare: 1600px lomba pashe chhoto kore dao.
-  // LEKHA kothay bosabe: nicher treasure:{...}-er bhitore. Proti line-er "..." er moddhe jeta ache setar jaygay nijer lekha likho. (Shudhu "..." er bhitore bodlao, baki jaygay na.)
+  // ======================= SHESHER GIFT: tomar art gift-er onushthan (shobar shesh-e) =======================
+  // Page gula: (1) "Wait... one more surprise" (2) 3D treasure box, tap korle khule (3) art studio (brush stroke) (4) gift ekta ekta kore (5) shob gift ekshathe (6) Happy Birthday.
+  // PICTURE bosano (khub shohoj): assets/treasure/ folder-e niche-r "photo" naam-ei tomar picture rakho (acrylic.jpg, brush.jpg, knife.jpg, gloss.jpg ...). Same naam dile
+  //   "Add your photo" wala chhobi-ta replace hoye jabe, code bodlate hobe na. jpg / jpeg / png / webp shob cholbe, jekono shape (lomba, chaowra, selfie) - packaging/label kichu kete jabe na.
+  //   Boro (4-5 MB) photo hole phone slow hote pare: 1600px lomba pashe chhoto kore dao (squoosh.app ba phone-er resize).
+  // GIFT LIST (gifts): je order-e likha, shei order-e dekhabe. show:false = lukano (kena na hole ba picture na thakle). Kinle show:true koro.
+  //   Notun gift: ekta line copy kore id/name/photo/text bodlao. Ek gift-er 2nd picture thakle photo2:"assets/treasure/brush2.jpg" dao.
+  // LEKHA: nicher treasure:{...}-er "..." er bhitore nijer lekha bosao (baki jaygay haat dio na).
   treasure:{
     nextTitle: "One more surprise",       // p18 (stars)-er niche "Up next" card-e ei naam dekhay
     introHead: "Wait…",                          // page 1: boro lekha
@@ -134,21 +136,33 @@ window.CONFIG = {
     introBtn: "Show me",                        // page 1: button
     boxTitle: "Your treasure box",                    // page 2: upore likha
     boxHint: "tap the box to open it",                // page 2: box-er niche chhoto lekha
-    revealTitle: "Your little art studio",   // page 3: upore likha
-    // page 3: proti picture-er file (src) + niche hater lekha caption (cap). Caption na chaile cap: "" . pos = photo-r kon ongsho majhkhane ("50% 30%").
-    photos: [
-      {src:"assets/treasure/01.jpg", cap:"Acrylic paints"},
-      {src:"assets/treasure/02.jpg", cap:"Brushes"},
-      {src:"assets/treasure/03.jpg", cap:"Canvas and paper"},
-      {src:"assets/treasure/04.jpg", cap:"A palette of your own"},
-      {src:"assets/treasure/05.jpg", cap:"And a few little extras"}
+    studioTitle: "A little world of colours, just for you.",   // page 3 (art studio): boro lekha
+    studioText: "Because every beautiful idea deserves the chance to come to life.",   // page 3: chhoto lekha
+    studioBtn: "Show me my gifts",                    // page 3: button
+    giftCount: "Gift {n} of {m}",                     // page 4: upore ({n} = koto number, {m} = mot koto)
+    nextGift: "Next gift",                            // page 4: button
+    lastGift: "See the whole collection",             // page 4: shesh gift-er pore button
+    gifts: [
+      {id:"acrylic",  name:"Mont Marte Acrylic Paint Collection", photo:"assets/treasure/acrylic.jpg",  text:"Every colour holds a new possibility."},
+      {id:"brush",    name:"Keep Smiling Artist Brush",           photo:"assets/treasure/brush.jpg",    text:"For every stroke that makes you smile."},
+      {id:"knife",    name:"Palette Knife",                       photo:"assets/treasure/knife.jpg",    text:"For bold textures and brave little experiments."},
+      {id:"gloss",    name:"Gloss Medium",                        photo:"assets/treasure/gloss.jpg",    text:"A little shine for the things you make."},
+      // --- nicher gula optional: kinle ar picture dile show:true kore dao ---
+      {id:"palette",  name:"Mixing Palette",                      photo:"assets/treasure/palette.jpg",  text:"A place for every shade to meet.",        show:false},
+      {id:"washer",   name:"Mont Marte Plastic Brush Washer",     photo:"assets/treasure/washer.jpg",   text:"So every colour can start fresh.",        show:false},
+      {id:"varnish",  name:"Mont Marte Gloss Acrylic Varnish 250 ml", photo:"assets/treasure/varnish.jpg", text:"To keep your favourite pieces glowing.", show:false},
+      {id:"canvas",   name:"Canvas",                              photo:"assets/treasure/canvas.jpg",   text:"A blank space waiting just for you.",     show:false},
+      {id:"notebook", name:"Sketch Notebook",                     photo:"assets/treasure/notebook.jpg", text:"For sketches, ideas and little daydreams.", show:false}
     ],
-    revealNext: "One last thing ›",               // page 3: shesh picture-er pore button
-    finalHead: "Happy Birthday",                      // page 4: chhoto hater lekha (nam-er upore). Nam ashbe upore-er `name` theke
-    finalMessage: ["Add your final message here."],   // page 4: tomar message. Proti "..." ekta line/anuchchhed, ekta ekta kore fade hoye ashe. Beshi lekha: ["line 1", "line 2", "line 3"]
-    finalWith: "with all my love,",                   // page 4: signature-er upore
-    finalSign: "",                                    // page 4: signature (hater likhar moto boro). Khali "" dile upore-er `from` naam ashbe
-    finalAgain: "Start again"                  // page 4: shesh button (memory book-e fire jay)
+    collectionTitle: "Your little art collection.",   // page 5: boro lekha
+    collectionText: "A little something for all the beautiful things you have yet to create.",   // page 5: chhoto lekha
+    collectionBtn: "One last thing",                  // page 5: button
+    finalHead: "Happy Birthday, My Love.",            // page 6: boro animated title. {name} likhle oikhane upore-er `name` bosbe: "Happy Birthday, {name}."
+    finalSub: "May your days always be filled with colours, happiness, endless creativity, and beautiful little moments.",
+    finalMessage: ["Add your final message here."],   // page 6: tomar message. Proti "..." ekta line/anuchchhed. Beshi lekha: ["line 1", "line 2", "line 3"]
+    finalWith: "With all my love.",                   // page 6: signature-er upore
+    finalSign: "",                                    // page 6: signature (hater likhar moto). Khali "" dile upore-er `from` naam ashbe
+    finalAgain: "Start again"                  // page 6: shesh button (memory book-e fire jay)
   },
 
   // ---- LETTER ----

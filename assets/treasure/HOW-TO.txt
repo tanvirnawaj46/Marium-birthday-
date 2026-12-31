@@ -1,13 +1,32 @@
 TOMAR GIFT-ER PICTURE KOTHAY BOSABE
 ===================================
-1) Picture: ei folder-e (assets/treasure/) 01.jpg, 02.jpg, 03.jpg, 04.jpg, 05.jpg NAAME rakho.
-   - Ekhon ekhane placeholder ('Your gift photo 01') ache. Same naam-e tomar picture dile oita replace hoye jabe, code bodlate hobe na.
-   - 4 ta picture dile 4 ta dekhabe, 5 ta dile 5 ta. (File jotogulo thakbe totogulo.)
-   - jpg / jpeg / png / webp shob cholbe. Jekono shape (lomba, chaowra, selfie, square), kata jabe na.
+1) Picture: ei folder-e (assets/treasure/) nicher naam-ei tomar picture rakho. Same naam dile "Add your photo" wala chhobi replace hoye jabe, code bodlate hobe na.
+
+     acrylic.jpg   = Mont Marte Acrylic Paint Collection
+     brush.jpg     = Keep Smiling Artist Brush
+     knife.jpg     = Palette Knife
+     gloss.jpg     = Gloss Medium
+     -- optional (config.js-e show:true korle tobei dekhay) --
+     palette.jpg   = Mixing Palette
+     washer.jpg    = Mont Marte Plastic Brush Washer
+     varnish.jpg   = Mont Marte Gloss Acrylic Varnish 250 ml
+     canvas.jpg    = Canvas
+     notebook.jpg  = Sketch Notebook
+
+   - jpg / jpeg / png / webp shob cholbe (file-er naam same rakho, jemon acrylic.png).
+   - Jekono shape (lomba, chaowra, square): picture puro dekhay, packaging ba label kata jay na.
    - Boro (4-5 MB) hole phone slow hote pare: 1600px lomba pashe chhoto kore dao (phone-er resize ba squoosh.app).
 
-2) Lekha (intro, caption, final message, signature): config.js-e 'treasure' block (SHESHER GIFT lekha ache). Seekhane ... er moddhe nijer lekha bosao:
-   introHead / introText   -> prothom page ("Wait... I have one more special surprise for you!")
-   boxTitle / boxHint      -> 3D box page
-   revealTitle + photos[].cap -> picture-er page (proti picture-er niche hater lekha caption)
-   finalMessage / finalWith / finalSign -> shesh page-er message ar signature
+2) Gift-er naam, chhoto lekha, order, kon-ta dekhabe: config.js -> treasure -> gifts
+     - je order-e likha, shei order-e ashe
+     - show:false = lukano. Kinle show:true koro.
+     - notun gift: ekta line copy kore id, name, photo, text bodlao
+     - ek gift-er 2nd picture: photo2:"assets/treasure/brush2.jpg"
+
+3) Onno lekha (config.js -> treasure):
+     introHead / introText / introBtn   -> "Wait..." page
+     boxTitle / boxHint                 -> 3D box page
+     studioTitle / studioText           -> art studio page
+     nextGift / lastGift                -> gift page-er button
+     collectionTitle / collectionText   -> shob gift ekshathe page
+     finalHead / finalSub / finalMessage / finalWith / finalSign -> Happy Birthday page
