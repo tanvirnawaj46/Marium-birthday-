@@ -1402,3 +1402,35 @@ html,body{font-family:var(--f-ui)}
 #p4 .glow,#p5 h1,#p5 .glow,#p5 .big{color:var(--wood);text-shadow:none}
 #p4 .gold,#p5 .gold{background:none;-webkit-text-fill-color:var(--wood);color:var(--wood);filter:none;animation:none}
 #p5 #wish{background:#fffaf7;box-shadow:var(--lg-drop)}
+
+/* ---- Job 21 S3: the secret invitation (blush envelope, champagne wax seal) + the letter on ivory stationery ---- */
+:root{--paper:var(--grain),linear-gradient(175deg,#fffdf9,#fbf4ea)}
+#p8 .top{max-width:12em}
+#p8 .ev{margin-top:7vh}
+#p8 .cap{display:block;background:none;border:0;box-shadow:none;padding:0;max-width:19em;font:italic 500 clamp(1.18rem,5.3vw,1.42rem)/1.42 var(--f-disp);color:var(--sink);text-wrap:balance}
+.e-shadow{background:radial-gradient(#713b4a66,#713b4a00 70%);filter:none}
+.e-back{background:linear-gradient(165deg,#e9bcc6,#d79aaa);box-shadow:0 26px 34px -18px #713b4a99,inset 0 24px 28px #713b4a2b}
+.e-pocket .pl{background:var(--grain),linear-gradient(100deg,#f9e6e9,#f2d5dc)}
+.e-pocket .pr{background:var(--grain),linear-gradient(260deg,#f3d9df,#eac3cc)}
+.e-pocket .pb{background:var(--grain),linear-gradient(#fbecee,#f3d6dd)}
+.fo{background:var(--grain),linear-gradient(#f9e5e8,#efcdd5)}
+.fi{background:var(--grain),linear-gradient(#d99aaa,#e9bcc6)}
+.fw{filter:drop-shadow(0 3px 3px #713b4a33)}
+.e-cr{opacity:.9}
+.e-to{font:400 clamp(1.45rem,6.4vw,1.85rem)/1 var(--f-script);color:var(--wood)}
+.e-stamp{background:#fffaf6;border:1px solid var(--champ);box-shadow:inset 0 0 0 3px #fffaf6,inset 0 0 0 4px #c6a26b80;color:var(--dusty)}
+.e-seal:before{box-shadow:0 5px 10px #713b4a73}
+.e-seal s{background:radial-gradient(circle at 35% 30%,#f7e6bd,#c6a26b 55%,#94713f);box-shadow:inset 0 -3px 6px #5c431c80,inset 0 2px 4px #fff8}
+.e-seal s:after{border-color:#fff6dc99}
+.e-seal b{color:#6d4d1f;text-shadow:0 1px 0 #fbeec9}
+.sh:before{box-shadow:0 22px 44px -18px #713b4a80}
+.pm{box-shadow:0 10px 22px #713b4a38}
+.orn{color:var(--champ)}
+.sglow{background:radial-gradient(#fdeccbcc,#f2d5dc66 34%,#0000 68%)}
+.pg.opening .gnext,.pg.opening .cap{opacity:0;transition:opacity .45s}
+#p10 #letter,#letter{color:var(--sink);border-radius:6px;box-shadow:0 26px 40px -26px #713b4aa6,0 3px 8px #713b4a14,inset 0 0 0 1px #c6a26b80,inset 0 0 0 7px #fffdf9,inset 0 0 0 8px #c6a26b59;padding:1.7rem 1.6rem 3rem;font-style:italic;font-weight:500}
+#letter h3{font:400 clamp(2rem,9vw,2.5rem)/1.2 var(--f-script);font-style:normal;color:var(--wood);border-bottom:1px solid #c6a26b73}
+#lsign{font:400 clamp(1.8rem,8vw,2.2rem)/1.25 var(--f-script);font-style:normal;color:var(--wood)}
+@keyframes inkdry{from{color:#713b4a}to{color:#3c3032}}
+#ltxt .cr{background:linear-gradient(#c6a26b,#713b4a);box-shadow:0 0 8px #e8c98a}
+#letter.bn{font-style:normal;color:var(--sink)}

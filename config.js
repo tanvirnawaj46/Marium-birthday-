@@ -166,6 +166,9 @@ window.CONFIG = {
   },
 
   // ---- LETTER ----
+  // Invitation page (envelope) er lekha
+  invite: { title: "A little surprise, made with all my love.", text: "Something beautiful is waiting for you.", button: "Open your surprise" },
+  letterBtn: "There's something more...",   // chithir nicher button
   letter: "Add your letter here. Write everything you feel, in your own words. This is the letter that gets typed out on the envelope page.",   // <-- TOMAR CHITHI ekhane (joto boro khushi)
   // scrollNext: true = prottek page-e (jekhane "Keep going" ache) page-er kaj shesh hole niche ekta chhoto chevron mark ashbe; upore scroll korle
   // "UP NEXT" glass card (porer page-er naam + progress ring + button) uthe ashbe. false = ager moto shorashori Keep going button

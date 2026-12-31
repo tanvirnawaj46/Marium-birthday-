@@ -936,7 +936,8 @@ init[14]=()=>{
   function loop(){if(cur!==14)return;sweep();wlater(loop,7000)}
  }};
 // ---------- 8/9: envelope ----------
-init[8]=()=>{$('#h8').textContent=`One last thing, ${C.name}...`;$('#s8').textContent=`${C.from} wrote you a letter.`;
+init[8]=()=>{const iv=C.invite||{},go8=$('#g8');$('#h8').textContent=iv.title||'A little surprise, made with all my love.';$('#s8').textContent=iv.text||'Something beautiful is waiting for you.';
+ go8.textContent=iv.button||'Open your surprise';go8.classList.remove('on');later(()=>{if(cur===8)go8.classList.add('on')},RM?100:900);
  $$('#seal b').forEach(b=>b.textContent=C.name[0].toUpperCase());$('#mto').textContent=`For ${C.name} ♥`;
  const pg=$('#p8'),e=$('#env1');pg.classList.remove('opening');e.classList.remove('run');delete e.dataset.d;
  // measure where the real letter will be, so the paper lands exactly on it
@@ -946,7 +947,7 @@ init[8]=()=>{$('#h8').textContent=`One last thing, ${C.name}...`;$('#s8').textCo
   S.setProperty('--tx2',(lr.left+lw/2-cx).toFixed(1)+'px');S.setProperty('--ty2',(lr.top+lh/2-cy).toFixed(1)+'px');
   S.setProperty('--drop',(eh*.55).toFixed(0)+'px');pg.style.setProperty('--lcx',(lr.left+lw/2)+'px');pg.style.setProperty('--lcy',(lr.top+lh/2)+'px')};
  geo();
- e.onclick=()=>{if(e.dataset.d)return;e.dataset.d=1;startMusic();
+ e.onclick=go8.onclick=()=>{if(cur!==8||e.dataset.d)return;e.dataset.d=1;go8.classList.remove('on');startMusic();
   if(RM){go(nextOf(8));return}
   geo();pg.classList.add('opening');void e.offsetWidth;e.classList.add('run');
   const sr=$('#seal').getBoundingClientRect();SFX.seal();burst(sr.left+sr.width/2,sr.top+sr.height/2,28);
@@ -995,6 +996,7 @@ let vprime=Promise.resolve();
 function primeVideo(){const v=$('#vid');v.onplay=v.onpause=v.onended=null;if(v.dataset.s!==C.video){v.dataset.s=C.video;v.src=C.video;v.poster=C.videoPoster}
  v.muted=true;try{const p=v.play();vprime=p&&p.then?p.then(()=>{v.pause();try{v.currentTime=0}catch(e){}}).catch(()=>{}):Promise.resolve()}catch(e){vprime=Promise.resolve()}}
 $('#g10').addEventListener('click',primeVideo);
+$('#g10').textContent=C.letterBtn||'There\'s something more...'; // set at boot: the Up-next card copies this label
 init[11]=()=>{const v=$('#vid'),pl=$('#vplay'),g=$('#g11'),sk=$('#skip'),um=$('#unm');g.classList.remove('show');um.classList.remove('show');um.classList.add('hid');sk.style.display='';pl.style.display='none';
  if(v.dataset.s!==C.video){v.dataset.s=C.video;v.src=C.video;v.poster=C.videoPoster}v.controls=false;v.playsInline=true;
  const vf=$('#vf'),vpp=$('#vpp'),vpi=$('#vpr i'),vcs=$('#vcap span');
