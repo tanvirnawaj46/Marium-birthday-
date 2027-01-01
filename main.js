@@ -1,5 +1,7 @@
 const C=CONFIG,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// her own "calm motion" switch (top right): no floating petals / confetti, looping animations stand still. Remembered on this phone.
+let CALM=false;try{CALM=localStorage.getItem('calm')==='1'}catch(e){}
 // older iPhones (no dvh): keep --vh equal to the visible height
 if(!(window.CSS&&CSS.supports&&CSS.supports('height','1dvh'))){const sv=()=>document.documentElement.style.setProperty('--vh',innerHeight*.01+'px');sv();addEventListener('resize',sv);addEventListener('orientationchange',()=>setTimeout(sv,300))}
 // status-bar / address-bar tint follows each page's background (no stray bar colour)
@@ -137,8 +139,8 @@ $('#mus').onclick=e=>{e.stopPropagation();musOn=!musOn;$('#mus').textContent=mus
 const cv=$('#fx'),cx=cv.getContext('2d');let P=[],W,H;
 function rs(){W=innerWidth;H=innerHeight;const d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(W*d);cv.height=Math.round(H*d);cx.setTransform(d,0,0,d,0,0)}rs();let rt;const rsd=()=>{clearTimeout(rt);rt=setTimeout(()=>{if(Math.abs(innerWidth-W)>2||Math.abs(innerHeight-H)>140)rs()},200)};addEventListener('resize',rsd);addEventListener('orientationchange',()=>setTimeout(rs,300));
 const COL=['#c98291','#c6a26b','#ffffff','#f2d5dc','#e3b196','#a35466'];
-function burst(x,y,n=60,hearts=false){if(RM)n=15;for(let i=0;i<n;i++){const a=Math.random()*6.28,s=2+Math.random()*7;P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,g:.12,l:1,d:.014+Math.random()*.01,r:3+Math.random()*5,c:COL[i%6],h:hearts&&i%2==0})}kick()}
-function rain(n,hearts){for(let i=0;i<n;i++)P.push({x:Math.random()*W,y:-10,vx:Math.random()*2-1,vy:1+Math.random()*2.5,g:0,l:1,d:.003,r:4+Math.random()*4,c:COL[i%6],h:hearts,rect:!hearts});kick()}
+function burst(x,y,n=60,hearts=false){if(CALM)return;if(RM)n=15;for(let i=0;i<n;i++){const a=Math.random()*6.28,s=2+Math.random()*7;P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,g:.12,l:1,d:.014+Math.random()*.01,r:3+Math.random()*5,c:COL[i%6],h:hearts&&i%2==0})}kick()}
+function rain(n,hearts){if(CALM)return;for(let i=0;i<n;i++)P.push({x:Math.random()*W,y:-10,vx:Math.random()*2-1,vy:1+Math.random()*2.5,g:0,l:1,d:.003,r:4+Math.random()*4,c:COL[i%6],h:hearts,rect:!hearts});kick()}
 let rainOn=null;
 function heartPath(x,y,r){const a=(x+y)*.03,c=Math.cos(a)*r,n=Math.sin(a)*r;cx.beginPath();cx.moveTo(x-c,y-n);cx.quadraticCurveTo(x+n*1.1,y-c*1.1,x+c,y+n);cx.quadraticCurveTo(x-n*.5,y+c*.5,x-c,y-n);cx.fill()} // a falling petal (the spec: petals, not hearts)
 // the particle loop only runs while there is something to draw: a rAF loop that never stops forces a style recalc of every running CSS animation each frame
@@ -177,6 +179,12 @@ const FLT={
    s.style.cssText=`left:${R(2,94).toFixed(1)}%;${m==='bob'?`top:${R(4,92).toFixed(1)}%;`:''}--z:${R(17,36).toFixed(0)}px;--t:${T.toFixed(1)}s;--w:${R(2.5,5).toFixed(1)}s;--dl:-${R(0,T).toFixed(1)}s;--dx:${R(-40,40).toFixed(0)}px;--op:${R(.6,.92).toFixed(2)}`;L.append(s)}
   pg.prepend(L)})})();
 // ---------- navigation ----------
+// calm motion: freeze every looping animation (one-shot entrances still play, so nothing stays invisible)
+function calmSweep(){if(!CALM)return;document.getAnimations().forEach(a=>{if(a.playState==='running'&&isInf(a)){a._cm=1;a.pause()}})}
+function calmSet(on){CALM=on;try{localStorage.setItem('calm',on?'1':'0')}catch(e){}ROOT.classList.toggle('calm',on);$('#calm').setAttribute('aria-pressed',on);$('#calm').textContent=on?'✧':'✦';
+ if(on){P.length=0;dirty=true;kick();calmSweep()}else document.getAnimations().forEach(a=>{if(a._cm){a._cm=0;a.play()}})}
+setTimeout(()=>calmSet(CALM),0);$('#calm').onclick=()=>calmSet(!CALM);
+setInterval(calmSweep,450); // pages add their own loops while they play
 /* Job 18: memory book (memories.html) is the opening, then this journey */
 // journey: memory book -> 2 wish+voice -> 4 cake -> 5 candle -> 19 music box -> 16 love meter -> 17 garden -> 20 jar -> 8 envelope -> 10 letter -> 11 video -> 18 stars -> 21 "Wait..." -> 22 3D treasure box -> 25 art studio -> 23 one gift at a time -> 26 the whole collection -> 24 happy birthday (the end).
 const FLOW=[3,2,4,5,19,16,17,20,8,10,11,18,21,22,25,23,26,24];
@@ -554,16 +562,16 @@ init[3]=()=>{const p3=$('#p3');p3.classList.remove('in');void p3.offsetWidth;p3.
 // ---------- cake ----------
 const dripsRow=(y,xs,hs,d)=>xs.map((x,i)=>`<rect class="dr" style="animation-delay:${d+i*.12}s" x="${x}" y="${y}" width="9" height="${hs[i]}" rx="4.5" fill="#fff"/>`).join('');
 const cakeSVG=(c)=>`<svg class="cake${c?' static':''}" viewBox="0 0 260 210"><defs>
-<linearGradient id="a${c}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9a8d4"/><stop offset="1" stop-color="#e8559a"/></linearGradient>
-<linearGradient id="b${c}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbcfe8"/><stop offset="1" stop-color="#f08cbc"/></linearGradient></defs>
-<ellipse cx="130" cy="197" rx="122" ry="9" fill="#fdf2f8" opacity=".95"/>
+<linearGradient id="a${c}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6b9c3"/><stop offset="1" stop-color="#c98291"/></linearGradient>
+<linearGradient id="b${c}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2d5dc"/><stop offset="1" stop-color="#d9a0ad"/></linearGradient></defs>
+<ellipse cx="130" cy="197" rx="122" ry="9" fill="#fff8f4" opacity=".95"/>
 <g class="l" style="animation-delay:.2s"><rect x="28" y="144" width="204" height="52" rx="10" fill="url(#a${c})"/><rect x="28" y="162" width="204" height="5" fill="#fff" opacity=".18"/><rect x="28" y="180" width="204" height="5" fill="#fff" opacity=".18"/><circle cx="52" cy="174" r="3" fill="#fde68a"/><circle cx="98" cy="188" r="3" fill="#a5f3fc"/><circle cx="150" cy="172" r="3" fill="#fde68a"/><circle cx="200" cy="186" r="3" fill="#c4b5fd"/></g>
 <g class="l" style="animation-delay:1s"><rect x="50" y="102" width="160" height="46" rx="10" fill="url(#b${c})"/><rect x="50" y="120" width="160" height="5" fill="#fff" opacity=".25"/><circle cx="78" cy="132" r="3" fill="#fff"/><circle cx="130" cy="138" r="3" fill="#fde68a"/><circle cx="180" cy="130" r="3" fill="#fff"/></g>
 <g class="l" style="animation-delay:1.8s"><rect x="72" y="66" width="116" height="42" rx="10" fill="url(#a${c})"/><rect x="72" y="86" width="116" height="5" fill="#fff" opacity=".2"/></g>
 <g class="ic" style="animation-delay:2.6s"><rect x="26" y="140" width="208" height="12" rx="6" fill="#fff"/><rect x="48" y="98" width="164" height="12" rx="6" fill="#fff"/><rect x="70" y="62" width="120" height="12" rx="6" fill="#fff"/></g>
 ${dripsRow(148,[40,82,125,168,205],[16,10,22,12,18],2.9)}${dripsRow(106,[62,100,140,185],[14,20,12,18],3.1)}${dripsRow(70,[80,112,150,172],[16,10,20,12],3.3)}
-<g class="pop" style="animation-delay:3.7s"><circle cx="96" cy="58" r="7" fill="#e11d48"/><circle cx="164" cy="58" r="7" fill="#e11d48"/><path d="M96 51q3-8 8-9M164 51q-3-8-8-9" stroke="#4d7c0f" stroke-width="2" fill="none"/></g>
-${c?`<rect x="124" y="22" width="12" height="42" rx="3" fill="#fff"/><path d="M124 32l12-5M124 42l12-5M124 52l12-5" stroke="#f472b6" stroke-width="3"/>
+<g class="pop" style="animation-delay:3.7s"><circle cx="96" cy="58" r="7" fill="#a35466"/><circle cx="164" cy="58" r="7" fill="#a35466"/><path d="M96 51q3-8 8-9M164 51q-3-8-8-9" stroke="#4d7c0f" stroke-width="2" fill="none"/></g>
+${c?`<rect x="124" y="22" width="12" height="42" rx="3" fill="#fff"/><path d="M124 32l12-5M124 42l12-5M124 52l12-5" stroke="#c98291" stroke-width="3"/>
 <circle class="chit" cx="130" cy="20" r="38" fill="#0000"/><g class="fl"><path class="flame" d="M130 0c11 11 7 21 0 21s-11-10 0-21z" fill="#ffb347"/><path class="flame" d="M130 8c5 5 3 11 0 11s-5-6 0-11z" fill="#fff6c8"/></g>
 ${[[40,40,0],[220,30,.4],[24,110,.8],[238,96,.2],[60,8,1],[200,6,.6]].map(([x,y,d])=>`<path class="spk" style="animation-delay:${d}s" d="M${x} ${y-8}l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#fde68a"/>`).join('')}`:''}</svg>`;
 let tapOk=false;
@@ -1039,6 +1047,7 @@ init[19]=()=>{const p=$('#p19'),bx=$('#mbx'),ball=$('#mbb'),nt=$('#mbn'),lyr=$('
   bx.animate([{transform:'scale(1)'},{transform:'scale(.975)'},{transform:'scale(1)'}],{duration:220,easing:'ease-out'});
   lyr.textContent=syl.slice(lineOf(k),k+1).join('');bar.style.transform='scaleX('+((k+1)/T)+')';if(k===T-1)finish()};
  bx.onpointerdown=e=>{if(auto||fin)return;hand.style.display='none';hint.textContent='';note(i++)};
+ bx.tabIndex=0;bx.setAttribute('role','button');bx.setAttribute('aria-label','Music box: press Enter for the next note');bx.onkeydown=e=>{if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();bx.onpointerdown(e)};
  pl.onclick=()=>{if(auto)return;auto=true;fin=false;i=0;end.classList.remove('in');lyr.textContent='';bar.style.transform='scaleX(0)';hand.style.display='none';hint.textContent='';pl.classList.add('hid');pl.classList.remove('show');
   let t=350;MEL.forEach((n,k)=>{later(()=>{if(auto)note(k)},t);t+=n[1]*500})};
  later(()=>{g.classList.remove('hid');g.classList.add('show')},60000);
@@ -1066,6 +1075,8 @@ init[16]=()=>{const w=$('#lmw'),t=$('#lmt'),f=$('#lmf'),th=$('#lmth'),hr=$('#lmh
  w.onpointerdown=e=>{if(phase)return;e.preventDefault();down=true;try{w.setPointerCapture(e.pointerId)}catch(_){}move(e)};
  w.onpointermove=e=>{if(down&&!phase)move(e)};
  w.onpointerup=w.onpointercancel=()=>{down=false};
+ w.tabIndex=0;w.setAttribute('role','slider');w.setAttribute('aria-label','Love meter (arrow keys)');w.setAttribute('aria-valuenow',0);
+ w.onkeydown=e=>{const d=e.key==='ArrowRight'||e.key==='ArrowUp'?10:e.key==='ArrowLeft'||e.key==='ArrowDown'?-10:0;if(!d||phase)return;e.preventDefault();v=Math.max(0,Math.min(100,v+d));setNum(Math.round(v)+'%');paint();hint.textContent='';w.setAttribute('aria-valuenow',v);SFX.star(Math.floor(v/7.2));if(v>=99.5)overflow()};
  // part 2: my turn
  b2.onclick=()=>{if(phase!==1)return;phase=2;gen++;hide(b2);th.classList.remove('wig');t.classList.remove('shk');hr.classList.remove('shake');
   v=0;paint();setNum('0%');say(Q2);const my=++gen;
@@ -1076,15 +1087,15 @@ init[16]=()=>{const w=$('#lmw'),t=$('#lmt'),f=$('#lmf'),th=$('#lmth'),hr=$('#lmh
  g.onclick=()=>go(nextOf(16))};
 // ---------- p17: garden (one flower for every year) ----------
 const GB=[
- ()=>'<path d="M10 11C8 26 14 38 24 41C18 30 15 20 10 11Z" fill="#e8409a"/><path d="M38 11C40 26 34 38 24 41C30 30 33 20 38 11Z" fill="#cf2a86"/><path d="M24 5C13 12 12 29 24 41C36 29 35 12 24 5Z" fill="#ff7db8"/><path d="M24 10C20 17 20 26 24 33" fill="none" stroke="#ffd0e6" stroke-width="2" stroke-linecap="round" opacity=".85"/>',
- ()=>{let s='';for(let a=0;a<360;a+=30)s+=`<ellipse cx="24" cy="9.5" rx="3.7" ry="8" transform="rotate(${a} 24 24)" fill="#fff" stroke="#f3b6d8" stroke-width=".8"/>`;return s+'<circle cx="24" cy="24" r="6" fill="#ffc83d"/><circle cx="24" cy="24" r="3.2" fill="#ff9a1f"/>'},
- ()=>{let s='';for(let a=0;a<360;a+=45)s+=`<circle cx="24" cy="9.5" r="6.2" transform="rotate(${a} 24 24)" fill="#ff9cc4"/>`;return s+'<circle cx="24" cy="24" r="15" fill="#ff80b1" stroke="#f0589a" stroke-width="1"/><circle cx="24" cy="24" r="10.5" fill="#ff5f9f" stroke="#e03f89" stroke-width="1"/><path d="M24 15C31 16 33 23 28.5 27C24 30.5 18.5 27.5 19.5 23C20.5 19.5 25 19 26.5 21.5" fill="none" stroke="#c42a76" stroke-width="1.6" stroke-linecap="round"/><circle cx="24" cy="24" r="2.6" fill="#c42a76"/>'},
- ()=>{let s='';const c=['#a073e6','#8a58d4','#b693ee'];for(let i=0;i<10;i++){const y=42-i*4,r=4.4-i*.3;[-1,1].forEach((d,j)=>{s+=`<circle cx="${24+d*(3+(i%2)*1.2)}" cy="${(y+(j?1.8:0)).toFixed(1)}" r="${r.toFixed(2)}" fill="${c[(i+j)%3]}"/>`})}return s+'<circle cx="24" cy="4.5" r="2.4" fill="#b693ee"/>'},
- ()=>{let s='';for(let a=0;a<360;a+=45)s+=`<ellipse cx="24" cy="11" rx="6.4" ry="10.5" transform="rotate(${a} 24 24)" fill="#ff8f78"/>`;for(let a=22.5;a<360;a+=45)s+=`<ellipse cx="24" cy="13" rx="3.6" ry="7.5" transform="rotate(${a} 24 24)" fill="#ffb09b"/>`;return s+'<circle cx="24" cy="24" r="5" fill="#ffcf3f"/><circle cx="24" cy="24" r="2.4" fill="#f59a1b"/>'},
- ()=>{let s='';for(let a=0;a<360;a+=60)s+=`<g transform="translate(24 24) rotate(${a})"><path d="M0 0C-4-3-12-10-9-17C-6-23 0-19 0-15C0-19 6-23 9-17C12-10 4-3 0 0Z" fill="${a%120?'#ff8fbe':'#ff6fa8'}"/></g>`;return s+'<circle cx="24" cy="24" r="4.5" fill="#ffd45a"/><circle cx="24" cy="24" r="2" fill="#ff9a1f"/>'}];
+ ()=>'<path d="M10 11C8 26 14 38 24 41C18 30 15 20 10 11Z" fill="#b96a7d"/><path d="M38 11C40 26 34 38 24 41C30 30 33 20 38 11Z" fill="#9c5064"/><path d="M24 5C13 12 12 29 24 41C36 29 35 12 24 5Z" fill="#d38a9b"/><path d="M24 10C20 17 20 26 24 33" fill="none" stroke="#f6e0e4" stroke-width="2" stroke-linecap="round" opacity=".85"/>',
+ ()=>{let s='';for(let a=0;a<360;a+=30)s+=`<ellipse cx="24" cy="9.5" rx="3.7" ry="8" transform="rotate(${a} 24 24)" fill="#fff" stroke="#e6c3cb" stroke-width=".8"/>`;return s+'<circle cx="24" cy="24" r="6" fill="#d9b56a"/><circle cx="24" cy="24" r="3.2" fill="#b98f4e"/>'},
+ ()=>{let s='';for(let a=0;a<360;a+=45)s+=`<circle cx="24" cy="9.5" r="6.2" transform="rotate(${a} 24 24)" fill="#e6b0bc"/>`;return s+'<circle cx="24" cy="24" r="15" fill="#d68e9e" stroke="#bc6f81" stroke-width="1"/><circle cx="24" cy="24" r="10.5" fill="#c57585" stroke="#a85a6d" stroke-width="1"/><path d="M24 15C31 16 33 23 28.5 27C24 30.5 18.5 27.5 19.5 23C20.5 19.5 25 19 26.5 21.5" fill="none" stroke="#8f4254" stroke-width="1.6" stroke-linecap="round"/><circle cx="24" cy="24" r="2.6" fill="#8f4254"/>'},
+ ()=>{let s='';const c=['#a98ba8','#8e6f91','#c3a9c2'];for(let i=0;i<10;i++){const y=42-i*4,r=4.4-i*.3;[-1,1].forEach((d,j)=>{s+=`<circle cx="${24+d*(3+(i%2)*1.2)}" cy="${(y+(j?1.8:0)).toFixed(1)}" r="${r.toFixed(2)}" fill="${c[(i+j)%3]}"/>`})}return s+'<circle cx="24" cy="4.5" r="2.4" fill="#c3a9c2"/>'},
+ ()=>{let s='';for(let a=0;a<360;a+=45)s+=`<ellipse cx="24" cy="11" rx="6.4" ry="10.5" transform="rotate(${a} 24 24)" fill="#dc9c86"/>`;for(let a=22.5;a<360;a+=45)s+=`<ellipse cx="24" cy="13" rx="3.6" ry="7.5" transform="rotate(${a} 24 24)" fill="#ebbba9"/>`;return s+'<circle cx="24" cy="24" r="5" fill="#d9b56a"/><circle cx="24" cy="24" r="2.4" fill="#b98f4e"/>'},
+ ()=>{let s='';for(let a=0;a<360;a+=60)s+=`<g transform="translate(24 24) rotate(${a})"><path d="M0 0C-4-3-12-10-9-17C-6-23 0-19 0-15C0-19 6-23 9-17C12-10 4-3 0 0Z" fill="${a%120?'#d99aa9':'#c98291'}"/></g>`;return s+'<circle cx="24" cy="24" r="4.5" fill="#e2c27d"/><circle cx="24" cy="24" r="2" fill="#b98f4e"/>'}];
 const mkFlower=(t,s,x,y,z,sw)=>{const e=document.createElement('div'),a=(Math.random()<.5?-1:1)*(2+Math.random()*3);e.className='fl';
  e.style.cssText=`--s:${s.toFixed(3)};--sw:${sw.toFixed(1)}s;--sd:-${(Math.random()*4).toFixed(2)}s;translate:${(x-30*s).toFixed(1)}px ${(y-120*s).toFixed(1)}px;z-index:${z}`;
- e.innerHTML=`<svg class="sm" viewBox="0 0 60 120"><path d="M30 119C${(30+a).toFixed(1)} 102 ${(30-a).toFixed(1)} 84 30 50" fill="none" stroke="url(#gstm)" stroke-width="3.2" stroke-linecap="round"/><path d="M30 99C21 98 14 91 12 84C21 84 28 90 30 99Z" fill="#7acf9d"/><path d="M30 87C39 86 46 79 48 72C39 72 32 78 30 87Z" fill="#62bb8b"/></svg><svg class="bm" viewBox="0 0 48 48">${GB[t]()}</svg>`;return e};
+ e.innerHTML=`<svg class="sm" viewBox="0 0 60 120"><path d="M30 119C${(30+a).toFixed(1)} 102 ${(30-a).toFixed(1)} 84 30 50" fill="none" stroke="url(#gstm)" stroke-width="3.2" stroke-linecap="round"/><path d="M30 99C21 98 14 91 12 84C21 84 28 90 30 99Z" fill="#a9bfa3"/><path d="M30 87C39 86 46 79 48 72C39 72 32 78 30 87Z" fill="#8fa98c"/></svg><svg class="bm" viewBox="0 0 48 48">${GB[t]()}</svg>`;return e};
 init[17]=()=>{const st=$('#gst'),fl=$('#gfl'),big=$('#gbig'),chip=$('#fcn'),hint=$('#gh17'),g=$('#g17'),dn=$('#gdn'),hand=$('#ghand'),p=$('#p17'),gw=$('#gw'),ring=$('#gring'),gl=$('#gglow');
  const N=Math.max(1,Math.min(40,+C.age||19)),w=st.clientWidth,h=st.clientHeight,gy=Math.round(p.clientHeight*.66-st.offsetTop);
  fl.innerHTML='';big.innerHTML='';gw.classList.remove('br');dn.classList.remove('in');g.classList.remove('show');g.classList.add('hid');p.classList.remove('done');ring.classList.remove('on');
@@ -1116,6 +1127,7 @@ init[17]=()=>{const st=$('#gst'),fl=$('#gfl'),big=$('#gbig'),chip=$('#fcn'),hint
  st.onpointerdown=e=>{if(done)return;e.preventDefault();down=true;try{st.setPointerCapture(e.pointerId)}catch(_){}[fx,fy]=pos(e);plant(fx,fy);hold();arm()};
  st.onpointermove=e=>{if(down)[fx,fy]=pos(e)};
  st.onpointerup=st.onpointercancel=()=>{down=false;if(!done)arm()};
+ st.tabIndex=0;st.setAttribute('aria-label','Garden: press Enter to plant a flower');st.onkeydown=e=>{if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();if(done)return;plant(w*(.12+Math.random()*.76),h*Math.random());arm()};
  arm();later(showBtn,70000);
  g.onclick=()=>go(nextOf(17))};
 // ---------- p20: reasons jar ----------
@@ -1127,7 +1139,7 @@ init[20]=()=>{const st=$('#rjs'),wr=$('#rjw'),box=$('#rjh'),chip=$('#rjn'),hint=
  chip.textContent='0 / '+N;hint.textContent='tap a little heart to read it ✦';
  const jw=wr.clientWidth,k=jw/300,cols=N>12?4:3,sz=Math.round(60*k*(N>12?.88:1)),rows=Math.ceil(N/cols);
  let sd=7;const rn=()=>(sd=sd*16807%2147483647)/2147483647;
- const CL=['#ff8fb8','#f7a6d3','#c4a2f2','#ffa9a0','#ffc68a','#e58ae0','#ff7fa8','#b9b3f7'];
+ const CL=['#dc9dab','#e6b9c3','#bda6bd','#dfa999','#dcbf8e','#b98aa4','#c98291','#b7b7a4'];
  const HS=c=>`<svg viewBox="0 0 64 60"><path d="M32 57C10 40 3 28 3 18 3 9 10 3 18 3c6 0 11 3 14 8 3-5 8-8 14-8 8 0 15 6 15 15 0 10-7 22-29 39z" fill="${c}"/><path d="M32 11C29 6 24 3 18 3 10 3 3 9 3 18c0 10 7 22 29 39z" fill="#fff" opacity=".26"/><path d="M8 14L32 38L56 14" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.4" stroke-linejoin="round"/><path d="M32 11V57" stroke="#000" stroke-opacity=".07" stroke-width="1.2"/></svg>`;
  // shuffle which reason sits in which heart (seeded), so the order is a surprise
  const ord=R.map((_,i)=>i);for(let i=N-1;i>0;i--){const j=Math.floor(rn()*(i+1));[ord[i],ord[j]]=[ord[j],ord[i]]}
@@ -1137,7 +1149,7 @@ init[20]=()=>{const st=$('#rjs'),wr=$('#rjw'),box=$('#rjh'),chip=$('#rjn'),hint=
   const y=316*k-sz*.5-r*sz*.7+(rn()-.5)*6*k,col=CL[(i*3+r)%CL.length],rot=Math.round((rn()-.5)*50);
   const e=document.createElement('div');e.className='rh';e.style.cssText=`left:${(x-sz/2).toFixed(1)}px;top:${(y-sz*.47).toFixed(1)}px;width:${sz}px;height:${(sz*.94).toFixed(1)}px;rotate:${rot}deg;z-index:${r+1}`;
   e.style.setProperty('--bd',(2.6+rn()*1.6).toFixed(2)+'s');e.style.setProperty('--dl',(-rn()*3).toFixed(2)+'s');e.innerHTML=HS(col);e.dataset.i=ord[i];e.dataset.rot=rot;
-  e.onclick=()=>open(e);box.appendChild(e);hs.push(e);if(!top||y<top.y)top={e,y,x}}
+  e.onclick=()=>open(e);e.tabIndex=0;e.setAttribute('role','button');e.setAttribute('aria-label','Read a reason');e.onkeydown=k=>{if(k.key!=='Enter'&&k.key!==' ')return;k.preventDefault();open(e);later(()=>{if(cur===20&&ov.classList.contains('on'))ov.focus()},900)};box.appendChild(e);hs.push(e);if(!top||y<top.y)top={e,y,x}}
  hand.style.display='block';hand.style.left=(top.x-14)+'px';hand.style.top=(top.y-6)+'px';
  const showBtn=()=>{g.classList.remove('hid');g.classList.add('show')};
  const finish=()=>{done=true;hint.textContent='';p.classList.add('done');
@@ -1147,7 +1159,7 @@ init[20]=()=>{const st=$('#rjs'),wr=$('#rjw'),box=$('#rjh'),chip=$('#rjn'),hint=
  const close=()=>{if(!canClose)return;canClose=false;
   card.animate([{transform:'translateY(0) scale(1)',opacity:1},{transform:'translateY(-46px) scale(.72)',opacity:0}],{duration:330,easing:'ease-in',fill:'forwards'});
   later(()=>{ov.classList.remove('on');card.getAnimations().forEach(a=>a.cancel());busy=false;if(k0>=N)finish();else arm()},340)};
- ov.onclick=close;
+ ov.onclick=close;ov.tabIndex=-1;ov.onkeydown=e=>{if(e.key==='Escape'||e.key==='Enter'||e.key===' '){e.preventDefault();close()}};
  const showCard=i=>{k0++;chip.textContent=k0+' / '+N;chip.animate([{transform:'scale(1.22)'},{transform:'scale(1)'}],{duration:300,easing:'ease-out'});
   $('#rjk').textContent='reason no. '+k0;const t=R[i];tx.textContent=t;tx.style.fontSize=t.length>34?'1.65rem':t.length>18?'1.9rem':'2.3rem';
   hint.textContent='';
@@ -1178,7 +1190,7 @@ init[18]=()=>{const st=$('#cst'),cv=$('#cvc'),cf=$('#cvf'),ring=$('#cring'),hand
  // 14 stars on a heart curve, equally spaced along its length, starting at the bottom tip
  const hp=t=>[16*Math.sin(t)**3,-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))],M=1400,N=14,cum=[0],raw=[];let pv=hp(Math.PI);raw.push(pv);
  for(let i=1;i<=M;i++){const q=hp(Math.PI+i/M*2*Math.PI);cum.push(cum[i-1]+Math.hypot(q[0]-pv[0],q[1]-pv[1]));raw.push(q);pv=q}
- const L=cum[M],S=.78*w/32,ox=w/2,oy=h*.4-2.55*S;let sd=11;const rn=()=>(sd=sd*16807%2147483647)/2147483647,Pt=[];
+ const L=cum[M],S=Math.min(.78*w,.84*h)/32,ox=w/2,oy=h*.4-2.55*S;let sd=11;const rn=()=>(sd=sd*16807%2147483647)/2147483647,Pt=[];
  for(let k=0;k<N;k++){const tg=k/N*L;let i=1;while(i<M&&cum[i]<tg)i++;const f=(tg-cum[i-1])/((cum[i]-cum[i-1])||1),a=raw[i-1],b=raw[i];Pt.push({x:ox+(a[0]+(b[0]-a[0])*f)*S+(rn()-.5)*12,y:oy+(a[1]+(b[1]-a[1])*f)*S+(rn()-.5)*12})}
  const dots=Pt.map((q,i)=>{const e=document.createElement('div');e.className='cstar'+([1,3,5,8,10,12].includes(i)?' tw':'');e.style.left=q.x+'px';e.style.top=q.y+'px';e.style.setProperty('--d',(i*.37%2.4).toFixed(2)+'s');e.innerHTML='<b></b>';st.insertBefore(e,ring);return e});
  let n=0,done=false,down=false,lx=0,ly=0,fx=0,fy=0,gen=0,hAn=null;const nxt=()=>n<N?n:0,R=34;
@@ -1203,6 +1215,7 @@ init[18]=()=>{const st=$('#cst'),cv=$('#cvc'),cf=$('#cvf'),ring=$('#cring'),hand
  st.onpointerdown=e=>{if(done)return;e.preventDefault();down=true;try{st.setPointerCapture(e.pointerId)}catch(_){}[lx,ly]=pos(e);fx=lx;fy=ly;hideHand();test(lx,ly,lx,ly);draw();arm()};
  st.onpointermove=e=>{if(!down||done)return;const[x,y]=pos(e);test(lx,ly,x,y);lx=fx=x;ly=fy=y;draw()};
  st.onpointerup=st.onpointercancel=()=>{down=false;if(!done){draw();arm()}};
+ st.tabIndex=0;st.setAttribute('aria-label','Stars: press Enter to connect the next star');st.onkeydown=e=>{if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();if(done)return;hideHand();link();arm()};
  hint.textContent='touch the glowing star, then drag to the next ✦';placeRing();arm();later(showBtn,45000);
  g.onclick=()=>go(nextOf(18))};
 // ---------- scratch cards ----------

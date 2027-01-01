@@ -646,16 +646,16 @@ html.dtw.sxr :is(#bfield,#cst,#gst,#lmw){touch-action:none!important}
 /* ===== p16 love meter ===== */
 #lmq{position:absolute;left:0;right:0;top:calc(17*var(--vh));margin:0;text-wrap:balance;padding:0 7vw;text-align:center;font:italic 600 1.7rem/1.25 "Cormorant Garamond",Georgia,serif;color:#713b4a}
 #lmh{position:absolute;left:50%;top:calc(41*var(--vh));width:116px;height:108px;margin:-54px 0 0 -58px;scale:1;transition:scale .15s ease-out;pointer-events:none}
-#lmh:before{content:"";position:absolute;inset:-45%;background:radial-gradient(circle,#ffb3d380 0,#ffb3d300 66%)}
+#lmh:before{content:"";position:absolute;inset:-45%;background:radial-gradient(circle,#e8c3cb80 0,#e8c3cb00 66%)}
 #lmh svg{position:relative;display:block;width:100%;height:100%;animation:lmbeat 1.15s ease-in-out infinite}
 @keyframes lmbeat{0%,100%{transform:scale(1)}45%{transform:scale(1.07)}}
 #lmh.shake{animation:lmhs .09s linear infinite alternate}
 @keyframes lmhs{from{rotate:-4deg}to{rotate:4deg}}
-#lmv{position:absolute;left:0;right:0;top:calc(57*var(--vh));margin:0;text-align:center;font:600 3.4rem/1.1 "DM Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;background:linear-gradient(90deg,#a35466,#c98291,#ff8a4a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+#lmv{position:absolute;left:0;right:0;top:calc(57*var(--vh));margin:0;text-align:center;font:600 3.4rem/1.1 "DM Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;background:linear-gradient(90deg,#a35466,#c98291,#c6a26b);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
 #lmw{position:absolute;left:0;right:0;top:calc(67*var(--vh));height:76px;display:flex;align-items:center;justify-content:center;touch-action:pan-y;cursor:pointer}
 #lmt{position:relative;width:min(80vw,420px);height:18px}
 #lmbar{position:absolute;inset:0;border-radius:9px;background:#ffffff8c;overflow:hidden}
-#lmf{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#ff8ab4,#c98291 55%,#ffa35c)}
+#lmf{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#e6b9c3,#c98291 55%,#c6a26b)}
 #lmth{position:absolute;left:0;top:50%;width:34px;height:34px;margin-top:-17px;font-style:normal;font-size:29px;line-height:34px;text-align:center;translate:-17px 0;pointer-events:none}
 #lmth.wig{animation:lmwig .17s ease-in-out infinite alternate}
 @keyframes lmwig{from{rotate:-24deg}to{rotate:24deg}}
@@ -1296,7 +1296,7 @@ body:has(#p11.on) #mus{color:#4a1250;background:#ffffffee}
 #gnm{margin:1.55rem 0 0;max-width:min(90vw,390px);font:600 clamp(1.3rem,6vw,1.6rem)/1.2 var(--f-sec);color:var(--wood);text-wrap:balance}
 #gtx{margin:.45rem auto 0;max-width:19em;padding:0 1.1rem;font:italic 500 clamp(1.15rem,5.1vw,1.34rem)/1.36 var(--f-disp);color:var(--sink);text-wrap:balance}
 #tdots{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;min-height:44px;margin-top:.15rem}
-.tdot{all:unset;box-sizing:border-box;width:34px;height:44px;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tdot{all:unset;box-sizing:border-box;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tdot:before{content:"";width:11px;height:11px;border-radius:52% 46% 50% 48%;background:var(--c);opacity:.5;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .3s}
 .tdot.on:before{transform:scale(1.55);opacity:1}
 .tdot:focus-visible{outline:2px solid #a35466;outline-offset:-6px;border-radius:50%}
@@ -1375,7 +1375,7 @@ html,body{font-family:var(--f-ui)}
 /* wish + tree */
 #s2 .big{font:italic 600 clamp(4.2rem,23vw,8rem)/.92 var(--f-disp);color:var(--wood);text-shadow:0 2px 0 #fff;letter-spacing:-.01em}
 #s2 .big span{color:var(--wood);filter:none}
-#s2 .pre,#s2 .sub{color:var(--taupe);font-family:var(--f-disp);font-size:1.2rem;letter-spacing:.02em}
+#s2 .pre,#s2 .sub{color:#6a564e;font-family:var(--f-disp);font-size:1.2rem;letter-spacing:.02em}
 #s2 .pre:before,#s2 .pre:after{color:var(--champ)}
 #s2:before{background:radial-gradient(circle,#ffffffcc,#f2d5dc66 42%,transparent 70%)}
 .txt3 h2{font:italic 600 clamp(2.2rem,10vw,3.2rem)/1.05 var(--f-disp);color:var(--wood)}
@@ -1434,3 +1434,14 @@ html,body{font-family:var(--f-ui)}
 @keyframes inkdry{from{color:#713b4a}to{color:#3c3032}}
 #ltxt .cr{background:linear-gradient(#c6a26b,#713b4a);box-shadow:0 0 8px #e8c98a}
 #letter.bn{font-style:normal;color:var(--sink)}
+
+/* ---- Job 21 S4: calm-motion switch, keyboard focus ---- */
+#calm{position:fixed;z-index:99;top:max(10px,env(safe-area-inset-top));right:calc(max(10px,env(safe-area-inset-right)) + 66px);width:44px;height:44px;padding:0;border-radius:99px;background:#fffaf6e6;border:1px solid #c6a26b66;color:var(--wood);font:500 1rem var(--f-ui);box-shadow:0 4px 14px -6px #713b4a55;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#calm[aria-pressed=true]{background:var(--wood);color:#fffaf6}
+#calm:active{scale:.93}
+html.lbo #calm{opacity:0;visibility:hidden}
+:is(#calm,#mbx,#lmw,#gst,#cst,.rh,#env1,.btn,#mus,.skip):focus-visible{outline:2px solid var(--wood);outline-offset:3px}
+html.calm .pg>.fl,html.calm #fx,html.calm .dust{display:none}
+/* the calm switch lives on the first two pages only, so it never sits on a page title */
+body:not(:has(#p3.on,#p2.on)) #calm{display:none}
+#p4 #bake{color:#6a564e}

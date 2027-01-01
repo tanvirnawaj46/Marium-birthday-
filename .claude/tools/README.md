@@ -36,4 +36,5 @@ Output noise from the proxy ("agent-proxy"/fonts) can be ignored: pipe through `
 - `giftart.js` : placeholder gift pictures -> assets/treasure/. `strokes.py` : paint strokes + florals -> assets/art/.
 - `journey.js W H` : real start -> memory book end button -> tree page directly, journey order, Up-next titles.
 - `theme.js W H`: look check of every journey page (pearl ground, rosewood serif titles + DM Sans buttons, no emoji, matching bar strips). `fonts.js`: serves the real fonts to screenshots from a local @fontsource install (FONTS_DIR).
+- `a11y.js [W H]`: calm-motion switch, keyboard access on every game, all stars on screen.
 - `envelope.js W H` : p8 invitation (both the button and the envelope open it) -> p10 letter -> video.
