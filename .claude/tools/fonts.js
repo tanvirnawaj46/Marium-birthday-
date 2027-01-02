@@ -1,9 +1,9 @@
 // Screenshots only: fonts.googleapis.com is blocked in the dev sandbox, so serve the same families from a local @fontsource install.
-// setup:  cd <any dir> && npm i @fontsource/cormorant-garamond @fontsource/dm-sans @fontsource/allura @fontsource/playfair-display @fontsource/hind-siliguri
+// setup:  cd <any dir> && npm i @fontsource/cormorant-garamond @fontsource/dm-sans @fontsource/allura @fontsource/playfair-display @fontsource/hind-siliguri @fontsource/caveat
 // usage:  const fonts=require('./fonts'); await fonts(context, process.env.FONTS_DIR)   (no-op when FONTS_DIR is unset / missing)
 const fs=require('fs'),path=require('path');
 const FACES=[['Cormorant Garamond','cormorant-garamond',[500,600],['normal','italic']],['DM Sans','dm-sans',[400,500,600],['normal']],
- ['Allura','allura',[400],['normal']],['Playfair Display','playfair-display',[500,600],['normal','italic']],['Hind Siliguri','hind-siliguri',[400,500,600],['normal']]];
+ ['Allura','allura',[400],['normal']],['Caveat','caveat',[600,700],['normal']],['Playfair Display','playfair-display',[500,600],['normal','italic']],['Hind Siliguri','hind-siliguri',[400,500,600],['normal']]];
 module.exports=async function(ctx,dir){const root=dir&&path.join(dir,'node_modules','@fontsource');if(!root||!fs.existsSync(root))return false;
  let css='';for(const [fam,pkg,ws,sts] of FACES)for(const w of ws)for(const st of sts)for(const sub of ['latin','latin-ext','bengali']){
   const f=`${pkg}-${sub}-${w}-${st}.woff2`;if(!fs.existsSync(path.join(root,pkg,'files',f)))continue;

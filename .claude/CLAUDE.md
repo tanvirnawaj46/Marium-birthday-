@@ -21,6 +21,8 @@ after the limit resets, continue ONLY the unchecked items below; do not restart 
 
 All items above are finished. Do NOT redo them; wait for the owner's next request.
 
+Owner again 2027-01-02: "do all work so that when the limit ends it starts again from there - always remember this". So: write a checkbox roadmap FIRST, commit + push small working pieces (push before long QA runs), tick boxes, never restart finished work.
+
 ## Job 2: scroll chapter (started 2026-11-09)
 - [x] 1. (DONE, pushed) p2/p3/p13 are now ONE native scroll page (#p2 with sections #s2 #s3 #s13, init[3]/init[13] fired by IntersectionObserver, chapter() in main.js); single fixed gradient #ffcee8->#c5c1fd = THEME[2] so bars match like owner's another-site site. (old: slide/drag-follow, slide transition, dots, swipe-up hint); p3 Keep going -> p13; p13 Continue -> p4 cake; p13 forward swipe only after scratch done; cache-bust ?v= on css/js
 - [x] 2. (DONE) Bars: Safari keeps load-time colour, so EVERY page uses the same pastel gradient #fbe0f1 -> #f9cfe8 -> #ecd0f4 -> #f2dff3 (edges = bar colours), THEME all constant, .eT/.eB forced. DO NOT change page edge colours or backgrounds - owner says bar matching is perfect now.
@@ -360,3 +362,20 @@ Stages (each: test at 393x852 + 428x926, screenshots read, bump ?v=, push):
 - [x] S2 gift finale (DONE 2027-01-01, ?v=20261230a): inventory = config.js treasure.gifts; FLOW ...21,22,25,23,26,24; p25 art studio (assets/art strokes), p23 one gift at a time (photo whole, Next / swipe / dabs, tap = LB viewer), p26 flat-lay (cards hug photo shape), p24 birthday (flora, written signature, Start again card). Placeholders assets/treasure/<id>.jpg (tools/giftart.js), art tools/strokes.py. Test treasure.js ALL OK 393+428.
 - [x] S3 envelope + letter (DONE 2027-01-01, ?v=20270101a): blush envelope, champagne wax seal, config invite.{title,text,button} + letterBtn, ivory stationery letter (Allura Dear/signature, Cormorant italic). Test tools/envelope.js.
 - [x] S4 (DONE 2027-01-01, ?v=20270101b) games in the soft palette, calm-motion switch (#calm, shown on p3 + p2 only so it never covers a title), keyboard on all games (tool a11y.js), star heart fits desktop, contrast/44px audit (only leftover: p10 mid ink-in artifact), full tests ALL OK. All Job 21 items are finished; wait for the owner's next request.
+
+## Job 22 (2027-01-02): Roseglass Art Journal = the new p26 (8 photos on ONE page)  (PRIORITY)
+Owner sent a brief "PINK ÉLÉGANCE - THE ROSEGLASS ATELIER - Gift Section Enhancement & Fixed 8-Photo Art Journal" + a reference art-journal.html (chat attachments; the key points are copied here). ENHANCEMENT, NOT redesign: keep layouts, colours, type, backgrounds, gift-opening animation, navigation/page order, buttons, audio, all features. Do not re-ask.
+Decisions:
+- p26 (old collection flat-lay) BECOMES the journal: keep its title/text (#t26/#s26 from treasure.collection*) and the button #g26 "One last thing" -> p24. p21/22/25/23 unchanged. (Old flat-lay = git commit 84c6313.) Reason: the brief forbids auto-collecting the gift photos and wants the journal to be the final collective view.
+- EXACTLY 8 hand-picked photos = new `CONFIG.journal.photos` [{src,caption,alt,pos,aspect:"auto",frame?,desk?,mobile?}]; files `assets/journal/01.jpg`..`08.jpg` + HOW-TO.txt (Banglish). No auto discovery, no random/generated/duplicate photos. Missing file -> graceful placeholder. Not 8 entries -> take 8 / pad, console.warn.
+- Look (reference): warm ivory paper with grain, layered under-sheets, metal spiral binding (desktop: centre; phone: left edge), torn blush + kraft paper, pink gingham, watercolour swatches, washi, paint dabs, gingham bow / flower / paint-tube stickers, small tool doodles, sticky note "A Little Reminder", script "Surprise for you". Decorations never cover a photo or text. Brief's 8 frames: 1 classic polaroid, 2 wide-bottom polaroid with Caveat caption, 3 blush-pink border, 4 vintage film strip, 5 white instant print with washi, 6 layered ivory paper, 7 pink torn-paper backing, 8 minimal vintage print with different tape. Each: border, paper texture, shadow, slight rotation, z; never stretch or cut faces (frame takes the photo's own shape, ratio clamped .6..1.7).
+- Layout: board in cqw units (container-type:inline-size), photos contain-fitted into designed slots. Desktop (>760px) square two-page spread, 4+4, spiral kept clear; phone single page, 2-column staggered, page may scroll (#p26 height auto), all 8 visible together (no carousel / tabs).
+- Viewer: same LB viewer + journal mode {thumbs:true}: 8 thumbnails, counter "03 / 08", caption, close, prev/next (touch too), swipe, Esc + arrows, focus trap + focus return, same scroll position after closing.
+- Tests: `.claude/tools/journal.js W H` (written first). Also update `.claude/tools/treasure.js` p26 part. Sizes 393x664, 393x852, 428x746, 428x926, 1280x800 (+ reduced motion).
+Stages (push each, tick here; after a limit reset continue the first unchecked box):
+- [ ] J1 roadmap + failing test pushed
+- [ ] J2 config + HOW-TO + journal (board, paper, 8 frames, phone composition, placeholders) replaces the p26 cards
+- [ ] J3 desktop two-page spread + spiral + decorations + entrance motion
+- [ ] J4 viewer journal mode (thumbnails, counter, arrows, focus)
+- [ ] J5 full QA, ?v= bump, report to owner in short Banglish (say honestly: no real iPhone test, no build/TypeScript step in this static site)
+- [ ] J6 (asked 2027-01-01, pending) ALL website text editable in ONE commented file (config.js, Banglish help, typo-error banner with line number, auto cache-bust); send him the file.
